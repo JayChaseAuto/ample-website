@@ -25,9 +25,12 @@ const more = ['abs-sensor', 'ac-compressor', 'filter', 'gasket', 'power-steering
   .map((f) => [f, read(`${f}-fitment.json`)]);
 
 // Kept with the source files, not here: names to strip from notes ("sources"),
-// notes that make a row "confirm before ordering" ("verify"), patterns that must never be written ("blocked"), "replaced" and "hold" parts.
-const { sources, verify, blocked, replaced: REPLACED, hold: HOLD } = JSON.parse(readFileSync(join(dir, 'private-rules.json'), 'utf8'));
+// notes that make a row "confirm before ordering" ("verify"), pad sources that count as
+// one catalogue ("single") or do not state the axle ("inferred"), patterns that
+// must never be written ("blocked"), and the "replaced" and "hold" parts.
+const { sources, verify, single, inferred, blocked, replaced: REPLACED, hold: HOLD } = JSON.parse(readFileSync(join(dir, 'private-rules.json'), 'utf8'));
 const NAMES = sources.join('|');
+const SINGLE = new RegExp(single.join('|')), INFERRED = new RegExp(inferred.join('|'));
 
 const CONF = { High: 'h', Medium: 'm' }; // everything else is 'c'
 const skipped = [];
@@ -90,7 +93,12 @@ const tidy = (s) => {
   return t;
 };
 for (const [, ps] of more) for (const p of ps) for (const f of p.fitments) if (f.make === 'Dodge' && f.model === '1500') f.model = 'Ram 1500';
-for (const p of [...pads, ...units, ...more.flatMap(([, x]) => x)]) for (const f of p.fitments) {
+const every = [...pads, ...units, ...more.flatMap(([, x]) => x)];
+// one spelling per make too: the one used most ("INFINITI" and "Infiniti")
+const makes = {};
+for (const p of every) for (const f of p.fitments) { const m = makes[key(f.make)] ??= {}; m[f.make] = (m[f.make] || 0) + 1; }
+for (const p of every) for (const f of p.fitments) f.make = Object.entries(makes[key(f.make)]).sort((a, b) => b[1] - a[1])[0][0];
+for (const p of every) for (const f of p.fitments) {
   const m = tidy(f.model); const k = `${f.make}|${key(m)}`;
   (tally[k] ??= {})[m] = (tally[k][m] || 0) + 1;
 }
@@ -106,7 +114,9 @@ function rows(p, partFlag, engines) {
   for (const f of p.fitments) {
     if (!f.year_from || !/^\d{4}/.test(f.years)) continue; // no years: nothing a shopper can check
     const pos = f.axle || f.position || (engines ? '' : p.axle === 'Front/Rear' ? '' : p.axle) || '';
-    const conf = partFlag || VERIFY.test(f.notes) || (!engines && !pos) ? 'c' : (CONF[f.confidence ?? p.confidence] || 'c');
+    let conf = partFlag || VERIFY.test(f.notes) || (!engines && !pos) ? 'c' : (CONF[f.confidence ?? p.confidence] || 'c');
+    if (p.fmsi && conf === 'h' && SINGLE.test(f.source)) conf = 'm'; // two catalogues agree on the part, but only one on this row
+    if (p.fmsi && p.axle === 'Front/Rear' && INFERRED.test(f.source)) conf = 'c';
     const r = [f.make, modelName(f.make, f.model), f.years, (f.engines || []).join(', '), pos, conf, [MARKET.exec(f.model)?.[1], cleanNotes(f.notes, !p.fmsi)].filter(Boolean).join('; ')];
     const id = JSON.stringify(r); if (seen.has(id)) continue;
     seen.add(id); out.push(r);
