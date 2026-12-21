@@ -1,0 +1,1649 @@
+{
+ "systems": [
+  "Braking",
+  "Cooling",
+  "Electrical",
+  "Engine",
+  "A/C and heat",
+  "Steering",
+  "Filters",
+  "Wipers",
+  "Lighting"
+ ],
+ "products": [
+  {
+   "slug": "brake-pads",
+   "name": "Ceramic brake pads",
+   "plural": "Ceramic brake pads",
+   "system": "Braking",
+   "img": "brakepads",
+   "alt": "Ample ceramic brake pads with their box",
+   "summary": "Ceramic brake pads cut to OE size, slotted and chamfered, with rubberised noise shims and a factory heat-treated face. Hardware kit in every set.",
+   "checks": [
+    "Hardware kit and shims in every set",
+    "Sold per axle, four pads to a set",
+    "1-year parts warranty"
+   ],
+   "facts_title": "Made to the size and shape of the pad it replaces.",
+   "facts": [
+    [
+     "Cut to OE size",
+     "Each part number matches the shape and thickness of the pad it replaces."
+    ],
+    [
+     "Positive-mould pressed",
+     "Compound and backing plate are bonded in a closed mould under pressure, for even density from pad to pad."
+    ],
+    [
+     "Slotted and chamfered",
+     "A centre slot lets heat and dust out of the face. Angled edges soften the first contact with the rotor and cut squeal."
+    ],
+    [
+     "Rubberised shim",
+     "A rubber-core shim on the piston side absorbs vibration before it reaches the caliper."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What you are fitting",
+     "body": [
+      "Ceramic brake pads made to the OE size and shape for each vehicle. The friction compound is pressed onto the backing plate in a closed mould, for even density across the set and the same feel on both wheels.",
+      "Each pad is slotted and chamfered, backed by a rubberised noise shim, and heat-treated at the factory so it beds in within a few stops. Each set comes with a hardware kit."
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "On the road",
+     "body": [
+      [
+       "Even pedal from the first stop",
+       "The face is heat-treated at the factory, so most of the bed-in is done before you open the box."
+      ],
+      [
+       "Less dust on the wheels",
+       "A ceramic compound sheds a light, fine dust instead of the dark dust a semi-metallic pad leaves."
+      ],
+      [
+       "Quiet at low speed",
+       "A rubberised shim on the back of each pad and a slot and chamfer on the face damp the vibration that causes squeal."
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Fitting and bed-in",
+     "body": [
+      "The hardware kit comes in the box, so worn hardware gets replaced with the pads. Fit them, make eight to ten moderate stops from about 50 km/h to bed them in, and drive."
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Ceramic or semi-metallic?",
+       "Ceramic pads make less dust and noise and suit most cars and light SUVs. Semi-metallic pads handle more heat for towing and heavy trucks, with more dust."
+      ],
+      [
+       "Do I need new rotors?",
+       "Replace or resurface rotors if they are below the minimum thickness stamped on them, scored, or cause pulsing in the pedal."
+      ],
+      [
+       "Why change both sides?",
+       "Pads are sold per axle so both wheels brake evenly."
+      ],
+      [
+       "What does the code on the pad edge mean?",
+       "The two letters are the SAE J866 friction code: the first is the cold friction rating, the second is the hot rating."
+      ]
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Position",
+     "Front or rear"
+    ],
+    [
+     "Compound",
+     "Ceramic"
+    ],
+    [
+     "Shim",
+     "Rubberised, fitted"
+    ],
+    [
+     "Hardware",
+     "Kit included"
+    ]
+   ],
+   "box": "Four pads (one axle), shims fitted, hardware kit.",
+   "notbox": null,
+   "warranty": "Every set of Ample brake pads is covered for one year.",
+   "related": [
+    "brake-caliper",
+    "pad-wear-sensor",
+    "abs-sensor"
+   ]
+  },
+  {
+   "slug": "brake-caliper",
+   "name": "Brake caliper",
+   "plural": "Brake calipers",
+   "system": "Braking",
+   "img": "caliper",
+   "alt": "Ample brake caliper",
+   "summary": "A brand-new replacement caliper, built to the same design your car left the factory with. Hardware kit in the box. No core to return.",
+   "checks": [
+    "Brand new. No core charge.",
+    "Hardware kit in the box",
+    "One-year warranty"
+   ],
+   "facts_title": "Brand new, and the same as stock.",
+   "facts": [
+    [
+     "Brand new, not rebuilt",
+     "No used casting and no unknown history. Every part of the caliper is new."
+    ],
+    [
+     "Same as stock",
+     "Same piston count, same mounting points, same hose connection as the original. It bolts on where the old one came off."
+    ],
+    [
+     "Hardware kit included",
+     "The caliper ships complete with its hardware kit. Pads are sold separately, so you can fit the set you prefer."
+    ],
+    [
+     "One-year warranty",
+     "Covered for one year from purchase."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "New, where most are rebuilt",
+     "body": [
+      "Most replacement calipers are remanufactured: an old casting, cleaned, re-sealed and repainted. Every Ample caliper is brand new. New body, new pistons, new seals, new boots.",
+      "It matches the caliper your car came with, so single-piston floating calipers replace single-piston floating calipers, and stock multi-piston calipers are replaced like for like. There is no core charge and nothing to send back."
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "When to replace one",
+     "body": [
+      "A sticking or leaking caliper pulls the car to one side, wears pads unevenly and drags on the rotor. Replacing it with a new unit, rather than a rebuilt one, means fresh seals and pistons with no wear on them. Bleed the system after fitting and bed in the pads before hard use."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Position",
+     "Front or rear, left or right"
+    ],
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Core charge",
+     "None"
+    ],
+    [
+     "Pads included",
+     "No"
+    ],
+    [
+     "Hardware kit",
+     "Included"
+    ]
+   ],
+   "box": "The caliper and its hardware kit.",
+   "notbox": "Pads. Find them under ceramic brake pads.",
+   "warranty": "Covered for one year from purchase. No core charge and nothing to send back.",
+   "related": [
+    "brake-pads",
+    "pad-wear-sensor",
+    "abs-sensor"
+   ]
+  },
+  {
+   "slug": "abs-sensor",
+   "name": "ABS sensor",
+   "plural": "ABS sensors",
+   "system": "Braking",
+   "img": "abssensor",
+   "alt": "Ample ABS wheel speed sensor",
+   "summary": "A wheel speed sensor built to the original’s type, connector and cable length. It tells the ABS, traction and stability systems how fast each wheel turns.",
+   "checks": [
+    "Active and passive types in stock",
+    "Original connector and cable length",
+    "Fits the original mounting bore"
+   ],
+   "facts_title": "Fits like the original.",
+   "facts": [
+    [
+     "Matched sensing type",
+     "Active sensors are powered by the ABS module and send a square-wave current signal. Passive sensors use a magnet and copper coil and generate their own AC signal. The two are not interchangeable. Ample stocks both, and each part number is the type your car was built with."
+    ],
+    [
+     "Original connector and cable",
+     "Same plug and same cable length as the part it replaces. No splicing, no adapter harness."
+    ],
+    [
+     "Fits the original mount",
+     "The sensor head matches the original’s shape and angle, so it seats in the factory bore at the correct distance from the ring. Clean the bore before fitting."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "Every brake assist system on a modern car starts with one number: how fast each wheel is turning. The wheel speed sensor reads a toothed or magnetic ring on the hub and sends that signal to the ABS module. When a sensor fails, the module loses that wheel and switches off ABS, traction control and often stability control, and the warning lights come on.",
+      "Ample sensors are matched to the part your car left the factory with: the same sensing type (active or passive), the same head shape, the same cable length and the same connector. They bolt into the original mount and plug into the original harness."
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Why sensors fail",
+     "body": [
+      "Most failures are not the electronics. The cable chafes or is pulled during suspension work, corrosion gets into the connector, or rust lifts the sensor head away from the ring and the signal drops out. When you fit a new sensor, clean the mounting bore, check the tone ring for cracks or missing teeth, and route the cable in the original clips."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Position",
+     "Front or rear, left or right"
+    ],
+    [
+     "Sensor type",
+     "Active or passive"
+    ],
+    [
+     "Head",
+     "Straight or 90°"
+    ]
+   ],
+   "box": "Sensor with cable and connector.",
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "pad-wear-sensor",
+    "brake-pads",
+    "brake-caliper"
+   ],
+   "part_checks": [
+    "Original connector and cable length",
+    "Fits the original mounting bore",
+    "Clean the bore before fitting"
+   ]
+  },
+  {
+   "slug": "pad-wear-sensor",
+   "name": "Brake pad wear sensor",
+   "plural": "Pad wear sensors",
+   "system": "Braking",
+   "img": "padsensor",
+   "alt": "Ample brake pad wear sensor",
+   "summary": "An electronic pad wear sensor with the original connector and cable length. It turns on the brake warning light when the pads reach their wear limit.",
+   "checks": [
+    "Specific to vehicle and axle",
+    "Original connector and cable length",
+    "Sold individually"
+   ],
+   "facts_title": "A new sensor with every pad change.",
+   "facts": [
+    [
+     "Breaks the circuit at the wear limit",
+     "The contact sits at the pad’s minimum thickness. Once the friction material wears that far, the circuit opens and the dash warning lights."
+    ],
+    [
+     "Vehicle and axle specific",
+     "Cable length, clip and connector match the original for your car and axle."
+    ],
+    [
+     "Sold one at a time",
+     "Many cars use one sensor per axle, some use two. Buy only what your car needs."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "How it works",
+     "body": [
+      "The wear sensor is a small contact that clips into the brake pad at the wear limit. When the friction material wears down to it, the rotor cuts through the contact and breaks the circuit, and the brake pad warning comes on in the dash. That gives you notice before the backing plate reaches the rotor.",
+      "Once it has done its job, the contact is worn through and cannot be reused. Even an unworn sensor has spent its life next to a hot rotor, and the cable and clip harden with heat. Fit a new sensor every time you replace the pads.",
+      "Each Ample wear sensor is cut to your car’s cable length and ends in the original connector, so it clips into the pad and plugs into the harness without splicing."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Service notes",
+     "body": [
+      "Replace with every pad change, whether or not the warning came on.",
+      "Route the cable in the original clips, away from the rotor.",
+      "Some cars need the pad wear warning reset with a scan tool or the service menu after the job."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Axle",
+     "Front or rear"
+    ],
+    [
+     "Sold as",
+     "Single"
+    ]
+   ],
+   "box": "One wear sensor.",
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "brake-pads",
+    "brake-caliper",
+    "abs-sensor"
+   ]
+  },
+  {
+   "slug": "radiator",
+   "name": "Radiator",
+   "plural": "Radiators",
+   "system": "Cooling",
+   "img": "radiator",
+   "alt": "Ample radiator",
+   "summary": "A direct-fit replacement radiator with a brazed aluminum core and glass-fibre-reinforced nylon end tanks. It bolts to the original mounts and takes the original hoses.",
+   "checks": [
+    "Brazed aluminum core",
+    "Bolts to the original mounts",
+    "One-year warranty"
+   ],
+   "facts_title": "Built the way most factory radiators are.",
+   "facts": [
+    [
+     "Brazed aluminum core",
+     "Tubes and fins are brazed into one aluminum core in a controlled-atmosphere furnace. No solder and no glued joints."
+    ],
+    [
+     "Reinforced nylon tanks",
+     "The end tanks are glass-fibre-reinforced nylon, crimped to the core over a rubber gasket. This is the same construction most factory radiators use."
+    ],
+    [
+     "Original fit",
+     "Same mounting points, inlet and outlet positions and fan shroud clearance as the radiator it replaces. Models with a built-in transmission or oil cooler keep it."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "When to replace it",
+     "body": [
+      "Radiators usually fail at the seam where the tank meets the core, or from corrosion inside the tubes after years on old coolant. The signs are coolant under the front of the car, a reservoir that keeps dropping and a temperature gauge that climbs in traffic.",
+      "When you fit a new radiator, flush the system, fit a new cap, fill with the coolant your vehicle specifies and bleed out the air."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Core",
+     "Brazed aluminum"
+    ],
+    [
+     "Tanks",
+     "Glass-fibre-reinforced nylon"
+    ]
+   ],
+   "box": "Radiator.",
+   "notbox": "Hoses, coolant.",
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "radiator-fan",
+    "water-pump",
+    "ac-condenser"
+   ]
+  },
+  {
+   "slug": "radiator-fan",
+   "name": "Radiator fan assembly",
+   "plural": "Radiator fan assemblies",
+   "system": "Cooling",
+   "img": "fans",
+   "alt": "Ample radiator fan assembly",
+   "summary": "A complete fan, motor and shroud assembly. It bolts to the original mounts and plugs into the factory connector.",
+   "checks": [
+    "Fan, motor and shroud assembled",
+    "Plugs into the factory connector",
+    "One-year warranty"
+   ],
+   "facts_title": "One assembly, nothing to move over.",
+   "facts": [
+    [
+     "Complete assembly",
+     "Motor, blade and shroud come assembled, so nothing has to be moved over from the old unit."
+    ],
+    [
+     "12 V brushed DC motor",
+     "Runs from the vehicle’s own fan relay or control module, at the speeds the factory system sets."
+    ],
+    [
+     "Factory connector",
+     "Plugs into the original harness. No splicing and no adapter."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "When to replace it",
+     "body": [
+      "When a cooling fan stops, the engine runs hot at idle and in traffic, and the A/C blows warm while the car is stopped. On the highway the temperature often stays normal, because air is forced through the radiator anyway.",
+      "Common causes are worn motor brushes, a dry bearing or a burnt connector. Check the fuse and relay first. If both are good and the fan still does not run, replace the assembly."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Configuration",
+     "Single or dual fan"
+    ],
+    [
+     "Blade and shroud",
+     "Glass-fibre-reinforced nylon"
+    ],
+    [
+     "Motor",
+     "12 V brushed DC"
+    ]
+   ],
+   "box": "Fan, motor and shroud assembly.",
+   "notbox": "Relay.",
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "radiator",
+    "water-pump",
+    "ac-condenser"
+   ]
+  },
+  {
+   "slug": "water-pump",
+   "name": "Water pump",
+   "plural": "Water pumps",
+   "system": "Cooling",
+   "img": "waterpump",
+   "alt": "Ample water pump",
+   "summary": "A new, never remanufactured water pump built to the original pump’s dimensions, with the seal and bearing fitted as one unit.",
+   "checks": [
+    "New, not remanufactured",
+    "Leak tested before it is boxed",
+    "One-year warranty"
+   ],
+   "facts_title": "New casting, new bearing, new seal.",
+   "facts": [
+    [
+     "New, not remanufactured",
+     "Every pump is built from a new casting, bearing, seal and impeller."
+    ],
+    [
+     "Unitized seal and bearing",
+     "The mechanical seal and sealed bearing are pressed in as one unit at the factory, so there is no grease point and nothing to adjust."
+    ],
+    [
+     "Balanced impeller, machined faces",
+     "The impeller is balanced and the sealing faces are machined, so the pump runs smoothly and seals flat against the engine."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Tested three times",
+     "body": [
+      "Every casting is leak tested, every seal and bearing is function tested, and every assembled pump is leak tested again before it is boxed."
+     ],
+     "lead": true
+    },
+    {
+     "kind": "prose",
+     "title": "When to replace it",
+     "body": [
+      "A failing pump usually shows as coolant weeping from the weep hole, a whine or growl from the bearing, or play at the pulley. On engines where the timing belt drives the pump, replace the pump, belt and tensioner together.",
+      "Use the new gasket, follow the torque specification, fill with the coolant your vehicle specifies and bleed the system. A small seep at the weep hole in the first few hundred kilometres is normal while the seal seats."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Drive",
+     "Accessory belt or timing belt"
+    ]
+   ],
+   "box": "Water pump. Gasket or O-rings where the part number lists them.",
+   "notbox": "Coolant, belt.",
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "radiator",
+    "radiator-fan",
+    "belt-tensioner"
+   ]
+  },
+  {
+   "slug": "intercooler",
+   "name": "Intercooler",
+   "plural": "Intercoolers",
+   "system": "Cooling",
+   "img": "drawing-cooler",
+   "drawing": true,
+   "alt": "Drawing of an intercooler",
+   "summary": "Intercoolers for turbocharged engines, listed by vehicle and engine. An intercooler cools the air between the turbo and the engine.",
+   "checks": [
+    "For turbocharged engines",
+    "Listed by vehicle and engine",
+    "Send your VIN if you are unsure"
+   ],
+   "facts_title": "What to check before you order.",
+   "facts": [
+    [
+     "Engine",
+     "Only turbocharged or supercharged versions use one. Check the engine next to your vehicle in the list."
+    ],
+    [
+     "Hose connections",
+     "Compare the size and position of both hose connections with the part you are replacing."
+    ],
+    [
+     "Compare the number",
+     "Search the OE number from the original part to see the matching Ample part."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Before you install",
+     "body": [
+      "Oil in the old intercooler usually comes from the turbo or crankcase breather. Find the source and clean the hoses first, or the new part will fill with oil too."
+     ]
+    }
+   ],
+   "spec": [],
+   "box": null,
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "radiator",
+    "water-pump",
+    "engine-air-filter"
+   ]
+  },
+  {
+   "slug": "transmission-oil-cooler",
+   "name": "Transmission oil cooler",
+   "plural": "Transmission oil coolers",
+   "system": "Cooling",
+   "img": "drawing-cooler",
+   "drawing": true,
+   "alt": "Drawing of a transmission oil cooler",
+   "summary": "Transmission oil coolers listed by vehicle and engine. The cooler takes heat out of the transmission fluid.",
+   "checks": [
+    "Listed by vehicle and engine",
+    "Matched by part number",
+    "Send your VIN if you are unsure"
+   ],
+   "facts_title": "What to check before you order.",
+   "facts": [
+    [
+     "Vehicle and engine",
+     "Some models use an external cooler only with certain engines or towing packages."
+    ],
+    [
+     "Line connections",
+     "Compare the fittings and line positions with the part you are replacing."
+    ],
+    [
+     "Compare the number",
+     "Search the OE number from the original part to see the matching Ample part."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Before you install",
+     "body": [
+      "Flush the cooler lines, and check the fluid level again after the first drive. Use the fluid type the vehicle maker specifies."
+     ]
+    }
+   ],
+   "spec": [],
+   "box": null,
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "radiator",
+    "water-pump",
+    "intercooler"
+   ]
+  },
+  {
+   "slug": "alternator",
+   "name": "Alternator",
+   "plural": "Alternators",
+   "system": "Electrical",
+   "img": "alternator",
+   "alt": "Ample alternator",
+   "summary": "New alternator built to the OE rating for each vehicle, with the same mounts, plug and pulley path as the part it replaces.",
+   "checks": [
+    "100% new, not rebuilt",
+    "No core charge",
+    "1-year warranty"
+   ],
+   "facts_title": "New, rated to the original, and it bolts in.",
+   "facts": [
+    [
+     "100% new",
+     "Every component is new, not rebuilt from a used core."
+    ],
+    [
+     "Rated to the original",
+     "Each part number delivers the OE amperage for its vehicle, so output matches the unit you take off."
+    ],
+    [
+     "Bolts in",
+     "Same mounting ears, same connector, same belt routing. No wiring changes."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "An alternator does two jobs: it recharges the battery and it runs the car once the engine is on. When it weakens, the battery drains slowly and the warning light comes on, often a few weeks before the car fails to start.",
+      "Ample alternators are 100% new and carry the same amperage rating as the original unit. Each one is covered for 1 year, with no core to return."
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Before you fit it",
+     "body": [
+      "Check the battery first. A weak battery will overwork a new alternator. Disconnect the negative terminal before you start, and keep a photo of the old belt routing on your phone."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Core charge",
+     "None"
+    ]
+   ],
+   "box": "Alternator.",
+   "notbox": null,
+   "warranty": "Covered for one year. No core charge: keep or recycle your old unit.",
+   "related": [
+    "starter",
+    "belt-tensioner",
+    "ignition-coil"
+   ]
+  },
+  {
+   "slug": "starter",
+   "name": "Starter motor",
+   "plural": "Starters",
+   "system": "Electrical",
+   "img": "starter",
+   "alt": "Ample starter motor",
+   "summary": "New starter cut to the OE mount and pinion for each vehicle, with no core to return.",
+   "checks": [
+    "100% new, not rebuilt",
+    "No core charge",
+    "1-year warranty"
+   ],
+   "facts_title": "New, with the pinion your flywheel expects.",
+   "facts": [
+    [
+     "100% new",
+     "Every component is new, not rebuilt from a used core."
+    ],
+    [
+     "Matched pinion",
+     "Tooth count and rotation match the original, so it meshes with the flywheel as the factory part did."
+    ],
+    [
+     "Bolts in",
+     "Same mounting holes, same solenoid terminals, same cable runs."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "A starter turns the engine until it fires, then disengages. The usual signs of a failing one are a single click, slow cranking with a good battery, or a grinding noise.",
+      "Ample starters are 100% new, with the OE pinion tooth count and rotation. Each one is covered for 1 year, with no core to return."
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Before you fit it",
+     "body": [
+      "Disconnect the battery before touching the main cable; it is live at all times. Test the battery and cables first. A clicking starter is often a weak battery or a corroded ground."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Voltage",
+     "12 V"
+    ],
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Core charge",
+     "None"
+    ]
+   ],
+   "box": "Starter.",
+   "notbox": null,
+   "warranty": "Covered for one year. No core charge: keep or recycle your old unit.",
+   "related": [
+    "alternator",
+    "ignition-coil",
+    "belt-tensioner"
+   ]
+  },
+  {
+   "slug": "ignition-coil",
+   "name": "Ignition coils",
+   "plural": "Ignition coils",
+   "system": "Engine",
+   "img": "ignitioncoil",
+   "alt": "Ample ignition coil",
+   "summary": "Replacement ignition coils in every style, matched to the original connector, mounting points and boot length.",
+   "checks": [
+    "Every coil style",
+    "Same connector and mounting points",
+    "One-year warranty"
+   ],
+   "facts_title": "The coil your engine came with.",
+   "facts": [
+    [
+     "Every style",
+     "Pencil, short-boot, pack, rail and canister coils, listed by vehicle."
+    ],
+    [
+     "Plugs straight in",
+     "Same connector, pin layout and mounting points as the part you remove."
+    ],
+    [
+     "Igniter where the original had one",
+     "Coils for engines with a built-in igniter come with one."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "rows",
+     "title": "Styles we carry",
+     "body": [
+      [
+       "Pencil (coil-on-plug)",
+       "One coil per cylinder, sitting in the plug well. No plug wires."
+      ],
+      [
+       "Coil-on-plug with short boot",
+       "Coil body sits on the valve cover with a boot down to the plug."
+      ],
+      [
+       "Coil pack (block)",
+       "One unit with several outputs, fed to the plugs by wires."
+      ],
+      [
+       "Coil rail",
+       "Several coils joined in one rail that fits all plugs at once."
+      ],
+      [
+       "Distributor (canister) coil",
+       "For older engines with a distributor."
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Why coils fail",
+     "body": [
+      "Heat cycles slowly crack the epoxy and age the boot. Voltage leaks out before it reaches the plug, the engine misfires, and unburnt fuel reaches the catalytic converter. Replacing a weak coil early protects the converter."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Style",
+     "Pencil, short boot, pack, rail or canister"
+    ]
+   ],
+   "box": null,
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "belt-tensioner",
+    "gaskets",
+    "starter"
+   ]
+  },
+  {
+   "slug": "belt-tensioner",
+   "name": "Belt tensioners",
+   "plural": "Belt tensioners",
+   "system": "Engine",
+   "img": "tensioner",
+   "alt": "Ample belt tensioner",
+   "summary": "Automatic belt tensioners and hydraulic tensioner dampers, matched to the original bracket, pulley and belt path.",
+   "checks": [
+    "Mechanical and hydraulic designs",
+    "Bolts to the original mount",
+    "One-year warranty"
+   ],
+   "facts_title": "Steady tension on the original mount.",
+   "facts": [
+    [
+     "Steady belt tension",
+     "The spring holds the load as the belt wears; the damper stops the arm from bouncing when the A/C or alternator kicks in."
+    ],
+    [
+     "Bolts to the original mount",
+     "Same bracket position, pulley size and indicator marks. No change to belt length or routing."
+    ],
+    [
+     "Two designs",
+     "Mechanical tensioners and hydraulic dampers, each fitted where the original engine uses one."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "rows",
+     "title": "Two designs",
+     "body": [
+      [
+       "Mechanical tensioner",
+       "A spring-loaded arm and pulley that hold the belt at the set load."
+      ],
+      [
+       "Hydraulic tensioner damper",
+       "A sealed, oil-filled strut that slows the arm’s movement, so the belt stays steady when loads change. Fitted where the original engine uses one."
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Signs a tensioner is worn",
+     "body": [
+      "Squeal on cold start, chirp at idle, the arm shaking at idle, oil on a hydraulic damper, or the belt riding off the edge of the pulley. A worn tensioner also loads the alternator and water pump bearings, so replace it with the belt."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Design",
+     "Mechanical or hydraulic damper"
+    ]
+   ],
+   "box": null,
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "alternator",
+    "water-pump",
+    "ignition-coil"
+   ]
+  },
+  {
+   "slug": "gaskets",
+   "name": "Gaskets and seals",
+   "plural": "Gaskets and seals",
+   "system": "Engine",
+   "img": "gasket",
+   "alt": "Ample valve cover gasket",
+   "summary": "Engine gaskets cut to the original layout.",
+   "checks": [
+    "Cut to the original layout",
+    "Ask us for the material by part number",
+    "One-year warranty"
+   ],
+   "facts_title": "Same layout as the gasket you remove.",
+   "facts": [
+    [
+     "Original layout",
+     "Same bore size, bolt pattern and passage map as the gasket you remove."
+    ],
+    [
+     "Named materials",
+     "Ask us for the material and layer count of your part number, so you know what you are fitting."
+    ],
+    [
+     "Fit notes included",
+     "Check head and block for flatness, use new bolts where the engine uses torque-to-yield bolts, and follow the engine maker’s torque sequence. Fit dry unless the service manual says otherwise."
+    ]
+   ],
+   "blocks": [],
+   "spec": [],
+   "box": null,
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "ignition-coil",
+    "belt-tensioner",
+    "water-pump"
+   ]
+  },
+  {
+   "slug": "camshaft-sensor",
+   "name": "Camshaft position sensor",
+   "plural": "Camshaft sensors",
+   "system": "Engine",
+   "img": "drawing-sensor",
+   "drawing": true,
+   "alt": "Drawing of a camshaft position sensor",
+   "summary": "Camshaft position sensors listed by vehicle, engine and OE number. The sensor tells the engine computer where the camshaft is, so it can time fuel and spark.",
+   "checks": [
+    "Matched by OE number",
+    "Listed by engine",
+    "Check bank and position"
+   ],
+   "facts_title": "Match it by engine, bank and position.",
+   "facts": [
+    [
+     "Engine first",
+     "One model can use several sensors. Check the engine size next to your vehicle in the list."
+    ],
+    [
+     "Bank and position",
+     "V6 and V8 engines often use a different sensor on each bank, or on the intake and exhaust side. The list shows the position where it matters."
+    ],
+    [
+     "Compare the number",
+     "The OE number is printed on many original sensors. Search it to see the matching Ample part."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Signs of a failing sensor",
+     "body": [
+      "A check engine light, a long crank before starting, rough running or stalling can all point to a camshaft sensor. Other faults cause the same symptoms, so read the trouble code before you replace it."
+     ]
+    }
+   ],
+   "spec": [],
+   "box": null,
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "crankshaft-sensor",
+    "ignition-coil",
+    "gaskets"
+   ]
+  },
+  {
+   "slug": "crankshaft-sensor",
+   "name": "Crankshaft position sensor",
+   "plural": "Crankshaft sensors",
+   "system": "Engine",
+   "img": "drawing-sensor",
+   "drawing": true,
+   "alt": "Drawing of a crankshaft position sensor",
+   "summary": "Crankshaft position sensors listed by vehicle, engine and OE number. The sensor reads engine speed and crank position for the engine computer.",
+   "checks": [
+    "Matched by OE number",
+    "Listed by engine",
+    "Check the build date notes"
+   ],
+   "facts_title": "Match it by engine and OE number.",
+   "facts": [
+    [
+     "Engine first",
+     "One model can use several sensors. Check the engine size next to your vehicle in the list."
+    ],
+    [
+     "Read the notes",
+     "Some sensors changed partway through a model year. The notes show the build date where it matters."
+    ],
+    [
+     "Compare the number",
+     "The OE number is printed on many original sensors. Search it to see the matching Ample part."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Signs of a failing sensor",
+     "body": [
+      "An engine that cranks but does not start, or cuts out when hot, can point to a crankshaft sensor. Other faults cause the same symptoms, so read the trouble code before you replace it."
+     ]
+    }
+   ],
+   "spec": [],
+   "box": null,
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "camshaft-sensor",
+    "ignition-coil",
+    "starter"
+   ]
+  },
+  {
+   "slug": "ac-compressor",
+   "name": "A/C compressor",
+   "plural": "A/C compressors",
+   "system": "A/C and heat",
+   "img": "compressor",
+   "alt": "Ample A/C compressor",
+   "summary": "A compressor built to the OE pattern for each vehicle, pre-filled with compressor oil and covered for one year.",
+   "checks": [
+    "Pre-filled with compressor oil",
+    "Matched to the vehicle by part number",
+    "One-year warranty"
+   ],
+   "facts_title": "Matched to the vehicle, oil already in.",
+   "facts": [
+    [
+     "Matched to the vehicle",
+     "Compressor type, pulley, mounting and electrical connector follow the original part for each listed application."
+    ],
+    [
+     "Pre-filled with oil",
+     "Each unit ships with compressor oil already inside. Check the vehicle’s under-hood label for the total system charge."
+    ],
+    [
+     "One-year warranty",
+     "Covered for one year from purchase."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Before you install",
+     "body": [
+      "A failed compressor sends debris through the system. Replace the receiver-drier or accumulator and the orifice tube or expansion valve, and flush the lines. On most cars built after 2002, replace the condenser too, because its narrow tubes cannot be flushed clean.",
+      "Check the oil type and amount on the under-hood label, turn the shaft by hand about 10 times before start-up, and pull vacuum for at least 45 minutes."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Refrigerant",
+     "R134a or R1234yf"
+    ],
+    [
+     "Oil",
+     "Pre-filled"
+    ]
+   ],
+   "box": "Compressor, pre-filled with oil.",
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "ac-condenser",
+    "heater-core",
+    "cabin-air-filter"
+   ]
+  },
+  {
+   "slug": "ac-condenser",
+   "name": "A/C condenser",
+   "plural": "A/C condensers",
+   "system": "A/C and heat",
+   "img": "condenser",
+   "alt": "Ample A/C condenser",
+   "summary": "A brazed aluminum condenser cut to the OE size and fitting layout, with a receiver-drier fitted wherever the original condenser had one.",
+   "checks": [
+    "Receiver-drier where the original has one",
+    "OE size and fitting layout",
+    "One-year warranty"
+   ],
+   "facts_title": "The same core, in the same place.",
+   "facts": [
+    [
+     "Same core as the original",
+     "Core size and fitting positions match the OE part for each listed vehicle."
+    ],
+    [
+     "Brazed in one piece",
+     "Tubes, fins and headers are brazed into one piece."
+    ],
+    [
+     "Drier where the original has one",
+     "If the original condenser carries a receiver-drier, the Ample part comes with one fitted."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Why replace, not flush",
+     "body": [
+      "Modern condensers use narrow parallel tubes. Debris from a failed compressor lodges in them and cannot be flushed out, so the condenser is replaced along with the compressor."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Receiver-drier",
+     "Included where the OE condenser has one"
+    ],
+    [
+     "Refrigerant",
+     "R134a or R1234yf"
+    ]
+   ],
+   "box": "Condenser, with receiver-drier where the original had one.",
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "ac-compressor",
+    "radiator",
+    "heater-core"
+   ]
+  },
+  {
+   "slug": "heater-core",
+   "name": "Heater core",
+   "plural": "Heater cores",
+   "system": "A/C and heat",
+   "img": "heatercore",
+   "alt": "Ample heater core",
+   "summary": "A heater core built to the OE size, with inlet and outlet pipes in the original positions, covered for one year.",
+   "checks": [
+    "OE size",
+    "Pipes in the original positions",
+    "One-year warranty"
+   ],
+   "facts_title": "Fits the heater box as it is.",
+   "facts": [
+    [
+     "Fits the heater box as is",
+     "Core size, tank shape and pipe positions match the original part for each listed vehicle. No trimming."
+    ],
+    [
+     "Pipes where they belong",
+     "Inlet and outlet pipes sit in the original positions, so the factory hoses reach."
+    ],
+    [
+     "One-year warranty",
+     "Covered for one year from purchase."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Before you install",
+     "body": [
+      "Flush the cooling system and refill with the coolant type the vehicle maker specifies. Old or mixed coolant is a common cause of heater core leaks."
+     ]
+    }
+   ],
+   "spec": [],
+   "box": "Heater core.",
+   "notbox": null,
+   "warranty": "Covered for one year from purchase.",
+   "related": [
+    "ac-compressor",
+    "ac-condenser",
+    "cabin-air-filter"
+   ]
+  },
+  {
+   "slug": "power-steering-pump",
+   "name": "Power steering pump",
+   "plural": "Power steering pumps",
+   "system": "Steering",
+   "img": "pspump",
+   "alt": "Ample power steering pump",
+   "summary": "A brand-new hydraulic pump built to the OE mounting and port pattern. No core to return.",
+   "checks": [
+    "Brand new, no core charge",
+    "Tested before it ships",
+    "1-year warranty"
+   ],
+   "facts_title": "Same mounts, same lines, all new.",
+   "facts": [
+    [
+     "Same mounts, same lines",
+     "Bolts to the original bracket and takes the original pressure and return lines."
+    ],
+    [
+     "Brand new, no core",
+     "Every part of the pump is new. Nothing is reused from an old unit, and there is no core to send back."
+    ],
+    [
+     "Tested before it ships",
+     "Every pump is tested by the maker before it is packed."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Compare the new pump with the old one before you start: ports, mounting points, pulley.",
+        "If the old fluid is dark or has metal in it, flush the system first. Debris from a failed pump will damage the new one.",
+        "Fill with the fluid the vehicle maker specifies. Raise the front wheels, start the engine and turn the wheel lock to lock several times without holding it at the stop. Top up and check for leaks."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Signs it is time",
+     "body": [
+      "A whine that rises with engine speed, heavy steering at parking speed, or fluid that keeps dropping are the common signs of a worn pump. Check the belt and fluid level first. Low fluid from a leaking hose or rack will make any pump whine."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Type",
+     "Hydraulic"
+    ],
+    [
+     "Core charge",
+     "None"
+    ]
+   ],
+   "box": "Pump.",
+   "notbox": "Hoses, fluid.",
+   "warranty": "Covered for one year. No core charge.",
+   "related": [
+    "rack-and-pinion",
+    "belt-tensioner",
+    "alternator"
+   ]
+  },
+  {
+   "slug": "rack-and-pinion",
+   "name": "Rack and pinion",
+   "plural": "Rack and pinion",
+   "system": "Steering",
+   "img": "rack",
+   "alt": "Ample steering rack",
+   "summary": "A brand-new steering rack, not remanufactured, that fits the OE mounts. Inner tie rods come fitted. No core to return. Available in hydraulic and electric (EPS) versions to match your vehicle.",
+   "checks": [
+    "Brand new, no core charge",
+    "Inner tie rods fitted",
+    "1-year warranty"
+   ],
+   "facts_title": "A new rack, with inner tie rods fitted.",
+   "facts": [
+    [
+     "Brand new, not remanufactured",
+     "Every part of the unit is new, including the seals, boots and inner tie rods. Nothing is reused from an old core."
+    ],
+    [
+     "Hydraulic and electric",
+     "Hydraulic and electric (EPS) racks are both stocked, each matched to the system your vehicle has."
+    ],
+    [
+     "Tested before it ships",
+     "Every rack is tested by the maker before it is packed."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       "Hydraulic racks",
+       [
+        "Flush the system when fitting a hydraulic rack. Contaminated fluid from the old unit is the most common cause of early seal failure.",
+        "Centre the rack and steering wheel before connecting the column.",
+        "Book a wheel alignment after fitting. Toe will change."
+       ]
+      ],
+      [
+       "Electric (EPS) racks",
+       [
+        "Disconnect the battery before unplugging the rack.",
+        "Centre the rack and steering wheel before connecting the column.",
+        "Many vehicles need the steering angle sensor or EPS module calibrated with a scan tool after fitting. Check the service information for your vehicle.",
+        "Book a wheel alignment after fitting."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Signs it is time",
+     "body": [
+      "Play or wander on centre, a clunk over bumps from the front end, or steering that is heavier one way than the other. On hydraulic racks, fluid on the boots or under the front of the car. On electric racks, a power steering warning light or assist that cuts in and out."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Condition",
+     "New"
+    ],
+    [
+     "Type",
+     "Hydraulic or electric (EPS)"
+    ],
+    [
+     "Inner tie rods",
+     "Included"
+    ],
+    [
+     "Outer tie rod ends",
+     "Not included. Reuse yours or buy separately."
+    ],
+    [
+     "Core charge",
+     "None"
+    ]
+   ],
+   "box": "Rack with inner tie rods fitted.",
+   "notbox": "Outer tie rod ends, fluid.",
+   "warranty": "Covered for one year. No core charge: keep or recycle your old rack.",
+   "related": [
+    "power-steering-pump",
+    "brake-caliper",
+    "abs-sensor"
+   ]
+  },
+  {
+   "slug": "engine-air-filter",
+   "name": "Engine air filter",
+   "plural": "Engine air filters",
+   "system": "Filters",
+   "img": "airfilter",
+   "alt": "Ample engine air filters",
+   "summary": "A pleated paper air filter cut to OE dimensions. Fits the original airbox and seals the way the factory filter does.",
+   "checks": [
+    "Cut to OE frame dimensions",
+    "Dry media, nothing to oil",
+    "Replace every 20,000 km or per your owner’s manual"
+   ],
+   "facts_title": "Clean air in. Nothing around it.",
+   "facts": [
+    [
+     "OE frame, OE fit",
+     "Same outer dimensions and seal profile as the part it replaces. No foam shims, no trimming."
+    ],
+    [
+     "Sealed against bypass",
+     "Air that slips around a filter is unfiltered air. The seal sits on the housing lip so it cannot."
+    ],
+    [
+     "Pleated paper media",
+     "Many pleats give a large surface in a small frame, so the filter can hold a full service interval of dirt."
+    ],
+    [
+     "Dry and sensor safe",
+     "No oil or tacky coating to drift onto the mass airflow sensor."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "The engine air filter is the only thing between road dust and the cylinders. Ours is cut to the same frame dimensions as the original part, so the airbox lid closes and seals the way it did from the factory. The pleated paper media catches dust, sand and grit, and the seal around the edge makes sure every bit of air the engine breathes passes through it.",
+      "A clogged air filter does not fail loudly. It chokes the engine a little at a time. Check it at every oil change. If it looks grey or you can’t see light through the pleats, change it."
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "How often should I change it?",
+       "Every 20,000 km, or at the interval in your owner’s manual. Sooner on gravel roads or in dusty areas."
+      ],
+      [
+       "How do I know it is dirty?",
+       "Hold it up to a light. If the pleats are grey and little light comes through, replace it."
+      ],
+      [
+       "Do I need to oil it?",
+       "No. It is a dry filter. Install it as it comes."
+      ]
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Media",
+     "Pleated paper"
+    ]
+   ],
+   "box": "One filter element.",
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "cabin-air-filter",
+    "ignition-coil",
+    "belt-tensioner"
+   ]
+  },
+  {
+   "slug": "cabin-air-filter",
+   "name": "Cabin air filter",
+   "plural": "Cabin air filters",
+   "system": "Filters",
+   "img": "cabinfilter",
+   "alt": "Ample cabin air filters, charcoal and standard",
+   "summary": "Three grades, one fit. Standard, charcoal and HEPA cabin filters cut to OE dimensions for the original housing.",
+   "checks": [
+    "Standard, charcoal and HEPA grades",
+    "Cut to OE dimensions",
+    "Slides into the original housing"
+   ],
+   "facts_title": "Clean air in the cabin.",
+   "facts": [
+    [
+     "Activated charcoal",
+     "Charcoal is treated so each grain is full of tiny pores. Gases and odour molecules stick to that surface as air passes through. That is how the charcoal grade takes out the diesel smell a particle filter lets through."
+    ],
+    [
+     "A frame that holds its shape",
+     "The frame is firm enough to slide in square and seal at the edges. A soft or warped frame leaves gaps, and air through a gap is unfiltered air."
+    ],
+    [
+     "HEPA media",
+     "The finest media we stock, for pollen, smoke and soot."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "grades",
+     "title": "Choose your grade",
+     "body": null
+    },
+    {
+     "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "Everything that comes out of your vents passes through this filter first. Ours comes in three grades and all of them fit the same way: cut to the dimensions of the original, in a firm frame that slides into the housing and seals at the edges.",
+      "The standard grade catches dust, pollen and road grit. The charcoal grade adds a layer of activated charcoal that soaks up exhaust fumes and outside smells, which helps a lot in stop-and-go traffic. The HEPA grade uses our finest media, for drivers with allergies or anyone driving through smoke season.",
+      "A loaded cabin filter weakens airflow at the vents, makes the A/C and heater work harder and can start to smell musty. If the fan is loud but the air is weak, or the windows fog up more than they used to, check the filter first. Most makers suggest a new one every year or 20,000 km, and sooner on gravel roads or in pollen and wildfire season."
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Which grade should I buy?",
+       "Standard if you mostly drive highway and country roads. Charcoal if you sit in city traffic or smell exhaust in the cabin. HEPA if anyone in the car has allergies or asthma, or you drive through wildfire smoke."
+      ],
+      [
+       "How often should I change it?",
+       "Once a year or every 20,000 km, or at the interval in your owner’s manual. Sooner if the air from the vents gets weak or smells musty."
+      ]
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Grade",
+     "Standard, charcoal or HEPA"
+    ],
+    [
+     "Activated charcoal layer",
+     "Charcoal grade"
+    ]
+   ],
+   "box": "One filter.",
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "engine-air-filter",
+    "heater-core",
+    "ac-compressor"
+   ],
+   "part_checks": [
+    "Cut to OE dimensions",
+    "Slides into the original housing",
+    "Ask us for standard, charcoal or HEPA"
+   ]
+  },
+  {
+   "slug": "wiper-motor",
+   "name": "Wiper motor",
+   "plural": "Wiper motors",
+   "system": "Wipers",
+   "img": "wipermotor",
+   "alt": "Ample wiper motor",
+   "summary": "A replacement 12 V wiper motor for front and rear wipers, built to fit the factory mount and connector.",
+   "checks": [
+    "Front and rear motors",
+    "Linkage included on select part numbers",
+    "1-year warranty, no mileage limit"
+   ],
+   "facts_title": "Front or rear, on the factory mount.",
+   "facts": [
+    [
+     "Front and rear",
+     "Motors for both the windshield and the rear window, listed by vehicle."
+    ],
+    [
+     "Factory fit",
+     "Same mounting points and same plug as the part it replaces. No drilling, no adapters, no rewiring."
+    ],
+    [
+     "Motor or motor with linkage",
+     "Where the part number includes the linkage, you replace both in one job."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "What you are fitting",
+     "body": [
+      "A wiper motor for front or rear wipers, matched to your vehicle by part number. It bolts to the factory mounting points and plugs into the factory connector, with no splicing. Some part numbers come with the wiper linkage attached, so the motor and linkage go in as one unit."
+     ]
+    },
+    {
+     "kind": "prose",
+     "title": "Check before you replace",
+     "body": [
+      "If only one speed works, or the arms stop partway across the glass, check the fuse, switch and linkage before replacing the motor. A seized linkage can stall a new motor."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Position",
+     "Front or rear"
+    ],
+    [
+     "Voltage",
+     "12 V"
+    ],
+    [
+     "Linkage included",
+     "On select part numbers"
+    ]
+   ],
+   "box": "Wiper motor. Wiper linkage on part numbers listed as motor and linkage.",
+   "notbox": "Washer pump, wiring harness.",
+   "warranty": "Covered for one year, with no mileage limit.",
+   "related": [
+    "alternator",
+    "cabin-air-filter",
+    "led-bulbs"
+   ]
+  },
+  {
+   "slug": "led-bulbs",
+   "name": "LED bulbs",
+   "plural": "LED bulbs",
+   "system": "Lighting",
+   "img": "lighting",
+   "alt": "Ample LED bulbs",
+   "sub": "Fog and off-road",
+   "summary": "LED replacement bulbs for fog lamps and off-road use. Sealed to IP68 and sold in pairs.",
+   "use": "These bulbs are sold for fog lamps and off-road use. LED bulbs in halogen headlamps are not approved for road use under US FMVSS 108 or Canadian CMVSS 108. Check your local rules.",
+   "checks": [
+    "Two bulbs in every box",
+    "Sealed to IP68",
+    "Lab-tested against halogen"
+   ],
+   "facts_title": "Sealed, tested and sold as a pair.",
+   "facts": [
+    [
+     "IP68 sealed",
+     "Rated dust-tight and protected against immersion in water."
+    ],
+    [
+     "2,000 ft beam",
+     "Rated beam distance of 2,000 ft."
+    ],
+    [
+     "Lab-tested",
+     "Tested in a lab against halogen bulbs. Every bulb is verified and tested."
+    ]
+   ],
+   "blocks": [
+    {
+     "kind": "prose",
+     "title": "Before you fit them",
+     "body": [
+      "An LED bulb is longer than the halogen bulb it replaces, so check the space behind the housing before you order. Use the zip ties and tape in the box to secure the driver and cable away from moving parts.",
+      "Have the lamps re-aimed after install."
+     ]
+    }
+   ],
+   "spec": [
+    [
+     "Ingress rating",
+     "IP68"
+    ],
+    [
+     "Beam distance",
+     "2,000 ft"
+    ]
+   ],
+   "box": "2 LED bulbs, user manual, zip ties and double-sided tape for securing the driver and cable.",
+   "notbox": null,
+   "warranty": null,
+   "related": [
+    "wiper-motor",
+    "alternator",
+    "cabin-air-filter"
+   ]
+  }
+ ]
+}

@@ -33,11 +33,10 @@ jobs:
       - name: Install build deps
         run: npm ci
 
-      # Compiles JSX (drops in-browser Babel), swaps React to production
-      # builds, tightens the CSP, and prerenders SEO stub pages + sitemap.
-      # The source tree stays zero-build for the localhost editor.
+      # Generates the static site (site/) into dist/, then checks every
+      # internal link, anchor and file reference before anything is deployed.
       - name: Build deploy artifact
-        run: npm run build
+        run: npm run build && npm run check
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

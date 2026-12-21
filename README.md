@@ -1,3 +1,23 @@
+# Ample website
+
+The live site is generated from `site/` into `dist/` as plain static pages. No framework, no runtime dependencies.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds `dist/`, which the deploy workflow publishes when `main` changes |
+| `npm run check` | Checks every internal link, heading and page title in `dist/` |
+| `npm run build:preview` | Builds `dist-preview/`, which opens from a folder with no server |
+| `npm run build:legacy` | Builds the previous single-page site from `project/` |
+
+- `site/data/products.json`: copy for the part lines.
+- `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand.
+- `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.
+- `site/build.mjs`, `site/lib/`: the pages. `site/static/`: styles, script, fonts and images.
+
+The rest of this file is about `project/`, the previous site.
+
+---
+
 # CODING AGENTS: READ THIS FIRST
 
 This is a **handoff bundle** from Claude Design (claude.ai/design).
