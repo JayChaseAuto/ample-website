@@ -13,6 +13,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadData, slug, yearList, yearText } from './lib/data.mjs';
+import { about, companions, questions } from './lib/partcopy.mjs';
 import { BAR, EMAIL, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -141,6 +142,11 @@ ${numberBand}<div class="end"></div>`,
 });
 
 // ---------------------------------------------------------------- product lines
+/** one part in a list for one vehicle; the whole card opens the part */
+const partCard = ({ part: p, row: r }) => `<li class="vrow" data-y="${r.years}"><span class="th"><img src="{R}img/${pic(bySlug[p.t], 't')}" alt="" width="480" height="480" loading="lazy"></span>
+<div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
+<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}</div>
+<a class="btn ink sm" href="{R}${partUrl(p)}" aria-label="View ${p.n}">View part</a></li>`;
 function block(b) {
   let x;
   if (b.kind === 'prose') x = `<div>${b.body.map((p) => `<p class="${b.lead ? 'lead' : 'p'}">${esc(p)}</p>`).join('')}</div>`;
@@ -155,6 +161,7 @@ function block(b) {
   } else throw new Error(`unknown block ${b.kind}`);
   return `<section class="blk"><h2>${esc(b.title)}</h2>${x}</section>`;
 }
+const factList = (f) => `<ol class="facts n${f.length}">${f.map(([h, t], i) => `<li><span class="hd c" aria-hidden="true">0${i + 1}</span><h3 class="h3">${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>`;
 const flat = (t) => by(t).flatMap((p) => p.rows.map((r) => ({ p, r }))).sort((a, b) => a.r.make.localeCompare(b.r.make) || a.r.model.localeCompare(b.r.model, 'en', { numeric: true }) || a.r.years.localeCompare(b.r.years));
 const pads = (t) => t === 'brake-pads';
 const refCol = (t) => pads(t) ? 'FMSI' : 'OE no.';
@@ -174,6 +181,16 @@ ${KEY}
 <details class="box"><summary class="hd">All ${numbers.length} ${T.one} part numbers</summary><div class="nums">${numbers.map((p) => `<a href="{R}${partUrl(p)}">${p.n}</a>`).join('')}</div></details>
 </section>`;
 }
+/** what the line covers, from the fitment data */
+function rangeBlock(t) {
+  const rows = by(t).flatMap((p) => p.rows), T = TYPES[t], count = {}, seen = new Set();
+  for (const r of rows) { const k = `${r.make} ${r.model}`; if (!seen.has(k)) { seen.add(k); count[r.make] = (count[r.make] || 0) + 1; } }
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([m]) => m), pos = {};
+  if (hasPos(t)) for (const p of by(t)) for (const w of new Set(p.rows.flatMap((r) => r.pos.match(/Front|Rear/g) || []))) pos[w] = (pos[w] || 0) + 1;
+  return block({ kind: 'prose', title: 'What we cover', body: [
+    `We list ${plural(by(t).length, `${T.one.replace(/s$/, '')} part number`)} for ${plural(seen.size, 'model')} from ${plural(top.length, 'make')}, model years ${span(yearsOf(rows))}.${top.length > 3 ? ` The widest coverage is for ${list(top.slice(0, 5))}.` : ''}${pos.Front && pos.Rear ? ` ${pos.Front} numbers fit the front and ${pos.Rear} fit the rear.` : ''}`,
+    `Search by vehicle, by Ample number or by ${T.ref} number. Every part number has its own page with the full vehicle list${by(t).every(ref) && !pads(t) ? ', the OE number' : ''} and fitting notes. If yours is not listed, send us your VIN.`] });
+}
 const code = (t) => Object.keys(TYPES).indexOf(t).toString(36); // one letter per line in data/vehicles.js
 for (const p of products) {
   const has = TYPES[p.slug], path = `parts/${p.slug}/`, trail = [['Parts', 'parts/'], [p.system, `parts/#${sysId(p.system)}`], [p.name]];
@@ -188,9 +205,9 @@ ${p.use ? `<p class="use"><strong>Fog and off-road use</strong>${esc(p.use)}</p>
 <div class="cta">${has ? '<a class="btn" href="#fitment">See what it fits</a>' : ''}<a class="btn${has ? ' line' : ''}" href="{R}contact/?part=${encodeURIComponent(p.name)}">Ask about this part</a></div></div>
 <div class="shot"><img src="{R}img/${p.slug === 'starter' ? 'starter-hero-1280.webp' : p.slug === 'brake-caliper' ? 'caliper-hero-1280.webp' : pic(p, 'c')}" alt="${esc(p.alt)}" width="900" height="700" fetchpriority="high"></div></div></div></section>
 ${has ? lookup('Does it fit?', 'Check fitment', p.slug, code(p.slug)) : '<div class="lift"></div>'}
-<section class="wrap sec"><h2 class="h2">${esc(p.facts_title)}</h2><ol class="facts n${p.facts.length}">${p.facts.map(([h, t], i) => `<li><span class="hd c" aria-hidden="true">0${i + 1}</span><h3 class="h3">${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')}</ol></section>
+<section class="wrap sec"><h2 class="h2">${esc(p.facts_title)}</h2>${factList(p.facts)}</section>
 ${has ? fitSection(p.slug) : askBand('Will it fit your vehicle?', `We have not listed vehicles for ${p.plural.replace(/^[A-Z](?![A-Z/])/, (c) => c.toLowerCase())} online yet. Send your VIN and we will confirm the part number.`, `contact/?part=${encodeURIComponent(p.name)}`)}
-<div class="wrap sec">${p.blocks.map(block).join('\n')}</div>
+<div class="wrap sec">${[...p.blocks.slice(0, -1).map(block), has ? rangeBlock(p.slug) : '', block(p.blocks.at(-1))].join('\n')}</div>
 ${p.spec.length || p.box ? `<section class="wrap sec"><div class="spec">${p.spec.length || has ? `<div><h2>Specifications</h2><dl>${[...(has ? [['Part numbers', `${nums.length}, listed above`]] : []), ...p.spec].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>` : ''}
 ${p.box || p.warranty ? `<div>${p.box ? `<h2>In the box</h2><p>${esc(p.box)}</p>${p.notbox ? `<h3>Not in the box</h3><p>${esc(p.notbox)}</p>` : ''}` : ''}${p.warranty ? `<h3>Warranty</h3><p>${esc(p.warranty)}</p>` : ''}</div>` : ''}</div></section>` : ''}
 <section class="wrap sec"><h2 class="h2">Often replaced together</h2><div class="tiles gap">${rel.map(tile).join('')}<a class="tile all" href="{R}parts/#${sysId(p.system)}">${BAR}<span class="hd">All ${p.system === 'A/C and heat' ? 'A/C and heat' : p.system.toLowerCase()} parts</span></a></div></section>
@@ -199,6 +216,17 @@ ${p.box || p.warranty ? `<div>${p.box ? `<h2>In the box</h2><p>${esc(p.box)}</p>
 }
 
 // ---------------------------------------------------------------- one page per part number
+const orderOf = Object.keys(TYPES);
+/** facts and blocks of the line that hold for this one part number */
+function partFacts(p, line) {
+  const f = line.part_facts || line.facts, type = p.spec?.find(([k]) => k === 'Type')?.[1];
+  return Array.isArray(f) ? f : [line.facts[0], f[type], ...line.facts.slice(2)];
+}
+function partBlocks(p, line) {
+  const type = p.spec?.find(([k]) => k === 'Type')?.[1], other = p.t !== 'rack-and-pinion' ? null : /^Electric/.test(type) ? /hydraulic racks/i : /electric (\(EPS\) )?racks/i;
+  return line.blocks.filter((b) => !b.line_only).map((b) => !other ? b : b.kind === 'steps' ? { ...b, body: b.body.filter(([h]) => !other.test(h)) }
+    : { ...b, body: b.body.map((t) => t.split(/(?<=\.) /).filter((x) => !other.test(x)).join(' ')) });
+}
 const indexable = (rows) => rows.some((r) => r.conf !== 'c');
 for (const p of parts) {
   const T = TYPES[p.t], line = bySlug[p.t], path = partUrl(p), pos = posText(p), years = span(yearsOf(p.rows));
@@ -208,17 +236,24 @@ for (const p of parts) {
   const shared = line.spec.filter(([k]) => k === 'Condition' || k === 'Core charge');
   const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
   const trail = [['Parts', 'parts/'], [line.plural, `parts/${p.t}/`], [p.n]];
+  const type = p.t === 'rack-and-pinion' ? { Hydraulic: 'hydraulic ', 'Electric (EPS)': 'electric (EPS) ' }[sold.Type] || '' : '';
+  const o = { noun: type + one(p), pos, isPads: pads(p.t), showPos: hasPos(p.t), engines: TYPES[p.t].col === 'Engine' && p.t !== 'cabin-air-filter', ref: ref(p), line };
+  const text = about(p, o), facts = partFacts(p, line), mates = companions(p, { vehicles, order: orderOf, related: line.related });
   page(path, {
     title: `${name}${ref(p) ? `, ${T.ref} ${ref1(p)}` : ''} | Ample`, section: 'parts', noindex: !indexable(p.rows),
     desc: `Ample ${name}. ${ref(p) ? `${refName(p)} ${ref1(p)}. ` : ''}Fits ${years} ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${veh.length - 3} more` : ''}.${line.warranty ? ' New, 1-year warranty.' : ''}`,
-    ld: [crumbLd(trail, path), { '@type': 'Product', name: `Ample ${name}`, sku: p.n, mpn: p.n, brand: { '@type': 'Brand', name: 'Ample' }, category: line.plural, image: `${SITE_URL}img/${pic(line, 'c')}`, url: SITE_URL + path, itemCondition: 'https://schema.org/NewCondition', description: `${line.summary}`, additionalProperty: spec.slice(1).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) }],
+    ld: [crumbLd(trail, path), { '@type': 'Product', name: `Ample ${name}`, sku: p.n, mpn: p.n, brand: { '@type': 'Brand', name: 'Ample' }, category: line.plural, image: `${SITE_URL}img/${pic(line, 'c')}`, url: SITE_URL + path, itemCondition: 'https://schema.org/NewCondition', description: text[0], additionalProperty: spec.slice(1).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) }],
     body: `<section class="dark hero"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${p.n}</h1><p class="in">${esc(`${pos ? `${pos} ${one(p)}` : cap(p)}. Fits ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${plural(veh.length - 3, 'more model')}` : ''}, ${years}.`)}</p>
 <ul class="pts">${(line.part_checks || line.checks).map((c) => `<li><span>${esc(c)}</span></li>`).join('')}</ul><div class="cta"><a class="btn" href="{R}contact/?part=${encodeURIComponent(p.n)}">Ask about ${p.n}</a><a class="btn line" href="{R}parts/${p.t}/">About our ${T.many}</a></div></div>
 <div class="shot"><img src="{R}img/${pic(line, 'c')}" alt="${esc(line.alt)}" width="900" height="700"></div></div></div></section>
 <section class="wrap sec"><h2 class="h2">Vehicles it fits</h2><div class="scroll gap"><table class="ft stack">${tableHead(p.t, '<th scope="col">Vehicle</th><th scope="col">Years</th>', false)}<tbody>
 ${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td>${detailCell(p, r)}<td class="w">${fit(r.conf)}</td>${noteCell(p, r)}</tr>`).join('\n')}
 </tbody></table></div>${KEY}</section>
+<div class="wrap sec">${block({ kind: 'prose', title: `About ${p.n}`, body: text })}</div>
+<section class="wrap sec"><h2 class="h2">${esc(line.part_facts_title || line.facts_title)}</h2>${factList(facts)}</section>
 <section class="wrap sec"><div class="spec"><div><h2>Specifications</h2><dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${box || line.warranty ? `<div>${box ? `<h2>In the box</h2><p>${esc(box)}</p>` : ''}${line.warranty ? `<h${box ? 3 : 2}>Warranty</h${box ? 3 : 2}><p>${esc(line.warranty)}</p>` : ''}</div>` : ''}</div></section>
+<div class="wrap sec">${[...partBlocks(p, line), { kind: 'rows', title: `Questions about ${p.n}`, body: questions(p, o) }].map(block).join('\n')}</div>
+${mates ? `<section class="wrap sec"><div class="row"><h2 class="h2">Also for the ${esc(mates.model.name)}</h2><a class="tl" href="{R}${vehUrl(mates.model)}">See all its parts</a></div><p class="mut gap0">Other Ample parts we list for the ${mates.years} ${esc(mates.model.name)}. Check the years and notes for each one.</p><ul class="vlist gap">${mates.items.map(({ part, row, years }) => partCard({ part, row: { ...row, years } })).join('\n')}</ul></section>` : ''}
 ${askBand('Not sure it is your trim?', 'Send us your VIN and we will confirm the right part before you order.', `contact/?part=${encodeURIComponent(p.n)}`)}
 <div class="end"></div>`,
   });
@@ -248,10 +283,6 @@ ${askBand('Model not listed?', 'Send us your VIN and we will look it up.', `cont
     const path = mp + slug(model) + '/', name = `${make} ${model}`, years = yearsOf(items.map((x) => x.row)), types = vehTypes(items), kinds2 = several(types);
     const last = (x) => Math.max(...yearList(x.row.years));
     items.sort((a, b) => types.indexOf(a.part.t) - types.indexOf(b.part.t) || last(b) - last(a) || a.row.pos.localeCompare(b.row.pos) || a.part.n.localeCompare(b.part.n, 'en', { numeric: true }));
-    const row = ({ part: p, row: r }) => `<li class="vrow" data-y="${r.years}"><span class="th"><img src="{R}img/${pic(bySlug[p.t], 't')}" alt="" width="480" height="480" loading="lazy"></span>
-<div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
-<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}</div>
-<a class="btn ink sm" href="{R}${partUrl(p)}" aria-label="View ${p.n}">View part</a></li>`;
     const crumbs = [['Vehicles', 'vehicles/'], [make, mp], [model]];
     const groups = systems.map((s) => [s, items.filter((x) => bySlug[x.part.t].system === s)]).filter(([, x]) => x.length);
     page(path, {
@@ -260,7 +291,7 @@ ${askBand('Model not listed?', 'Send us your VIN and we will look it up.', `cont
       body: `<section class="dark hero"><div class="wrap">${crumb(crumbs)}<div class="cols vh"><div>${BAR}<h1>Parts for the <span id="vy"></span>${esc(name)}</h1><p class="in">${upper(kinds2)} matched by model and year. Check the notes for your engine, trim or brake size.</p></div>
 <div class="panel"><p class="lab">Your vehicle</p><p class="hd v">${esc(name)}</p><label class="fld lab">Year<select id="vyear" data-v="${esc(name)}" autocomplete="off"><option value="">All years</option>${[...years].sort((a, b) => b - a).map((y) => `<option>${y}</option>`).join('')}</select></label><a href="{R}vehicles/">Change vehicle</a></div></div></div></section>
 ${groups.length > 1 ? `<nav class="wrap gap2 chips" aria-label="Parts on this page">${groups.map(([s]) => `<a class="chip" href="#${sysId(s)}">${s}</a>`).join('')}</nav>` : ''}
-${groups.map(([s, x], i) => `<section class="wrap vsys ${i ? 'sec' : 'gap2'}" id="${sysId(s)}"><div class="syshead"><span class="tick" aria-hidden="true"></span><h2>${s}</h2><span class="lab n">${plural(x.length, 'match', 'matches')}</span></div><ul>${x.map(row).join('\n')}</ul><p class="none key" hidden>Nothing listed for that year. Send us your VIN and we will check.</p></section>`).join('\n')}
+${groups.map(([s, x], i) => `<section class="wrap vsys ${i ? 'sec' : 'gap2'}" id="${sysId(s)}"><div class="syshead"><span class="tick" aria-hidden="true"></span><h2>${s}</h2><span class="lab n">${plural(x.length, 'match', 'matches')}</span></div><ul>${x.map(partCard).join('\n')}</ul><p class="none key" hidden>Nothing listed for that year. Send us your VIN and we will check.</p></section>`).join('\n')}
 <div class="wrap">${KEY}</div>
 ${askBand('Need another part?', `Calipers, coils, tensioners, wiper motors and more. Send your VIN and we will confirm what fits your ${esc(model)}.`, `contact/?vehicle=${encodeURIComponent(name)}`, 'Ask us to check', ' data-ask')}
 ${guarantee()}<div class="end"></div>`,

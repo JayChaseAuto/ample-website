@@ -24,12 +24,14 @@ const units = read('starter-alternator-fitment.json');
 const more = ['abs-sensor', 'ac-compressor', 'filter', 'gasket', 'power-steering-pump', 'radiator-cooling', 'steering-rack', 'water-pump']
   .map((f) => [f, read(`${f}-fitment.json`)]);
 
-// Kept with the source files, not here: names to strip from notes ("sources"),
+// Kept with the source files, not here: notes to drop because they name a source ("sources"),
+// names to cut out of a note that is otherwise useful ("strip"),
 // notes that make a row "confirm before ordering" ("verify"), pad sources that count as
 // one catalogue ("single") or do not state the axle ("inferred"), patterns that
 // must never be written ("blocked"), and the "replaced" and "hold" parts.
-const { sources, verify, single, inferred, blocked, replaced: REPLACED, hold: HOLD } = JSON.parse(readFileSync(join(dir, 'private-rules.json'), 'utf8'));
+const { sources, strip, verify, single, inferred, blocked, replaced: REPLACED, hold: HOLD } = JSON.parse(readFileSync(join(dir, 'private-rules.json'), 'utf8'));
 const NAMES = sources.join('|');
+const STRIP = new RegExp(`\\s*\\b(${strip.join('|')})\\b`, 'gi');
 const SINGLE = new RegExp(single.join('|')), INFERRED = new RegExp(inferred.join('|'));
 
 const CONF = { High: 'h', Medium: 'm' }; // everything else is 'c'
@@ -41,7 +43,7 @@ const DROP = [
   new RegExp(`[^;]*\\b(${NAMES})\\b[^;]*`, 'gi'),
   /[^;]*\b(OEM number|Second source|Another brand lists|Other brands|Brands (give|list)|One brand plus|replacement number|Magnetic Coupling|Made in USA|w\/ Harness|with Harness)\b[^;]*/gi,
   /Engine from [^;]*/gi, /[^;]*\b(catalogue page|refer Illust)\b[^;]*/gi, /Position differs[^;]*/gi, /\bapplicable from[^;]*/gi, /\bNo\.\d\b/g, /\s*\[[A-Z0-9]{2,4}\]/g, /Built to 11\/29\/2011/g,
-  /Ford Recommends[^;]*/gi, /Also Recommended Are[^;]*/gi, /May Require Additional[^;]*/gi,
+  /From the remanufactured listing[^;]*/gi, /Ford Recommends[^;]*/gi, /Also Recommended Are[^;]*/gi, /May Require Additional[^;]*/gi,
   /Additional Kit Set[^;]*/gi, /Included Pad Install[^;]*/gi, /Original Equipment Pad Material[^;]*/gi,
   /In Supersession Process - Sell Down/gi, /Spreader Springs (Are )?(Not )?Included/gi,
   /Does Not Include Wear Sensor/gi, /& One Electronic Wear Sensor/gi, /Pad 1 Drilled/gi,
@@ -57,7 +59,7 @@ const emptyDate = (x) => { const m = /^(\d{4}).*(built from|From) ?[\d/]*(\d{4})
 
 function cleanNotes(raw, trim) {
   let s = (raw || '').replace(/\u00c2/g, '').replace(/Carmaker catalogue gives production years; [^;]*/i, 'Years are production years, so confirm the model year');
-  for (const re of DROP) s = s.replace(re, '');
+  for (const re of [STRIP, ...DROP]) s = s.replace(re, '');
   let more = false;
   const seg = s.split(';').map((x) => x.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '')).filter((x) => {
     if (/^\+\d+ more$/.test(x)) { more = true; return false; }
@@ -117,7 +119,7 @@ function rows(p, partFlag, engines) {
     let conf = partFlag || VERIFY.test(f.notes) || (!engines && !pos) ? 'c' : (CONF[f.confidence ?? p.confidence] || 'c');
     if (p.fmsi && conf === 'h' && SINGLE.test(f.source)) conf = 'm'; // two catalogues agree on the part, but only one on this row
     if (p.fmsi && p.axle === 'Front/Rear' && INFERRED.test(f.source)) conf = 'c';
-    const r = [f.make, modelName(f.make, f.model), f.years, (f.engines || []).join(', '), pos, conf, [MARKET.exec(f.model)?.[1], cleanNotes(f.notes, !p.fmsi)].filter(Boolean).join('; ')];
+    const r = [f.make, modelName(f.make, f.model), f.years, (f.engines || []).join(', '), pos, conf, [MARKET.exec(f.model)?.[1], cleanNotes(f.notes, !p.fmsi)].filter(Boolean).join('; ').replace(/^(Mexico|Canada); \1 market/, '$1')];
     const id = JSON.stringify(r); if (seen.has(id)) continue;
     seen.add(id); out.push(r);
   }

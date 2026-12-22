@@ -50,7 +50,8 @@
      "body": [
       "Ceramic brake pads made to the OE size and shape for each vehicle. The friction compound is pressed onto the backing plate in a closed mould, for even density across the set and the same feel on both wheels.",
       "Each pad is slotted and chamfered, backed by a rubberised noise shim, and heat-treated at the factory so it beds in within a few stops. Each set comes with a hardware kit."
-     ]
+     ],
+     "line_only": true
     },
     {
      "kind": "rows",
@@ -67,6 +68,31 @@
       [
        "Quiet at low speed",
        "A rubberised shim on the back of each pad and a slot and chamfer on the face damp the vibration that causes squeal."
+      ]
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "A high-pitched squeal when you brake. On many cars this is the wear indicator touching the rotor.",
+      "Grinding. The friction material is gone and metal is on metal, so check the rotors as well.",
+      "The brake pad warning light, on cars fitted with a wear sensor.",
+      "Friction material worn down to the minimum thickness in your service manual."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting steps",
+     "body": [
+      [
+       null,
+       [
+        "Compare the new pads with the old ones: shape, thickness and clip positions.",
+        "Clean the bracket and fit the new hardware from the kit. Check that the caliper slides move freely.",
+        "Keep grease, oil and brake fluid off the pad and rotor faces.",
+        "Pump the pedal until it is firm before you move the car, then bed the pads in."
+       ]
       ]
      ]
     },
@@ -96,8 +122,17 @@
       [
        "What does the code on the pad edge mean?",
        "The two letters are the SAE J866 friction code: the first is the cold friction rating, the second is the hot rating."
+      ],
+      [
+       "What is an FMSI number?",
+       "A standard number for the shape of a pad and its backing plate. If the FMSI number matches, the pad shape matches, whatever name is on the box."
+      ],
+      [
+       "How many wheels does one box do?",
+       "Two. A set has four pads, enough for both wheels on one axle."
       ]
-     ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -174,6 +209,54 @@
      "body": [
       "A sticking or leaking caliper pulls the car to one side, wears pads unevenly and drags on the rotor. Replacing it with a new unit, rather than a rebuilt one, means fresh seals and pistons with no wear on them. Bleed the system after fitting and bed in the pads before hard use."
      ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "The car pulls to one side when you brake.",
+      "One pad is worn much more than the other on the same wheel.",
+      "One wheel runs hotter than the rest, or the brake drags after you let go of the pedal.",
+      "Brake fluid around the caliper, or a level that keeps dropping."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Compare the new caliper with the old one: side, piston count, hose connection and mounting points.",
+        "Fit it on the correct side. The bleeder screw has to sit at the top, or air stays trapped in the caliper.",
+        "Check the hose while it is off. Replace it if it is cracked or swollen.",
+        "Bleed the brakes until no air comes out, then hold the pedal down and check for leaks."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do the pads come with it?",
+       "No. Calipers are sold without pads, so you can fit the set you prefer."
+      ],
+      [
+       "Should I replace both sides?",
+       "Not always. Check the other side while you are there. It has the same age and distance on it."
+      ],
+      [
+       "Is there a core charge?",
+       "No. The caliper is new, so there is nothing to send back."
+      ],
+      [
+       "My car has multi-piston calipers. Do you match them?",
+       "Yes. We match the caliper your car came with, piston for piston. We do not sell upgrade kits."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -242,6 +325,16 @@
      "body": [
       "Every brake assist system on a modern car starts with one number: how fast each wheel is turning. The wheel speed sensor reads a toothed or magnetic ring on the hub and sends that signal to the ABS module. When a sensor fails, the module loses that wheel and switches off ABS, traction control and often stability control, and the warning lights come on.",
       "Ample sensors are matched to the part your car left the factory with: the same sensing type (active or passive), the same head shape, the same cable length and the same connector. They bolt into the original mount and plug into the original harness."
+     ],
+     "line_only": true
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "The ABS light is on, often with the traction or stability control light.",
+      "ABS cuts in at low speed on a dry road.",
+      "A trouble code that names one wheel. Read the code first, so you replace the right sensor."
      ]
     },
     {
@@ -250,6 +343,40 @@
      "body": [
       "Most failures are not the electronics. The cable chafes or is pulled during suspension work, corrosion gets into the connector, or rust lifts the sensor head away from the ring and the signal drops out. When you fit a new sensor, clean the mounting bore, check the tone ring for cracks or missing teeth, and route the cable in the original clips."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Match the wheel position and the OE number before you order. Left and right often use different cables.",
+        "Clean the mounting bore. Rust under the sensor lifts it away from the ring.",
+        "Check the tone ring for cracks or missing teeth.",
+        "Route the cable in the original clips, clear of the wheel and suspension, then clear the code."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Can I replace a passive sensor with an active one?",
+       "No. The ABS module is built for one type or the other. Fit the type your car came with."
+      ],
+      [
+       "Are left and right the same?",
+       "Sometimes. Many vehicles use a different cable length or bracket on each side, so check the position in the list."
+      ],
+      [
+       "Will the light go out by itself?",
+       "On many cars it clears after a short drive once the signal is back. Others need the code cleared with a scan tool."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -326,6 +453,40 @@
       "Route the cable in the original clips, away from the rotor.",
       "Some cars need the pad wear warning reset with a scan tool or the service menu after the job."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Check the axle and the connector against the old sensor.",
+        "Clip the sensor fully into the slot in the pad.",
+        "Follow the old cable route and use every clip.",
+        "Turn the steering lock to lock and check that the cable is not pulled tight."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "How many do I need?",
+       "Many cars use one sensor per axle and some use two. They are sold one at a time, so count the ones on your car first."
+      ],
+      [
+       "Can I reuse the old one?",
+       "Not if it has touched the rotor. Even an unworn sensor gets brittle from heat, so change it with the pads."
+      ],
+      [
+       "The warning stayed on after the job. Why?",
+       "Some cars need the warning reset with a scan tool or in the service menu."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -383,6 +544,40 @@
       "Radiators usually fail at the seam where the tank meets the core, or from corrosion inside the tubes after years on old coolant. The signs are coolant under the front of the car, a reservoir that keeps dropping and a temperature gauge that climbs in traffic.",
       "When you fit a new radiator, flush the system, fit a new cap, fill with the coolant your vehicle specifies and bleed out the air."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Let the engine cool fully before you open the system. Hot coolant is under pressure.",
+        "Compare hose positions, mounts and cooler fittings with the old radiator.",
+        "Flush the system so old debris does not end up in the new core.",
+        "Refill with the coolant your vehicle specifies, bleed out the air and check for leaks at running temperature."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Automatic or manual, does it matter?",
+       "It can. Automatics often have a transmission cooler built into the radiator. Compare the fittings on yours before you order."
+      ],
+      [
+       "Do hoses come with it?",
+       "No. Hoses and coolant are sold separately. If your hoses are soft, cracked or swollen, change them at the same time."
+      ],
+      [
+       "Can I mix coolants?",
+       "No. Use the type your vehicle maker specifies. Mixed coolant can form deposits that block the core."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -440,6 +635,40 @@
       "When a cooling fan stops, the engine runs hot at idle and in traffic, and the A/C blows warm while the car is stopped. On the highway the temperature often stays normal, because air is forced through the radiator anyway.",
       "Common causes are worn motor brushes, a dry bearing or a burnt connector. Check the fuse and relay first. If both are good and the fan still does not run, replace the assembly."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Check the fuse, relay and coolant temperature sensor first.",
+        "Disconnect the battery and let the engine cool. A fan can start with the engine off.",
+        "Compare the connector, mounts and fan count with the old assembly.",
+        "Check that the blades turn freely before you reconnect the battery."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do I have to move my old motor over?",
+       "No. The motor, blade and shroud come assembled."
+      ],
+      [
+       "Is the relay included?",
+       "No. Test yours first, because a failed relay looks the same as a failed fan."
+      ],
+      [
+       "Single or dual fan?",
+       "Match what your car has now. Some models used both, depending on engine and A/C."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -509,6 +738,40 @@
       "A failing pump usually shows as coolant weeping from the weep hole, a whine or growl from the bearing, or play at the pulley. On engines where the timing belt drives the pump, replace the pump, belt and tensioner together.",
       "Use the new gasket, follow the torque specification, fill with the coolant your vehicle specifies and bleed the system. A small seep at the weep hole in the first few hundred kilometres is normal while the seal seats."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Let the engine cool, then drain the coolant.",
+        "Clean every trace of the old gasket off the engine without scratching the face.",
+        "Compare the pulley flange, bolt pattern and impeller side with the old pump.",
+        "Torque the bolts in stages, refill, bleed and check for leaks."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Should I change the belt too?",
+       "If a timing belt drives the pump, yes. The labour is the same, so change the belt and tensioner with it."
+      ],
+      [
+       "Is it new or rebuilt?",
+       "New. The casting, bearing, seal and impeller are all new."
+      ],
+      [
+       "Is a drop of coolant at the weep hole normal?",
+       "A small seep in the first few hundred kilometres is normal while the seal seats. A steady drip is not."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -562,10 +825,57 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "A turbo heats the air as it compresses it. The intercooler cools that air before it reaches the engine. Cooler air is denser, so the engine gets more oxygen in every cylinder and is less likely to knock."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Less power than usual, with a hiss or whoosh under load.",
+      "A boost or mixture trouble code.",
+      "Oil or dirt at a hose joint or along a tank seam.",
+      "Damage to the core from stones or a front-end impact."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Before you install",
      "body": [
       "Oil in the old intercooler usually comes from the turbo or crankcase breather. Find the source and clean the hoses first, or the new part will fill with oil too."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Compare the core size, mounts and both hose connections with the old part.",
+        "Clean out the charge pipes. Debris left in them goes straight to the engine.",
+        "Replace hoses that are oily, soft or split.",
+        "Tighten every clamp and check for leaks under boost."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Can I clean the old one?",
+       "You can clean out oil. A cracked tank or a holed core has to be replaced."
+      ],
+      [
+       "Does my engine have one?",
+       "Only turbocharged and supercharged engines do. Check the engine in the list or send us your VIN."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [],
@@ -610,10 +920,57 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "Heat is hard on automatic transmission fluid. The cooler passes the fluid through a small core in the airflow, or beside the radiator, and sends it back to the transmission at a lower temperature. It matters most when you tow, climb or sit in traffic."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Red or brown fluid under the front of the vehicle.",
+      "A transmission temperature warning, mostly under load.",
+      "Rubbed, bent or rusty cooler lines.",
+      "Metal in the fluid after a transmission failure. The old cooler can hold debris that flushing leaves behind."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Before you install",
      "body": [
       "Flush the cooler lines, and check the fluid level again after the first drive. Use the fluid type the vehicle maker specifies."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Compare the fittings, line positions and mounts with the old cooler.",
+        "Flush the lines before you connect the new cooler.",
+        "Use new seals at the fittings.",
+        "Check the fluid level the way your service manual describes, then again after a drive."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do all vehicles have a separate cooler?",
+       "No. Many cool the fluid inside the radiator. Some add an external cooler with certain engines or a towing package."
+      ],
+      [
+       "Which fluid should I use?",
+       "The type your vehicle maker specifies. The wrong fluid can cause poor shifting."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [],
@@ -664,11 +1021,55 @@
      ]
     },
     {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "The battery or charging light is on.",
+      "Headlights dim at idle and brighten when you rev the engine.",
+      "A battery that keeps going flat after a full charge.",
+      "A whine or growl from the belt side of the engine."
+     ]
+    },
+    {
      "kind": "prose",
      "title": "Before you fit it",
      "body": [
       "Check the battery first. A weak battery will overwork a new alternator. Disconnect the negative terminal before you start, and keep a photo of the old belt routing on your phone."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting steps",
+     "body": [
+      [
+       null,
+       [
+        "Compare the plug, pulley and mounting ears with the old unit.",
+        "Check the belt and tensioner. A slipping belt looks like a weak alternator.",
+        "Clean the ground and battery connections.",
+        "Start the engine and measure the voltage at the battery to confirm that it charges."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is it new or remanufactured?",
+       "New. Every component is new, and there is no core to return."
+      ],
+      [
+       "Can I fit one with a higher rating?",
+       "Match the rating your vehicle came with. The wiring and belt drive were designed around it."
+      ],
+      [
+       "Could it just be the battery?",
+       "Yes. Have the battery tested first. A weak one will overwork a new alternator."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -728,11 +1129,55 @@
      ]
     },
     {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "One click and no crank.",
+      "Slow cranking with a battery that tests good.",
+      "Grinding when you turn the key.",
+      "It works cold but not hot, or only on the second or third try."
+     ]
+    },
+    {
      "kind": "prose",
      "title": "Before you fit it",
      "body": [
       "Disconnect the battery before touching the main cable; it is live at all times. Test the battery and cables first. A clicking starter is often a weak battery or a corroded ground."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting steps",
+     "body": [
+      [
+       null,
+       [
+        "Compare the mounting holes, pinion and terminals with the old unit.",
+        "Look at the flywheel teeth through the opening. Worn teeth will damage a new pinion.",
+        "Clean the cable ends and the engine ground.",
+        "Tighten the main cable, but do not overtighten the small solenoid terminal."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is it new or remanufactured?",
+       "New. Every component is new, and there is no core to return."
+      ],
+      [
+       "How do I know it is not the battery?",
+       "Test the battery and cables first. If the lights go very dim when you turn the key, start there."
+      ],
+      [
+       "My car has stop-start. Does that matter?",
+       "Yes. Stop-start cars often use a different starter. Check the notes in the list or send us your VIN."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -819,6 +1264,50 @@
      "body": [
       "Heat cycles slowly crack the epoxy and age the boot. Voltage leaks out before it reaches the plug, the engine misfires, and unburnt fuel reaches the catalytic converter. Replacing a weak coil early protects the converter."
      ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "A rough idle or a shake under acceleration.",
+      "A flashing check engine light. That means a misfire that can damage the catalytic converter.",
+      "A trouble code that names one cylinder.",
+      "Hard starting in damp weather."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Read the code first. Swap the suspect coil with another cylinder. If the misfire moves, the coil is bad.",
+        "Check the spark plug and the plug well. Oil in the well will ruin a new coil.",
+        "Compare the connector and boot length with the old coil.",
+        "Push the coil down until it seats, then plug it in and tighten the bolt."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Should I replace all of them?",
+       "You only have to replace the failed one. If the coils are the same age and hard to reach, many shops change the set."
+      ],
+      [
+       "Do I need new spark plugs?",
+       "Check them. A worn plug makes the coil work harder and shortens its life."
+      ],
+      [
+       "Which style do I have?",
+       "Send us your VIN or the number on the old coil and we will match it."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -885,6 +1374,36 @@
      "body": [
       "Squeal on cold start, chirp at idle, the arm shaking at idle, oil on a hydraulic damper, or the belt riding off the edge of the pulley. A worn tensioner also loads the alternator and water pump bearings, so replace it with the belt."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Take a photo of the belt routing before you remove anything.",
+        "Compare the pulley size, mounting points and arm direction with the old part.",
+        "Spin the idler pulleys by hand. Replace any that are rough or noisy.",
+        "Fit the belt, check that it sits in every groove, then watch it run at idle."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do I need a new belt too?",
+       "If the belt is cracked, glazed or noisy, yes. A worn tensioner wears the belt as well."
+      ],
+      [
+       "Mechanical or hydraulic?",
+       "Match what your engine has. They mount differently and are not interchangeable."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -909,7 +1428,7 @@
    "system": "Engine",
    "img": "gasket",
    "alt": "Ample valve cover gasket",
-   "summary": "Engine gaskets cut to the original layout.",
+   "summary": "Engine gaskets cut to the original layout: valve cover, oil filter housing, oil cooler, oil pan, intake manifold and timing cover, listed by vehicle, engine and OE number.",
    "checks": [
     "Cut to the original layout",
     "Ask us for the material by part number",
@@ -930,7 +1449,83 @@
      "Check head and block for flatness, use new bolts where the engine uses torque-to-yield bolts, and follow the engine maker’s torque sequence. Fit dry unless the service manual says otherwise."
     ]
    ],
-   "blocks": [],
+   "blocks": [
+    {
+     "kind": "rows",
+     "title": "What we carry",
+     "body": [
+      [
+       "Valve cover gasket",
+       "Seals the cover over the camshafts. The most common oil leak on many engines, and most of our gasket range."
+      ],
+      [
+       "Oil filter housing gasket",
+       "Seals the filter housing to the engine block. When it leaks, oil can run onto the belt."
+      ],
+      [
+       "Oil cooler gasket",
+       "Keeps oil and coolant apart where the cooler bolts to the engine."
+      ],
+      [
+       "Intake manifold gasket set",
+       "Seals the manifold to the cylinder head. A leak lets in extra air and upsets the idle."
+      ],
+      [
+       "Oil pan gasket",
+       "Seals the bottom of the engine."
+      ],
+      [
+       "Timing cover gasket",
+       "Seals the cover over the timing drive."
+      ]
+     ],
+     "line_only": true
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Oil or coolant on the outside of the engine around the joint.",
+      "A burning oil smell, often after a drive.",
+      "A level that drops between services with nothing on the ground.",
+      "A rough idle, if an intake gasket is leaking air."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Clean both faces fully. Old gasket or sealant left behind causes most repeat leaks.",
+        "Check the cover or housing for cracks and warping.",
+        "Fit the gasket dry unless the service manual says otherwise. Some engines need a dab of sealant at the corners.",
+        "Tighten the bolts in the order and to the torque in the service manual. Overtightening a cover crushes the gasket."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do I need sealant as well?",
+       "Only where the service manual asks for it. Extra sealant can squeeze out and block oil passages."
+      ],
+      [
+       "Do bolts come with it?",
+       "Ask us for your part number. Check the service manual too, because some engines need new bolts every time."
+      ],
+      [
+       "Do you sell head gaskets?",
+       "They are not in the online list. Send us your VIN and engine and we will tell you what we have."
+      ]
+     ],
+     "line_only": true
+    }
+   ],
    "spec": [],
    "box": null,
    "notbox": null,
@@ -939,6 +1534,21 @@
     "ignition-coil",
     "belt-tensioner",
     "water-pump"
+   ],
+   "part_facts_title": "Same layout as the gasket you remove.",
+   "part_facts": [
+    [
+     "Original layout",
+     "Cut to the same outline and bolt pattern as the gasket you remove."
+    ],
+    [
+     "Listed by engine",
+     "One model can use several engines. Match yours to the list before you order."
+    ],
+    [
+     "Material on request",
+     "Ask us for the material of this part number, so you know what you are fitting."
+    ]
    ]
   },
   {
@@ -973,10 +1583,47 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "The sensor reads a toothed wheel or a target on the camshaft and tells the engine computer which cylinder is on its firing stroke. The computer uses that signal, with the one from the crankshaft sensor, to time fuel and spark. On engines with variable valve timing it also shows how far the cam has moved."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Signs of a failing sensor",
      "body": [
       "A check engine light, a long crank before starting, rough running or stalling can all point to a camshaft sensor. Other faults cause the same symptoms, so read the trouble code before you replace it."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Read the trouble code. It tells you the bank and whether it is the intake or exhaust cam.",
+        "Look at the connector and wiring for oil and broken wires before you blame the sensor.",
+        "Clean the bore, lightly oil the O-ring and push the sensor in straight.",
+        "Clear the code. Some vehicles need a relearn with a scan tool."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Can I drive with a bad camshaft sensor?",
+       "Some engines keep running on the crankshaft signal, with less power. Others will not start. Fix it soon."
+      ],
+      [
+       "Is it the same as a crankshaft sensor?",
+       "No. They look alike but read different shafts, and most are not interchangeable."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [],
@@ -1021,10 +1668,47 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "The sensor reads a toothed ring on the crankshaft or flywheel. From it the engine computer works out engine speed and piston position, then times the spark and fuel. Without that signal most engines will not run."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Signs of a failing sensor",
      "body": [
       "An engine that cranks but does not start, or cuts out when hot, can point to a crankshaft sensor. Other faults cause the same symptoms, so read the trouble code before you replace it."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Read the trouble code and check the wiring. Heat and oil damage the cable on many engines.",
+        "Compare the cable length, connector and mounting tab with the old sensor.",
+        "Clean the bore. Metal dust on the tip can upset the signal.",
+        "Route the cable away from the exhaust and moving parts, then clear the code. Some vehicles need a relearn."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Why does it fail when the engine is hot?",
+       "Heat opens up small cracks in the sensor or its wiring. The engine cuts out, then starts again once it cools."
+      ],
+      [
+       "Is it the same as a camshaft sensor?",
+       "No. They look alike but read different shafts, and most are not interchangeable."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [],
@@ -1061,11 +1745,21 @@
      "Each unit ships with compressor oil already inside. Check the vehicle’s under-hood label for the total system charge."
     ],
     [
-     "One-year warranty",
-     "Covered for one year from purchase."
+     "A complete unit",
+     "Sold assembled, with the clutch fitted where the original has one."
     ]
    ],
    "blocks": [
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Air from the vents is not cold, even with the right refrigerant charge.",
+      "A rattle or growl when the A/C switches on.",
+      "The clutch does not engage, or cuts in and out quickly.",
+      "Oil or dye around the compressor body or hose joints."
+     ]
+    },
     {
      "kind": "prose",
      "title": "Before you install",
@@ -1073,6 +1767,40 @@
       "A failed compressor sends debris through the system. Replace the receiver-drier or accumulator and the orifice tube or expansion valve, and flush the lines. On most cars built after 2002, replace the condenser too, because its narrow tubes cannot be flushed clean.",
       "Check the oil type and amount on the under-hood label, turn the shaft by hand about 10 times before start-up, and pull vacuum for at least 45 minutes."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Have the refrigerant recovered.",
+        "Compare the pulley, mounts, ports and connector with the old unit.",
+        "Flush the lines and fit a new drier and expansion device.",
+        "Use new seals, pull a vacuum, check that it holds, then charge by weight."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Do I need to add oil?",
+       "The compressor comes pre-filled. Check the total for the system on the under-hood label, because parts you replace or flush also hold oil."
+      ],
+      [
+       "Do I need a new drier?",
+       "Yes. Replace the receiver-drier or accumulator whenever the system has been opened after a compressor failure."
+      ],
+      [
+       "Can I fit it myself?",
+       "Refrigerant has to be recovered with the right equipment before you open the system. Have a licensed A/C shop do that part."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1125,10 +1853,62 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "The condenser sits in front of the radiator. Hot refrigerant gas from the compressor runs through it, gives up its heat to the air and turns back into a liquid. If the core is blocked, bent or leaking, the A/C cannot cool the cabin."
+     ],
+     "line_only": true
+    },
+    {
+     "kind": "prose",
      "title": "Why replace, not flush",
      "body": [
       "Modern condensers use narrow parallel tubes. Debris from a failed compressor lodges in them and cannot be flushed out, so the condenser is replaced along with the compressor."
      ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "A/C that cools on the highway but not in traffic.",
+      "Oily patches on the core, where refrigerant has leaked out.",
+      "Bent or missing fins from stones or a front-end impact.",
+      "A compressor that failed and sent debris through the system."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Have the refrigerant recovered before you open the system.",
+        "Compare the core size, brackets and fitting positions with the old part.",
+        "Fit new seals and a new drier if yours is separate.",
+        "Pull a vacuum, check that it holds, then charge by weight."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is the receiver-drier included?",
+       "It is where the original condenser had one fitted."
+      ],
+      [
+       "Can a small leak be repaired?",
+       "Modern cores have thin walls and narrow tubes, so replacing the condenser is the lasting fix."
+      ],
+      [
+       "Which refrigerant does my car use?",
+       "Look at the label under the hood. It is R134a or R1234yf, and the two must not be mixed."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1181,10 +1961,57 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What it does",
+     "body": [
+      "The heater core is a small radiator behind the dash. Hot coolant runs through it and the blower pushes cabin air across it, which is how the car heats and clears the windshield. Reaching it often means removing part of the dash, so it pays to order the right one the first time."
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "A sweet smell in the cabin, or a film on the inside of the windshield.",
+      "Damp carpet on the passenger side.",
+      "Coolant that drops with no leak under the hood.",
+      "Heat that is weak even with the engine at full temperature."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Before you install",
      "body": [
       "Flush the cooling system and refill with the coolant type the vehicle maker specifies. Old or mixed coolant is a common cause of heater core leaks."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Compare the core size and both pipe positions before you take the dash apart.",
+        "Move the old foam seals over or fit new ones, so air goes through the core and not around it.",
+        "Flush the system both ways to clear loose scale.",
+        "Refill, bleed out the air and check for leaks before you put the dash back."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Weak heat but no leak. Is it the core?",
+       "It may be blocked. Check the coolant level, the thermostat and the blend door first."
+      ],
+      [
+       "Can I bypass it for now?",
+       "Some people do to stop a leak, but you lose cabin heat and windshield defrost."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [],
@@ -1246,6 +2073,25 @@
      "body": [
       "A whine that rises with engine speed, heavy steering at parking speed, or fluid that keeps dropping are the common signs of a worn pump. Check the belt and fluid level first. Low fluid from a leaking hose or rack will make any pump whine."
      ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is it new or remanufactured?",
+       "New. Every part of the pump is new, and there is no core to return."
+      ],
+      [
+       "Do hoses or fluid come with it?",
+       "No. Both are sold separately. Check the hoses for leaks while the system is open."
+      ],
+      [
+       "My car has electric steering. Do I need a pump?",
+       "No. Electric (EPS) systems have no pump or fluid."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1329,6 +2175,29 @@
      "body": [
       "Play or wander on centre, a clunk over bumps from the front end, or steering that is heavier one way than the other. On hydraulic racks, fluid on the boots or under the front of the car. On electric racks, a power steering warning light or assist that cuts in and out."
      ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is it new or remanufactured?",
+       "New. Every part of the rack is new, including the seals and boots, and there is no core to return."
+      ],
+      [
+       "Are the tie rods included?",
+       "The inner tie rods come fitted. The outer ends are not included."
+      ],
+      [
+       "Do I need an alignment?",
+       "Yes. Fitting a rack always changes the toe."
+      ],
+      [
+       "How do I know if mine is hydraulic or electric?",
+       "If the car has a power steering fluid reservoir, it is hydraulic. If not, it is most likely electric."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1360,7 +2229,17 @@
     "power-steering-pump",
     "brake-caliper",
     "abs-sensor"
-   ]
+   ],
+   "part_facts": {
+    "Hydraulic": [
+     "For hydraulic steering",
+     "This rack is for vehicles with a power steering pump, fluid and pressure lines."
+    ],
+    "Electric (EPS)": [
+     "For electric steering",
+     "This rack is for vehicles with electric power steering (EPS). There is no pump and no fluid."
+    ]
+   }
   },
   {
    "slug": "engine-air-filter",
@@ -1404,6 +2283,30 @@
      ]
     },
     {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Open the airbox and note which way the old filter sits.",
+        "Wipe out the dust and leaves. Do not let any fall into the clean side.",
+        "Compare the size and seal with the old filter.",
+        "Seat the filter flat, close the lid and check every clip."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Pleats that look grey, or that block light when you hold the filter up.",
+      "Leaves, sand or oil on the element.",
+      "Slower acceleration than usual."
+     ]
+    },
+    {
      "kind": "rows",
      "title": "Common questions",
      "body": [
@@ -1419,7 +2322,8 @@
        "Do I need to oil it?",
        "No. It is a dry filter. Install it as it comes."
       ]
-     ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1469,7 +2373,8 @@
     {
      "kind": "grades",
      "title": "Choose your grade",
-     "body": null
+     "body": null,
+     "line_only": true
     },
     {
      "kind": "prose",
@@ -1478,6 +2383,32 @@
       "Everything that comes out of your vents passes through this filter first. Ours comes in three grades and all of them fit the same way: cut to the dimensions of the original, in a firm frame that slides into the housing and seals at the edges.",
       "The standard grade catches dust, pollen and road grit. The charcoal grade adds a layer of activated charcoal that soaks up exhaust fumes and outside smells, which helps a lot in stop-and-go traffic. The HEPA grade uses our finest media, for drivers with allergies or anyone driving through smoke season.",
       "A loaded cabin filter weakens airflow at the vents, makes the A/C and heater work harder and can start to smell musty. If the fan is loud but the air is weak, or the windows fog up more than they used to, check the filter first. Most makers suggest a new one every year or 20,000 km, and sooner on gravel roads or in pollen and wildfire season."
+     ],
+     "line_only": true
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Find the housing. On many vehicles it is behind the glovebox, on others under the hood or dash.",
+        "Note the airflow direction before you pull the old filter out.",
+        "Wipe out leaves and dust.",
+        "Slide the new filter in square. If the frame has an arrow, match it to the airflow."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "Weak air from the vents with the fan on high.",
+      "A musty smell when the fan starts.",
+      "Windows that fog up more than they used to.",
+      "More dust than usual on the dash."
      ]
     },
     {
@@ -1492,7 +2423,8 @@
        "How often should I change it?",
        "Once a year or every 20,000 km, or at the interval in your owner’s manual. Sooner if the air from the vents gets weak or smells musty."
       ]
-     ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1517,6 +2449,21 @@
     "Cut to OE dimensions",
     "Slides into the original housing",
     "Ask us for standard, charcoal or HEPA"
+   ],
+   "part_facts_title": "Cut to fit the original housing.",
+   "part_facts": [
+    [
+     "Cut to OE dimensions",
+     "Made to the size of the original, so it slides into the housing and seals at the edges."
+    ],
+    [
+     "A frame that holds its shape",
+     "The frame is firm enough to slide in square and seal at the edges. A soft or warped frame leaves gaps, and air through a gap is unfiltered air."
+    ],
+    [
+     "Three grades",
+     "Our cabin filters come in standard, charcoal and HEPA. Ask us which grades we have for this number."
+    ]
    ]
   },
   {
@@ -1561,6 +2508,49 @@
      "body": [
       "If only one speed works, or the arms stop partway across the glass, check the fuse, switch and linkage before replacing the motor. A seized linkage can stall a new motor."
      ]
+    },
+    {
+     "kind": "bullets",
+     "title": "Signs it needs replacing",
+     "body": [
+      "The wipers do not move, or only one speed works.",
+      "The arms stop partway across the glass or park in the wrong place.",
+      "The motor hums but the arms stay still. Check the linkage first."
+     ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Check the fuse, switch and linkage before you order.",
+        "Run the old motor to the park position, then mark where the arms sit.",
+        "Disconnect the battery and compare the plug, mounts and shaft.",
+        "Let the new motor park before you fit the arms, or they will stop in the wrong place."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Is the linkage included?",
+       "On part numbers listed as motor and linkage, yes. Other part numbers are the motor alone."
+      ],
+      [
+       "Do you have rear wiper motors?",
+       "Yes, both windshield and rear window motors."
+      ],
+      [
+       "Is the washer pump included?",
+       "No. The washer pump and the wiring harness are not included."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [
@@ -1619,11 +2609,52 @@
    "blocks": [
     {
      "kind": "prose",
+     "title": "What you are fitting",
+     "body": [
+      "A pair of LED replacement bulbs for fog lamps and off-road lamps. They are sealed to IP68, so dust and water stay out, and were tested in a lab against halogen bulbs. The box has what you need to secure the driver and cable."
+     ]
+    },
+    {
+     "kind": "prose",
      "title": "Before you fit them",
      "body": [
       "An LED bulb is longer than the halogen bulb it replaces, so check the space behind the housing before you order. Use the zip ties and tape in the box to secure the driver and cable away from moving parts.",
       "Have the lamps re-aimed after install."
      ]
+    },
+    {
+     "kind": "steps",
+     "title": "Fitting notes",
+     "body": [
+      [
+       null,
+       [
+        "Let the old bulb cool, then compare the base and length with the new one.",
+        "Check that the dust cap still closes.",
+        "Seat the bulb square in the housing.",
+        "Secure the driver and cable, then test the lamp before you put everything back."
+       ]
+      ]
+     ]
+    },
+    {
+     "kind": "rows",
+     "title": "Common questions",
+     "body": [
+      [
+       "Can I use them in my headlights on the road?",
+       "No. They are sold for fog lamps and off-road use. LED bulbs in halogen headlamps are not approved for road use in Canada or the US. Check your local rules."
+      ],
+      [
+       "How many are in the box?",
+       "Two bulbs, with a user manual, zip ties and double-sided tape."
+      ],
+      [
+       "Which size do I need?",
+       "Check the number on your old bulb or in your owner’s manual, then ask us."
+      ]
+     ],
+     "line_only": true
     }
    ],
    "spec": [

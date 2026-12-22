@@ -9,7 +9,8 @@ The live site is generated from `site/` into `dist/` as plain static pages. No f
 | `npm run build:preview` | Builds `dist-preview/`, which opens from a folder with no server |
 | `npm run build:legacy` | Builds the previous single-page site from `project/` |
 
-- `site/data/products.json`: copy for the part lines.
+- `site/data/products.json`: copy for the part lines. Blocks with `line_only` stay off the part number pages; `part_facts` replaces the facts there.
+- `site/lib/partcopy.mjs`: writes the text that is specific to one part number, from its own fitment rows.
 - `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand.
 - `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.
 - `site/build.mjs`, `site/lib/`: the pages. `site/static/`: styles, script, fonts and images.
