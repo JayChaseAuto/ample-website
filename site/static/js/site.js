@@ -170,19 +170,24 @@
     ys.addEventListener('change', apply); apply();
   }
 
+  // ---- find the parts for a number someone typed
+  function findParts(N, term) {
+    var n = norm(term);
+    var keys = function (r) { return [r[0]].concat(r[2], r[5] || []).map(norm); };
+    var same = function () { return N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); }); };
+    var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*7\d{3}\s*$/i.exec(term);
+    if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
+    return { exact: exact, all: exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); }) };
+  }
+
   // ---- number search
   var res = $('#results');
   if (res) {
     var term = param('q').trim(), head = $('#rh');
     $$('input[name=q]').forEach(function (i) { i.value = term; });
     if (term) data('numbers').then(function (N) {
-      var n = norm(term);
-      var keys = function (r) { return [r[0]].concat(r[2], r[5] || []).map(norm); };
-      var same = function () { return N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); }); };
-      var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*7\d{3}\s*$/i.exec(term);
-      if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
+      var found = findParts(N, term), exact = found.exact, hit = found.all;
       if (exact.length === 1) { location.replace(url('parts/' + exact[0][1] + '/' + slug(exact[0][0]) + '/')); return; }
-      var hit = exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); });
       head.textContent = hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';
       $('#nomatch').hidden = hit.length > 0;
       var ask = $('#nomatch a'); ask.href = url('contact/') + '?part=' + encodeURIComponent(term);
@@ -208,7 +213,13 @@
     addEventListener('hashchange', fromHash); fromHash();
   }
 
-  // ---- contact and wholesale forms, sent to the existing Cloudflare worker
+  // ---- contact, wholesale and review forms, sent to the existing Cloudflare worker
+  function sayIn(st) { return function (t, bad) { st.hidden = false; st.textContent = t; st.classList.toggle('bad', !!bad); }; }
+  function failed(err, what, f) { return (err.message && !/fetch|network|load/i.test(err.message) ? err.message + ' ' : what + ' did not send. ') + 'You can email us at ' + f.dataset.mail + '.'; }
+  function send(body) {
+    return fetch('https://ample-contact.ampleproducts.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && d.ok ? d : Promise.reject(new Error(d.error || '')); }); });
+  }
   $$('form[data-send]').forEach(function (f) {
     var st = $('.st', f), b = $('button', f), g = function (n) { return f.elements[n] ? f.elements[n].value.trim() : ''; };
     ['part', 'vehicle'].forEach(function (k) { if (f.elements[k] && param(k)) f.elements[k].value = param(k).slice(0, 80); });
@@ -217,19 +228,88 @@
       if (b.disabled || !f.reportValidity()) return;
       var trade = f.dataset.send === 'wholesale', extra = [['Business', 'business'], ['Phone', 'phone'], ['Part number', 'part'], ['Vehicle or VIN', 'vehicle']]
         .filter(function (x) { return g(x[1]); }).map(function (x) { return x[0] + ': ' + g(x[1]); });
-      var say = function (t, bad) { st.hidden = false; st.textContent = t; st.classList.toggle('bad', !!bad); };
+      var say = sayIn(st);
       b.disabled = true; say('Sending...');
-      fetch('https://ample-contact.ampleproducts.workers.dev', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: g('name'), email: g('email'),
-          subject: (trade ? 'Wholesale request: ' + g('business') : 'Part question' + (g('part') ? ': ' + g('part') : '')).slice(0, 200),
-          message: extra.concat('', g('message')).join('\n'), _ample_referral_url: g('_ample_referral_url')
-        })
-      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && d.ok ? d : Promise.reject(new Error(d.error || '')); }); })
-        .then(function () { f.reset(); say('Thanks. We have your message and will reply within two business days.'); })
-        .catch(function (err) { say((err.message && !/fetch|network|load/i.test(err.message) ? err.message + ' ' : 'Your message did not send. ') + 'You can email us at ' + f.dataset.mail + '.', true); })
+      send({
+        name: g('name'), email: g('email'),
+        subject: (trade ? 'Wholesale request: ' + g('business') : 'Part question' + (g('part') ? ': ' + g('part') : '')).slice(0, 200),
+        message: extra.concat('', g('message')).join('\n'), _ample_referral_url: g('_ample_referral_url')
+      }).then(function () { f.reset(); say('Thanks. We have your message and will reply within two business days.'); })
+        .catch(function (err) { say(failed(err, 'Your message', f), true); })
         .then(function () { b.disabled = false; });
     });
   });
+
+  // ---- reviews on a part page: show one star rating at a time
+  $$('.rvw .dist').forEach(function (d) {
+    var sec = d.closest('.rvw'), count = $('.count', sec), on = '';
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      on = on === b.dataset.stars ? '' : b.dataset.stars;
+      $$('button', d).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.stars === on); });
+      var n = 0;
+      $$('.revs li', sec).forEach(function (li) { li.hidden = !!on && li.dataset.r !== on; if (!li.hidden) n++; });
+      count.hidden = !on;
+      count.textContent = on ? 'Showing ' + n + (n === 1 ? ' review' : ' reviews') + ' with ' + on + (on === '1' ? ' star.' : ' stars.') + ' Choose it again to see all.' : '';
+    });
+  });
+
+  // ---- the review form
+  var rf = $('form[data-review]');
+  if (rf) (function () {
+    var x = rf.elements, which = $('.which', rf), out = $('.pickstar output', rf), st = $('.st', rf), btn = $('button', rf), say = sayIn(st);
+    var hit = null, asked = '', v = function (k) { return x[k].value.trim(); }, picked = function (k) { var c = $('input[name=' + k + ']:checked', rf); return c ? c.value : ''; };
+    var hint = which.textContent; // the line keeps its height, so the stars below do not move under a tap
+    var tell = function (t, bad) { which.textContent = t || hint; which.classList.toggle('bad', !!bad); };
+    // a link from a part page carries line/slug, so numbers used in two lines stay apart
+    function find(term, line) {
+      asked = term; hit = null; x.part.setCustomValidity('');
+      if (!term) { tell(''); return Promise.resolve(); }
+      return data('numbers').then(function (N) {
+        if (asked !== term) return;
+        var all = findParts(N, term).exact.filter(function (r) { return !line || r[1] === line; });
+        hit = all.length === 1 ? all[0] : null;
+        if (!hit) {
+          x.part.setCustomValidity(all.length ? 'More than one part has this number. Open the part page and choose Write a review there.' : 'We do not list this number. Check the box and try again.');
+          tell(x.part.validationMessage, true); return;
+        }
+        x.part.value = hit[0]; tell(hit[4] + '. ' + hit[3] + '.');
+        return data('fit-' + hit[1]).then(function (F) {
+          var dl = $('#models'), seen = {}; dl.textContent = '';
+          F.forEach(function (r) { var m = r[0] + ' ' + r[1]; if (r[5] === hit[0] && !seen[m]) { seen[m] = 1; var o = el('option'); o.value = m; dl.appendChild(o); } });
+        });
+      }).catch(function () { tell(''); }); // the list did not load: take the number as typed
+    }
+    var from = param('part').split('/');
+    if (from[0]) { x.part.value = from[from.length - 1].toUpperCase(); find(x.part.value, from.length > 1 ? from[0] : ''); }
+    x.part.addEventListener('input', function () { x.part.setCustomValidity(''); });
+    x.part.addEventListener('change', function () { find(v('part')); });
+    rf.addEventListener('change', function (e) { if (e.target.name === 'rating') out.textContent = e.target.parentNode.textContent.trim(); });
+    function card(r) { // the review as it would look on the part page; text only, never markup
+      var c = $('.mine', rf) || rf.insertBefore(el('div', 'mine full'), st.nextSibling), top = el('p', 'veh'), who = el('p', 'nm', r.name);
+      c.textContent = '';
+      c.appendChild(el('span', 'st r' + r.rating * 10)); top.appendChild(el('strong', '', r.vehicle));
+      top.appendChild(el('span', 'fit ' + (r.fit === 'yes' ? 'h' : 'c'), { yes: 'It fit', changes: 'Fit after changes', no: 'Did not fit' }[r.fit]));
+      c.appendChild(top); c.appendChild(el('p', '', r.text)); c.appendChild(who);
+    }
+    rf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      (asked === v('part') ? Promise.resolve() : find(v('part'))).then(function () {
+        if (!rf.reportValidity()) return;
+        var part = hit ? hit[1] + '/' + slug(hit[0]) : v('part'), r = { rating: +picked('rating'), fit: picked('fit'), vehicle: v('year') + ' ' + v('vehicle'), text: v('text'), name: v('name') };
+        var done = function (t) { card(r); rf.reset(); out.textContent = ''; tell(''); asked = ''; hit = null; say(t); };
+        if ('demo' in rf.dataset) { done('Preview only, so nothing was sent. This is how the review would look once it is approved.'); return; }
+        btn.disabled = true; say('Sending...');
+        // add-review.mjs reads these lines back, so keep the labels in step
+        send({
+          name: r.name, email: v('email'), subject: 'Review of ' + (hit ? hit[0] : part) + ': ' + r.rating + ' of 5',
+          message: ['Part: ' + part, 'Rating: ' + r.rating, 'Fit: ' + r.fit, 'Vehicle: ' + r.vehicle, 'Reviewer: ' + v('by'), 'Bought at: ' + v('shop'), '', r.text].join('\n'),
+          _ample_referral_url: v('_ample_referral_url')
+        }).then(function () { done('Thanks. We will check your review for spam, then it goes on the part page. It will look like this.'); })
+          .catch(function (err) { say(failed(err, 'Your review', rf), true); })
+          .then(function () { btn.disabled = false; });
+      });
+    });
+  })();
 })();

@@ -8,6 +8,7 @@ import { dirname, join, normalize, relative } from 'node:path';
 
 const DIST = process.argv[2] || 'dist';
 const BLOCKED = process.argv[3] && new RegExp(JSON.parse(readFileSync(process.argv[3], 'utf8')).blocked.join('|'), 'i');
+const LIVE = existsSync(join(DIST, 'sitemap.xml')); // the preview build has none
 const files = readdirSync(DIST, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
 const html = new Map(files.map((f) => [normalize(f), readFileSync(join(DIST, f), 'utf8')]));
 const ids = new Map([...html].map(([f, t]) => [f, new Set([...t.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))]));
@@ -25,6 +26,10 @@ for (const [f, t] of html) {
   if ((t.match(/<h1[ >]/g) || []).length !== 1) bad.push(`${f}: needs one h1`);
   if (/\{R\}|undefined|\bNaN\b|\[\[|\[[A-Z][A-Z .,:?]{3,}\]/.test(t)) bad.push(`${f}: placeholder or template leftover`);
   if (/your (oe|oem|sheet)/i.test(t) || BLOCKED?.test(t)) bad.push(`${f}: names a source or uses an internal phrase`);
+  // sample reviews are for the preview only, and a rating in structured data must match the reviews on the page
+  const rated = /"reviewCount":(\d+)/.exec(t);
+  if (/class="smp|Sample reviewer/.test(t) && (LIVE || rated)) bad.push(`${f}: sample reviews on a live page or in structured data`);
+  if (rated && !t.includes(`from ${rated[1]} review`)) bad.push(`${f}: rating in structured data is not shown on the page`);
   for (const [, raw] of t.matchAll(/(?:href|src|action)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(raw)) continue;
     links++;

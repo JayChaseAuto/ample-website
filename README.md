@@ -13,7 +13,17 @@ The live site is generated from `site/` into `dist/` as plain static pages. No f
 - `site/lib/partcopy.mjs`: writes the text that is specific to one part number, from its own fitment rows.
 - `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand.
 - `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.
+- `site/data/reviews.json`: approved customer reviews, shown on the part pages and in their search markup. `review-samples.json` fills the preview only and never reaches `dist/`.
 - `site/build.mjs`, `site/lib/`: the pages. `site/static/`: styles, script, fonts and images.
+
+### Adding a customer review
+
+1. A review sent from `/review/` arrives by email with the subject "Review of D914: 5 of 5".
+2. Copy the whole email into a text file outside this repo, because it holds the customer's email address.
+3. Run `node site/add-review.mjs <file>`. It prints the review as it would be published. Nothing is saved yet.
+4. Run it again with `--add` to save it to `site/data/reviews.json`, then build and check. The email address and the shop are never saved.
+
+Approve every real review, low ratings included. Leave out only spam, abuse, personal details and reviews of the wrong part. Optional: `--reply "text"` adds a public answer from Ample, `--part line/number` corrects the part, `--date YYYY-MM-DD` sets the day it was sent.
 
 The rest of this file is about `project/`, the previous site.
 

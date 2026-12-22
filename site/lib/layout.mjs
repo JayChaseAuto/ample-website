@@ -74,7 +74,7 @@ ${body}
 <footer class="foot"><div class="wrap g">
 <div><img src="{R}img/logo-white.png" alt="ample" width="71" height="24" loading="lazy"><p>Replacement parts built to OEM or OEM+ specification. In the trade since 2009.</p></div>
 <nav aria-label="Parts"><p class="lab">Parts</p><a href="{R}parts/brake-pads/">Brake pads</a><a href="{R}parts/alternator/">Alternators</a><a href="{R}parts/starter/">Starters</a><a href="{R}parts/radiator/">Radiators</a><a href="{R}parts/ac-compressor/">A/C compressors</a><a href="{R}parts/">All parts</a><a href="{R}vehicles/">Shop by vehicle</a></nav>
-<nav aria-label="Company"><p class="lab">Company</p><a href="{R}story/">Our story</a><a href="{R}story/#guarantee">Guarantee</a><a href="{R}distributors/">Distributors</a><a href="{R}contact/">Contact</a></nav>
+<nav aria-label="Company"><p class="lab">Company</p><a href="{R}story/">Our story</a><a href="{R}story/#guarantee">Guarantee</a><a href="{R}distributors/">Distributors</a><a href="{R}review/">Review a part</a><a href="{R}contact/">Contact</a></nav>
 <div class="m"><p class="lab">Contact</p><a href="mailto:${EMAIL}">${EMAIL}</a><a href="mailto:${TRADE_EMAIL}">${TRADE_EMAIL}</a></div>
 </div><div class="z"><div class="wrap"><span>© ${new Date().getFullYear()} Ample Products</span><span>Vehicle makes, OE and FMSI numbers are shown for reference only.</span></div></div></footer>
 <script src="{R}js/site.js?v=${VERSION}" defer></script>
