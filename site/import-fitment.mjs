@@ -13,6 +13,9 @@
 //   - Low confidence, a missing axle, or a row whose sources disagree:
 //     published with conf "c", which the site shows as "Confirm before ordering"
 //   - an OE number that no catalogue confirms is left off the page
+//   - brake calipers: a side or axle that had to be corrected, a side the
+//     catalogues disagree on, and vehicles taken from the other side's listing
+//     are all "Confirm before ordering"
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -23,6 +26,7 @@ const pads = read('fmsi-pad-fitment.json');
 const units = read('starter-alternator-fitment.json');
 const more = ['abs-sensor', 'ac-compressor', 'filter', 'gasket', 'power-steering-pump', 'radiator-cooling', 'steering-rack', 'water-pump']
   .map((f) => [f, read(`${f}-fitment.json`)]);
+const calipers = read('brake-caliper-fitment.json');
 
 // Kept with the source files, not here: notes to drop because they name a source ("sources"),
 // names to cut out of a note that is otherwise useful ("strip"),
@@ -95,7 +99,7 @@ const tidy = (s) => {
   return t;
 };
 for (const [, ps] of more) for (const p of ps) for (const f of p.fitments) if (f.make === 'Dodge' && f.model === '1500') f.model = 'Ram 1500';
-const every = [...pads, ...units, ...more.flatMap(([, x]) => x)];
+const every = [...pads, ...units, ...more.flatMap(([, x]) => x), ...calipers];
 // one spelling per make too: the one used most ("INFINITI" and "Infiniti")
 const makes = {};
 for (const p of every) for (const f of p.fitments) { const m = makes[key(f.make)] ??= {}; m[f.make] = (m[f.make] || 0) + 1; }
@@ -107,6 +111,50 @@ for (const p of every) for (const f of p.fitments) {
 const shouty = (s) => /[A-Z]{4,}/.test(s) ? 1 : 0;
 const modelName = (make, model) => Object.entries(tally[`${make}|${key(tidy(model))}`])
   .sort((a, b) => shouty(a[0]) - shouty(b[0]) || b[1] - a[1] || (b[0] > a[0] ? 1 : -1))[0][0];
+
+// ---- brake caliper conditions, reworded from catalogue shorthand
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s) => { // "07/01/14" or "08/15"
+  const [m, ...r] = s.split('/'), y = r.at(-1), d = r.length > 1 ? `${+r[0]}, ` : '';
+  return `${MONTHS[m - 1]} ${d}${y > 50 ? 19 : 20}${y}`;
+};
+const FUEL = [[/PLUG-IN HYBRID[^/]*/, 'plug-in hybrid'], [/FULL HYBRID[^/]*/, 'hybrid'], [/BATTERY EV.*/, 'electric'], [/\bFLEX\b/, 'flex-fuel'], [/\bGAS\b/, 'gas'], [/\bDIESEL\b/, 'diesel']];
+const PROPER = /^(Brembo|Bosch|Akebono|Japan|Mexico|Canada|Canadian|North America)$/;
+const plain = (s) => s.replace(/North America|\b[A-Z][a-z]+\b/g, (w) => PROPER.test(w) ? w : w.toLowerCase());
+const cap1 = (s) => s[0].toUpperCase() + s.slice(1);
+/** "TDI and with Sedan and 2.0L and DIESEL engine" -> "TDI sedan with 2.0L diesel engine" */
+function engineNote(s) {
+  const [, body, box] = /^(.*) engine(?: and (\w+) transmission)?$/.exec(s), words = body.split(/ and with | and /);
+  let left = words.pop(); const fuels = [];
+  for (const [re, name] of FUEL) if (re.test(left)) { fuels.push(name); left = left.replace(re, ''); }
+  if (!fuels.length || /[A-Z]/.test(left)) throw new Error(`engine note not understood: ${s}`);
+  const size = words.filter((w) => /^\d\.\dL$/.test(w)), breath = words.filter((w) => /^(Naturally Aspirated|Turbocharged)$/.test(w)).map((w) => w.toLowerCase());
+  const trim = words.filter((w) => !size.includes(w) && !breath.includes(w.toLowerCase())).map((w) => w.split('/').sort().join(' and '));
+  const kind = fuels.reverse(), noun = kind.some((k) => /gas|diesel|flex/.test(k)) ? ' engine' : kind[0] === 'electric' ? ' version' : '';
+  const eng = [...size, ...breath, kind.length > 1 ? `${kind.slice(0, -1).join(', ')} or ${kind.at(-1)}` : kind[0]].join(' ') + noun + (box ? ` and ${box.toLowerCase()} transmission` : '');
+  const body2 = trim.filter((w) => /^(Sedan|Wagon)$/.test(w)).map((w) => w.toLowerCase()), name = trim.filter((w) => !/^(Sedan|Wagon)$/.test(w));
+  const who = [...name, ...body2].join(' ') + (name.length && !body2.length && !/Edition/.test(name[0]) ? ' trim' : '');
+  return { text: cap1(who ? `${who} with ${eng}` : eng), parts: [...words, ...kind, box].filter(Boolean) };
+}
+const condition = (s) => {
+  let m;
+  if ((m = /^(Excluding |Except )?Vehicles Manufactured In (.+)$/.exec(s))) return `${m[1] ? 'not for vehicles built' : 'built'} in ${m[2] === 'USA' ? 'the USA' : m[2]}`;
+  if ((m = /^(Except )?Vehicles Built For Canadian Market$/.exec(s))) return m[1] ? 'not for Canadian market vehicles' : 'Canadian market vehicles';
+  if ((m = /^(To|From) ([\d/]+)$/.exec(s))) return `built ${m[1] === 'To' ? 'up to' : 'from'} ${day(m[2])}`;
+  if ((m = /^From Chassis(?:\/VIN)? ?# ?(.+)$/.exec(s))) return `from chassis number ${m[1]}`;
+  if ((m = /^(\w+) engine designation$/.exec(s))) return `${m[1]} engine`;
+  return plain(s).replace(/casting # ?/g, 'casting number ').replace(/(\d)mm\b/g, '$1 mm').replace(/(\d)(\d{3}) lb/g, '$1,$2 lb').replace(/lb - /, 'lb to ').replace('eyesight', 'EyeSight').replace(/^with (?=(?:steel|phenolic) piston)/, 'with a ').replace(/^with (?=upward|vented rotor|solid rotor|vented rear rotor|torsion|single piston caliper|dual piston caliper(?!s))/, 'with ');
+};
+/** Catalogues word the same condition differently, so a looser wording next to a stricter one is dropped. */
+function caliperNote(raw) {
+  const segs = raw.split('; ').filter((s) => s && !/^from the matching/.test(s)).map((s) => {
+    if (/ engine(?: and \w+ transmission)?$/.test(s) && !/designation/.test(s)) return engineNote(s);
+    const parts = s.split(/,? (?:and|or) (?=With|Without|Excluding|From|To|Vehicles)/).map(condition);
+    return { text: cap1(/, or /.test(s) ? s.split(', or ').map((x) => x.split(' and ').map(condition).join(', ')).sort().reverse().join(', or ') : parts.join(', ')), parts };
+  });
+  return segs.filter((a, i) => !segs.some((b, j) => i !== j && a.parts.every((x) => b.parts.includes(x)) && (b.parts.length > a.parts.length || j < i))).map((x) => x.text).join('; ');
+}
+for (const p of calipers) for (const f of p.fitments) f.notes = caliperNote(f.notes);
 
 const slug = (s) => s.toLowerCase().replace(/\+/g, 'plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -212,6 +260,24 @@ for (const [file, list] of more) for (const p of list) {
     ...(old[n] && { old: old[n] }), rows: r,
   });
 }
+// ---- brake calipers
+const sides = /^(Front|Rear) (Left|Right)$/;
+const made = new Set();
+for (const p of calipers) {
+  const no = (why) => skipped.push(`${p.part_number}: ${why}`), moved = p.position_check === 'Different';
+  if (HOLD[p.part_number]) { no(HOLD[p.part_number]); continue; }
+  if (p.confidence === 'Unverified' || !p.fitments.length) { no('no fitment found'); continue; }
+  if (p.confidence === 'Check' && !moved) { no('conflict to settle'); continue; }
+  if (!sides.test(p.position)) throw new Error(`${p.part_number}: no side`);
+  const doubt = moved || /^Position: /.test(p.notes) || /^Different/.test(p.number_check);
+  for (const f of p.fitments) if (/^Matching part/.test(f.source)) f.confidence = 'Low';
+  const r = rows(p, doubt, false);
+  if (!r.length) { no('no model years'); continue; }
+  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, rows: r });
+  made.add(p.part_number);
+}
+for (const p of parts) if (p.t === 'brake-caliper' && !made.has(p.pair)) delete p.pair;
+
 for (const [a, b] of Object.entries(REPLACED)) if (!parts.some((p) => p.n === b)) throw new Error(`${a}: replacement ${b} is not published`);
 
 const ids = parts.map((p) => `${p.t}/${p.slug}`);

@@ -9,6 +9,7 @@ const a = (s) => `${/^[aeiou]/i.test(s) || /^A\/C/.test(s) ? 'an' : 'a'} ${s}`;
 const low = (s) => s.toLowerCase();
 const places = (set) => list([...new Set([...set].flatMap((x) => low(x).split(', ')))]);
 const litres = (e) => [...e].sort((x, y) => parseFloat(x) - parseFloat(y));
+const flip = (s) => low(s).replace(/left|right/, (x) => x === 'left' ? 'right' : 'left');
 const first = (s) => s[0].toUpperCase() + s.slice(1);
 
 /** One entry per make and model, with every year and engine of its rows. */
@@ -54,6 +55,7 @@ export function about(p, o) {
   }
   const posn = new Set(p.rows.map((r) => r.pos).filter(Boolean));
   if (!o.pos && !o.isPads && posn.size) t.push(posn.size === 1 ? `Position: ${places(posn)}.` : 'The position changes with the vehicle, so read it in the list above.');
+  if (p.pair) t.push(`The ${flip(o.pos)} caliper is ${p.pair}. Left is the driver side.`);
   if (o.pos === 'Front or rear') t.push('It goes on the front of some vehicles and the rear of others. The list above shows which.');
   const noted = p.rows.filter((r) => r.note && !/^(Mexico|Canada)\b[^;]*$/.test(r.note));
   if (noted.length === 1) t.push(`One listing has a condition. ${noted[0].make} ${noted[0].model}, ${said(new Set(yearList(noted[0].years)))}: ${noted[0].note.replace(/\.$/, '')}.`);
@@ -72,21 +74,29 @@ export function about(p, o) {
 
 /** Questions and answers about this part number. Same o as about(). */
 export function questions(p, o) {
-  const m = mainModel(models(p)), q = [], sure = !m.conf.has('c');
+  const m = mainModel(models(p)), q = [], sure = !m.conf.has('c'), caliper = p.t === 'brake-caliper';
   const where = m.pos.size === 1 && o.showPos ? `, ${places(m.pos)}` : '', eng = m.engines.size ? ` with the ${list(litres(m.engines))} engine${m.engines.size > 1 ? 's' : ''}` : '';
   q.push([`Does ${p.n} fit the ${m.name}?`, sure ? `${m.conf.has('m') ? 'It is listed' : 'Yes,'} for ${said(m.years)}${where}${eng}. ${m.conf.has('m') ? `One catalogue backs ${m.rows.length > 1 ? 'some of this' : 'it'}, so compare the number on your old part. ` : ''}${m.rows.some((r) => r.note) ? 'Check the note next to it in the list. ' : ''}If you are not sure of your version, send us your VIN.` : `We list it for ${said(m.years)}${where}${eng}, but our sources are thin or disagree. Send us your VIN and we will confirm it first.`]);
   if (o.ref) {
     const nums = o.ref.split(', ');
     q.push(p.fmsi ? [`What is the FMSI number of ${p.n}?`, `${p.fmsi}. It describes the shape of the pad, so pads with the same FMSI number have the same shape.`]
       : [`Which OE number does ${p.n} replace?`, `${list(nums)}. ${nums.length > 1 ? 'If one of these is' : 'If that is'} the number on your old part, this is the match.`]);
-  } else q.push([`How do I match ${p.n} to my old part?`, 'Send us the number on your old part, or your VIN, and we will check it for you.']);
+  } else q.push([`How do I match ${p.n} to my old part?`, caliper ? 'Compare the side, piston count, hose connection and mounting points with your old caliper. If anything looks different, send us your VIN or the casting number on the old one.' : 'Send us the number on your old part, or your VIN, and we will check it for you.']);
   if (p.old) q.push([`Is this the same as ${list(p.old)}?`, `${p.n} replaces ${p.old.length > 1 ? 'those Ample numbers' : 'that Ample number'}. Order ${p.n}.`]);
   if (o.isPads) q.push([`How many sets of ${p.n} do I need?`, `One set does both wheels on one axle.${o.pos === 'Front or rear' ? ' On a vehicle that lists it front and rear, order two.' : o.pos === 'Front' ? ' These are front pads, so rear pads are a separate number.' : o.pos === 'Rear' ? ' These are rear pads, so front pads are a separate number.' : ''}`]);
-  if (/(left|right)$/i.test(o.pos || '')) q.push([`Can I use ${p.n} on the other side?`, `We list it for the ${low(o.pos)} only. Order the other side by its own number.`]);
+  if (/(left|right)$/i.test(o.pos || '')) q.push([`Can I use ${p.n} on the other side?`, caliper ? `No. It goes on the ${low(o.pos)} only. On the wrong side the bleeder screw can end up below the top, which traps air in the caliper. ${p.pair ? `Order ${p.pair} for the ${flip(o.pos)}.` : `Ask us for the ${flip(o.pos)} number.`}` : `We list it for the ${low(o.pos)} only. Order the other side by its own number.`]);
+  if (caliper) q.push([`Do brake pads come with ${p.n}?`, 'No. The caliper ships with its hardware kit, and pads are sold separately so you can fit the set you prefer.']);
   if (o.line.spec.some(([k, v]) => k === 'Core charge' && v === 'None')) q.push([`Is ${p.n} new, and is there a core charge?`, 'It is brand new, not remanufactured. There is no core charge and nothing to send back.']);
   return q;
 }
 
+const AXLE = /Front|Rear/g;
+/** front calipers go with front pads, not rear ones; the other axle's pads are still worth showing next to pads */
+const sameAxle = (p, part, mine, pos) => {
+  if (p.t === 'brake-pads' && part.t === 'brake-pads') return true;
+  const x = [...mine].join().match(AXLE), y = pos.match(AXLE);
+  return ![p.t, part.t].includes('brake-caliper') || !x || !y || y.some((a) => x.includes(a));
+};
 /** Other parts for the main vehicle of this part: same line first, then its usual companions. */
 export function companions(p, { vehicles, order, related, limit = 4 }) {
   const m = mainModel(models(p));
@@ -100,10 +110,11 @@ export function companions(p, { vehicles, order, related, limit = 4 }) {
     const e = size(row.engine);
     if (mine.length && e.length && !e.some((x) => mine.includes(x))) continue;
     if (part.t === p.t && (!row.pos || m.pos.has(row.pos))) continue; // an alternative, not a companion
+    if (!sameAxle(p, part, m.pos, row.pos)) continue;
     found.push({ part, row, years });
   }
-  const rank = (x) => x.part.t === p.t ? 0 : related.includes(x.part.t) ? 1 + related.indexOf(x.part.t) : 10 + order.indexOf(x.part.t);
+  const rank = (x) => x.part.n === p.pair ? -1 : x.part.t === p.t ? 0 : related.includes(x.part.t) ? 1 + related.indexOf(x.part.t) : 10 + order.indexOf(x.part.t);
   found.sort((x, y) => rank(x) - rank(y) || (x.row.conf > y.row.conf) - (x.row.conf < y.row.conf) || y.years.size - x.years.size || x.part.n.localeCompare(y.part.n, 'en', { numeric: true }));
-  const items = found.filter((x) => { const k = x.part.t === p.t ? `${x.part.t}|${x.row.pos}` : x.part.t; return !seen.has(k) && seen.add(k); }).slice(0, limit);
+  const items = found.filter((x) => { const k = x.part.t === p.t || x.part.t === 'brake-caliper' ? `${x.part.t}|${x.row.pos}` : x.part.t; return !seen.has(k) && seen.add(k); }).slice(0, limit);
   return items.length ? { model: m, items: items.map((x) => ({ ...x, years: yearText(x.years) })), years: said(m.years) } : null;
 }

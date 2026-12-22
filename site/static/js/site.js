@@ -113,7 +113,7 @@
       t.appendChild(el('td', '', r[2]));
       c = el('td', 'no'); c.appendChild(link(url('parts/' + type + '/' + slug(r[5]) + '/'), r[5])); t.appendChild(c);
       if (col) { c = el('td', 'k', r[3]); c.dataset.l = col; t.appendChild(c); }
-      c = el('td', 'k', r[6]); c.dataset.l = box.dataset.ref; t.appendChild(c);
+      if (box.dataset.ref) { c = el('td', 'k', r[6]); c.dataset.l = box.dataset.ref; t.appendChild(c); }
       c = el('td', 'w'); c.appendChild(el('span', 'fit ' + r[4], LABEL[r[4]])); t.appendChild(c);
       if ('notes' in box.dataset) t.appendChild(el('td', 'nt', r[7]));
       return t;
@@ -176,9 +176,11 @@
     var term = param('q').trim(), head = $('#rh');
     $$('input[name=q]').forEach(function (i) { i.value = term; });
     if (term) data('numbers').then(function (N) {
-      var n = norm(term).replace(/^(D?\d{2,4}[A-Z]?)7\d{3}$/, function (all, a) { return /-\s*7\d{3}\s*$/.test(term) ? a : all; }); // full FMSI, D1003-7904
+      var n = norm(term);
       var keys = function (r) { return [r[0]].concat(r[2], r[5] || []).map(norm); };
-      var exact = N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); });
+      var same = function () { return N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); }); };
+      var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*7\d{3}\s*$/i.exec(term);
+      if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
       if (exact.length === 1) { location.replace(url('parts/' + exact[0][1] + '/' + slug(exact[0][0]) + '/')); return; }
       var hit = exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); });
       head.textContent = hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';

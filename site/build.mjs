@@ -43,6 +43,7 @@ function page(dir, o) {
 const T_ = (one, many, cap, col = 'Engine', ref = 'OE') => ({ one, many, cap, col, ref });
 const TYPES = {
   'brake-pads': T_('brake pads', 'brake pads', 'Brake pads', 'Position', 'FMSI'),
+  'brake-caliper': T_('brake caliper', 'brake calipers', 'Brake caliper', 'Position', ''),
   'abs-sensor': T_('ABS sensor', 'ABS sensors', 'ABS sensor', 'Position'),
   alternator: T_('alternator', 'alternators', 'Alternator'),
   starter: T_('starter', 'starters', 'Starter'),
@@ -164,8 +165,8 @@ function block(b) {
 const factList = (f) => `<ol class="facts n${f.length}">${f.map(([h, t], i) => `<li><span class="hd c" aria-hidden="true">0${i + 1}</span><h3 class="h3">${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>`;
 const flat = (t) => by(t).flatMap((p) => p.rows.map((r) => ({ p, r }))).sort((a, b) => a.r.make.localeCompare(b.r.make) || a.r.model.localeCompare(b.r.model, 'en', { numeric: true }) || a.r.years.localeCompare(b.r.years));
 const pads = (t) => t === 'brake-pads';
-const refCol = (t) => pads(t) ? 'FMSI' : 'OE no.';
-const tableHead = (t, first, withRef = true) => `<thead class="lab"><tr>${first}${TYPES[t].col ? `<th scope="col">${TYPES[t].col}</th>` : ''}${withRef ? `<th scope="col">${refCol(t)}</th>` : ''}<th scope="col">Fit</th>${notes[t] ? '<th scope="col">Notes</th>' : ''}</tr></thead>`;
+const refCol = (t) => !TYPES[t].ref ? '' : pads(t) ? 'FMSI' : 'OE no.'; // calipers have no OE number to show
+const tableHead = (t, first, withRef = true) => `<thead class="lab"><tr>${first}${TYPES[t].col ? `<th scope="col">${TYPES[t].col}</th>` : ''}${withRef && refCol(t) ? `<th scope="col">${refCol(t)}</th>` : ''}<th scope="col">Fit</th>${notes[t] ? '<th scope="col">Notes</th>' : ''}</tr></thead>`;
 const detailCell = (p, r) => TYPES[p.t].col ? `<td class="k" data-l="${TYPES[p.t].col}">${esc(detail(p, r))}</td>` : '';
 const noteCell = (p, r) => notes[p.t] ? `<td class="nt">${esc(r.note)}</td>` : '';
 function fitSection(t) {
@@ -174,7 +175,7 @@ function fitSection(t) {
 <label class="fld lab flt">Filter by vehicle, year or number<input type="search" placeholder="e.g. ${hasPos(t) ? 'Civic 2012 rear' : 'Camry 2010'}" autocomplete="off"></label></div>
 <p class="count" role="status" tabindex="-1">Showing the first ${Math.min(25, rows.length)} listings. Use the filter to find yours.</p>
 <div class="scroll"><table class="ft stack">${tableHead(t, '<th scope="col">Vehicle</th><th scope="col">Years</th><th scope="col">Ample no.</th>')}<tbody>
-${rows.slice(0, 25).map(({ p, r }) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td><td class="no"><a href="{R}${partUrl(p)}">${p.n}</a></td>${detailCell(p, r)}<td class="k" data-l="${refCol(t)}">${esc(ref1(p))}</td><td class="w">${fit(r.conf)}</td>${noteCell(p, r)}</tr>`).join('\n')}
+${rows.slice(0, 25).map(({ p, r }) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td><td class="no"><a href="{R}${partUrl(p)}">${p.n}</a></td>${detailCell(p, r)}${refCol(t) ? `<td class="k" data-l="${refCol(t)}">${esc(ref1(p))}</td>` : ''}<td class="w">${fit(r.conf)}</td>${noteCell(p, r)}</tr>`).join('\n')}
 </tbody></table></div>
 <div class="cta"><button class="btn ink sm more" type="button">Show more</button><button class="btn ink sm clear" type="button" hidden>Clear vehicle</button></div>
 ${KEY}
@@ -189,7 +190,7 @@ function rangeBlock(t) {
   if (hasPos(t)) for (const p of by(t)) for (const w of new Set(p.rows.flatMap((r) => r.pos.match(/Front|Rear/g) || []))) pos[w] = (pos[w] || 0) + 1;
   return block({ kind: 'prose', title: 'What we cover', body: [
     `We list ${plural(by(t).length, `${T.one.replace(/s$/, '')} part number`)} for ${plural(seen.size, 'model')} from ${plural(top.length, 'make')}, model years ${span(yearsOf(rows))}.${top.length > 3 ? ` The widest coverage is for ${list(top.slice(0, 5))}.` : ''}${pos.Front && pos.Rear ? ` ${pos.Front} numbers fit the front and ${pos.Rear} fit the rear.` : ''}`,
-    `Search by vehicle, by Ample number or by ${T.ref} number. Every part number has its own page with the full vehicle list${by(t).every(ref) && !pads(t) ? ', the OE number' : ''} and fitting notes. If yours is not listed, send us your VIN.`] });
+    `Search by vehicle${T.ref ? `, by Ample number or by ${T.ref} number` : ' or by Ample number'}. Every part number has its own page with the full vehicle list${by(t).every(ref) && !pads(t) ? ', the OE number' : ''} and fitting notes. If yours is not listed, send us your VIN.`] });
 }
 const code = (t) => Object.keys(TYPES).indexOf(t).toString(36); // one letter per line in data/vehicles.js
 for (const p of products) {
@@ -197,7 +198,7 @@ for (const p of products) {
   const nums = has ? by(p.slug) : [];
   const rel = p.related.slice(0, 3).map((s) => bySlug[s]);
   page(path, {
-    title: has ? `${p.plural} by vehicle, ${has.ref} number` : `${p.plural}, new replacement parts`, section: 'parts',
+    title: has ? `${p.plural} by vehicle${has.ref ? `, ${has.ref}` : ' and part'} number` : `${p.plural}, new replacement parts`, section: 'parts',
     desc: p.summary, ld: [crumbLd([['Parts', 'parts/'], [p.name]], path)],
     body: `<section class="dark hero over"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${esc(p.name)}</h1><p class="in">${esc(p.summary)}</p>
 ${p.use ? `<p class="use"><strong>Fog and off-road use</strong>${esc(p.use)}</p>` : ''}
@@ -234,7 +235,7 @@ for (const p of parts) {
   const sold = Object.fromEntries(p.spec || []);
   const box = sold['Sold as'] === 'Pack of 2' ? 'Two filters.' : sold['Sold as'] === 'Pair' ? 'Two gaskets.' : line.box;
   const shared = line.spec.filter(([k]) => k === 'Condition' || k === 'Core charge');
-  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
+  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.pair ? [['Other side', p.pair]] : []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
   const trail = [['Parts', 'parts/'], [line.plural, `parts/${p.t}/`], [p.n]];
   const type = p.t === 'rack-and-pinion' ? { Hydraulic: 'hydraulic ', 'Electric (EPS)': 'electric (EPS) ' }[sold.Type] || '' : '';
   const o = { noun: type + one(p), pos, isPads: pads(p.t), showPos: hasPos(p.t), engines: TYPES[p.t].col === 'Engine' && p.t !== 'cabin-air-filter', ref: ref(p), line };
@@ -251,7 +252,7 @@ ${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)
 </tbody></table></div>${KEY}</section>
 <div class="wrap sec">${block({ kind: 'prose', title: `About ${p.n}`, body: text })}</div>
 <section class="wrap sec"><h2 class="h2">${esc(line.part_facts_title || line.facts_title)}</h2>${factList(facts)}</section>
-<section class="wrap sec"><div class="spec"><div><h2>Specifications</h2><dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${box || line.warranty ? `<div>${box ? `<h2>In the box</h2><p>${esc(box)}</p>` : ''}${line.warranty ? `<h${box ? 3 : 2}>Warranty</h${box ? 3 : 2}><p>${esc(line.warranty)}</p>` : ''}</div>` : ''}</div></section>
+<section class="wrap sec"><div class="spec"><div><h2>Specifications</h2><dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${k === 'Other side' ? `<a href="{R}parts/${p.t}/${slug(v)}/">${v}</a>` : esc(v)}</dd></div>`).join('')}</dl></div>${box || line.warranty ? `<div>${box ? `<h2>In the box</h2><p>${esc(box)}</p>` : ''}${line.warranty ? `<h${box ? 3 : 2}>Warranty</h${box ? 3 : 2}><p>${esc(line.warranty)}</p>` : ''}</div>` : ''}</div></section>
 <div class="wrap sec">${[...partBlocks(p, line), { kind: 'rows', title: `Questions about ${p.n}`, body: questions(p, o) }].map(block).join('\n')}</div>
 ${mates ? `<section class="wrap sec"><div class="row"><h2 class="h2">Also for the ${esc(mates.model.name)}</h2><a class="tl" href="{R}${vehUrl(mates.model)}">See all its parts</a></div><p class="mut gap0">Other Ample parts we list for the ${mates.years} ${esc(mates.model.name)}. Check the years and notes for each one.</p><ul class="vlist gap">${mates.items.map(({ part, row, years }) => partCard({ part, row: { ...row, years } })).join('\n')}</ul></section>` : ''}
 ${askBand('Not sure it is your trim?', 'Send us your VIN and we will confirm the right part before you order.', `contact/?part=${encodeURIComponent(p.n)}`)}
@@ -293,7 +294,7 @@ ${askBand('Model not listed?', 'Send us your VIN and we will look it up.', `cont
 ${groups.length > 1 ? `<nav class="wrap gap2 chips" aria-label="Parts on this page">${groups.map(([s]) => `<a class="chip" href="#${sysId(s)}">${s}</a>`).join('')}</nav>` : ''}
 ${groups.map(([s, x], i) => `<section class="wrap vsys ${i ? 'sec' : 'gap2'}" id="${sysId(s)}"><div class="syshead"><span class="tick" aria-hidden="true"></span><h2>${s}</h2><span class="lab n">${plural(x.length, 'match', 'matches')}</span></div><ul>${x.map(partCard).join('\n')}</ul><p class="none key" hidden>Nothing listed for that year. Send us your VIN and we will check.</p></section>`).join('\n')}
 <div class="wrap">${KEY}</div>
-${askBand('Need another part?', `Calipers, coils, tensioners, wiper motors and more. Send your VIN and we will confirm what fits your ${esc(model)}.`, `contact/?vehicle=${encodeURIComponent(name)}`, 'Ask us to check', ' data-ask')}
+${askBand('Need another part?', `Ignition coils, belt tensioners, wiper motors and more. Send your VIN and we will confirm what fits your ${esc(model)}.`, `contact/?vehicle=${encodeURIComponent(name)}`, 'Ask us to check', ' data-ask')}
 ${guarantee()}<div class="end"></div>`,
     });
   }
