@@ -123,6 +123,9 @@ details.box{border-top:1px solid var(--line);border-bottom:1px solid var(--line)
 .vrow{display:grid;grid-template-columns:110px minmax(0,1.6fr) minmax(0,1.2fr) auto;gap:14px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .vrow .th{background:var(--pale);aspect-ratio:1}.vrow .th img{width:100%;height:100%;object-fit:contain}.vrow h3{font-size:26px;line-height:1}.vrow .y{margin-top:6px;font-weight:600}.vrow .nt{color:var(--mut);font-size:15px;margin-top:2px;overflow-wrap:anywhere}
 .vrow .va{font-size:15px;font-variant-numeric:tabular-nums;display:grid;gap:4px;justify-items:start}.vrow .va .lab{color:var(--dim)}.vrow .va strong{color:var(--redink)}.vrow .fit{margin-top:4px}
+/* the card's one link covers the whole card */
+.vrow,.feat{position:relative}.vrow .btn::after,.feat .btn::after{content:"";position:absolute;inset:0;z-index:1}
+.vrow:hover{background:var(--pale)}.vrow:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.vrow:hover .btn{background:var(--red)}.feat:hover .btn{background:#B3141A}
 .panel{border:1px solid var(--gline);background:var(--g2);padding:22px 24px}.panel .lab{color:var(--gd)}.panel .fld{margin-top:12px;color:var(--gd)}.panel a{color:#fff;font-weight:600;display:inline-block;padding:10px 0;margin-top:6px}.panel .v{font-size:34px;line-height:1;margin-top:8px}
 .vh>:first-child{flex-grow:1.8}.vh>:last-child{flex:1 1 300px}
 .makes{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.makes a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--pale);padding:16px 18px;text-decoration:none;min-width:0}.makes a:hover{background:var(--ink);color:#fff}.makes a:hover span{color:var(--gd)}.makes .hd{font-size:22px;line-height:1.05;color:inherit!important;min-width:0;overflow-wrap:anywhere}.makes span:last-child{font-size:14px;color:var(--mut);white-space:nowrap}
