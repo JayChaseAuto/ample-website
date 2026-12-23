@@ -26,6 +26,8 @@ const resolve = (html, root, preview) => html.replace(/\{R\}([^"#?\s]*)/g, (_, p
 });
 
 const NAV = [['parts/', 'Parts', 'parts'], ['vehicles/', 'Vehicles', 'vehicles'], ['story/#guarantee', 'Guarantee', ''], ['distributors/', 'Distributors', 'distributors'], ['story/', 'Our story', 'story'], ['contact/', 'Contact', 'contact']];
+/** number search box. Phones should not capitalise, correct or underline a part number */
+export const SEARCH = 'type="search" name="q" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"';
 const GLASS = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>';
 
 export function shell({ path, title, desc, body, section, ld = [], noindex, preview, cls = '', preload }) {
@@ -39,6 +41,7 @@ export function shell({ path, title, desc, body, section, ld = [], noindex, prev
 <head>
 <meta charset="utf-8">
 ${preview ? '' : `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n`}<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -63,16 +66,16 @@ ${crumbs}
 <a class="skip" href="#main">Skip to content</a>
 <div class="top"><div class="wrap"><span>Replacement parts to OEM or OEM+ specification.<i> In the trade since 2009.</i></span><div><a href="mailto:${EMAIL}">${EMAIL}</a><a href="{R}distributors/">Wholesale accounts</a></div></div></div>
 <header class="head"><div class="wrap">
-<a class="logo" href="{R}" aria-label="Ample home"><img src="{R}img/logo-red.png" alt="ample" width="89" height="30"></a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141618" stroke-width="1.8"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+<a class="logo" href="{R}" aria-label="Ample home"><img src="{R}img/logo-red.webp" alt="ample" width="89" height="30"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141618" stroke-width="1.8"><path class="o" d="M2 5h14M2 9h14M2 13h14"/><path class="x" d="M3 3l12 12M15 3L3 15"/></svg><span>Menu</span></button>
 <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h, t, k]) => `<a href="{R}${h}"${k && k === section ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</nav>
-<form class="find" action="{R}search/" role="search"><input type="search" name="q" aria-label="Search by part, OE or FMSI number" placeholder="Part, OE or FMSI no." required><button aria-label="Search">${GLASS}</button></form>
+<form class="find" action="{R}search/" role="search"><input ${SEARCH} aria-label="Search by part, OE or FMSI number" placeholder="Part, OE or FMSI no." required><button aria-label="Search">${GLASS}</button></form>
 </div></header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot"><div class="wrap g">
-<div><img src="{R}img/logo-white.png" alt="ample" width="71" height="24" loading="lazy"><p>Replacement parts built to OEM or OEM+ specification. In the trade since 2009.</p></div>
+<div><img src="{R}img/logo-white.webp" alt="ample" width="71" height="24" loading="lazy"><p>Replacement parts built to OEM or OEM+ specification. In the trade since 2009.</p></div>
 <nav aria-label="Parts"><p class="lab">Parts</p><a href="{R}parts/brake-pads/">Brake pads</a><a href="{R}parts/alternator/">Alternators</a><a href="{R}parts/starter/">Starters</a><a href="{R}parts/radiator/">Radiators</a><a href="{R}parts/ac-compressor/">A/C compressors</a><a href="{R}parts/">All parts</a><a href="{R}vehicles/">Shop by vehicle</a></nav>
 <nav aria-label="Company"><p class="lab">Company</p><a href="{R}story/">Our story</a><a href="{R}story/#guarantee">Guarantee</a><a href="{R}distributors/">Distributors</a><a href="{R}review/">Review a part</a><a href="{R}contact/">Contact</a></nav>
 <div class="m"><p class="lab">Contact</p><a href="mailto:${EMAIL}">${EMAIL}</a><a href="mailto:${TRADE_EMAIL}">${TRADE_EMAIL}</a></div>
@@ -91,6 +94,11 @@ export const crumbLd = (items, path) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + (h ?? path) })),
 });
+
+/** photo with a smaller file for phones; both sit in static/img */
+export const photo = (name, small, attrs) => `<picture><source media="(max-width:560px)" srcset="{R}img/${name}-${small}.webp"><img src="{R}img/${name}.webp" ${attrs}></picture>`;
+/** the 1280 px product cutouts come with a 720 px copy */
+export const cutout = (img) => img.includes('-hero-1280') ? ` srcset="{R}img/${img.replace('1280', '720')} 720w, {R}img/${img} 1280w" sizes="(max-width:560px) 240px, (max-width:860px) 420px, 680px"` : '';
 
 export const lookup = (title, button, only, code) => `<section class="wrap lookwrap"><form class="look"${only ? ` data-only="${only}" data-code="${code}"` : ''} action="{R}vehicles/">
 <p class="hd t">${title}</p>

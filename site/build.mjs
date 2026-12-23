@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { loadData, slug, yearList, yearText } from './lib/data.mjs';
 import { about, companions, questions } from './lib/partcopy.mjs';
 import { checkVehicles, latest, loadReviews, ratingChip, ratingLine, reviewLd, reviewPage, reviewSection } from './lib/reviews.mjs';
-import { BAR, EMAIL, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
+import { BAR, EMAIL, SEARCH, cutout, photo, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -99,7 +99,7 @@ const CATS = [
   ['engine', 'ignitioncoil', 'Engine', 'Ignition coils, gaskets, engine sensors'],
 ];
 const feat = (rev, img, alt, title, text, href, btn) => `<div class="feat${rev ? ' rev' : ''}">${[
-  `<div class="i"><img src="{R}img/${img}" alt="${alt}" loading="lazy" width="900" height="700"></div>`,
+  `<div class="i"><img src="{R}img/${img}"${cutout(img)} alt="${alt}" loading="lazy" width="900" height="700"></div>`,
   `<div class="x">${BAR}<h2>${title}</h2><p>${text}</p><a class="btn" href="{R}${href}">${btn}</a></div>`][rev ? 'reverse' : 'slice']().join('')}</div>`;
 const samples = ['Honda|Civic', 'Ford|F-150', 'Toyota|Camry', 'Hyundai|Elantra', 'Chevrolet|Silverado 1500', 'BMW|X5'].flatMap((k, i) => {
   const [mk, md] = k.split('|'); const hits = (vehicles.get(mk)?.get(md) || []).filter((x) => x.row.conf === 'h');
@@ -109,15 +109,15 @@ page('', {
   title: 'Ample replacement auto parts: brakes, alternators, starters', cls: 'home',
   desc: `New replacement auto parts built to the original spec. Find brakes, cooling, A/C, steering, electrical and filters by vehicle, OE number or FMSI number.`,
   ld: [org, { '@type': 'WebSite', '@id': `${SITE_URL}#website`, name: 'ample.', alternateName: 'Ample Products', url: SITE_URL, publisher: { '@id': `${SITE_URL}#org` } }],
-  preload: 'href="img/caliper-hero-1280.webp" imagesrcset="img/caliper-hero-720.webp 720w, img/caliper-hero-1280.webp 1280w" imagesizes="(max-width:900px) 92vw, 680px"',
+  preload: 'href="img/caliper-hero-1280.webp" imagesrcset="img/caliper-hero-720.webp 720w, img/caliper-hero-1280.webp 1280w" imagesizes="(max-width:560px) 240px, (max-width:860px) 420px, 680px"',
   body: `<section class="dark hero over"><div class="wrap cols">
 <div>${BAR}<h1>Built to the original spec.</h1><p class="in">New replacement parts made to the size, mounts and connectors of the part that came off your vehicle.</p></div>
-<div class="shot"><img src="{R}img/caliper-hero-1280.webp" srcset="{R}img/caliper-hero-720.webp 720w, {R}img/caliper-hero-1280.webp 1280w" sizes="(max-width:900px) 92vw, 680px" alt="Ample brake caliper" width="1280" height="1052" fetchpriority="high"></div>
+<div class="shot"><img src="{R}img/caliper-hero-1280.webp"${cutout('caliper-hero-1280.webp')} alt="Ample brake caliper" width="1280" height="1052" fetchpriority="high"></div>
 </div></section>
 ${lookup('Find my part', 'Show parts')}
 <section class="wrap sec"><div class="row"><h2 class="h2">Parts by system</h2><a class="tl" href="{R}parts/">See all parts</a></div>
 <div class="tiles three gap">${CATS.map(([id, img, n, t]) => `<a class="tile" href="{R}parts/#${id}"><img src="{R}img/${img}-t.webp" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${n}</span></span><span class="s">${t}</span></a>`).join('')}</div></section>
-<section class="stats sec-m"><img src="{R}img/warehouse-aisle.webp" alt="" loading="lazy" width="1500" height="1000"><dl class="wrap">
+<section class="stats sec-m">${photo('warehouse-aisle', 900, 'alt="" loading="lazy" width="1500" height="1000"')}<dl class="wrap">
 ${[['2009', 'In the parts trade since'], ['10,000+', 'Part numbers'], ['OEM+', 'Specification'], ['1 year', 'Parts warranty on most parts', 'r']].map(([d, t, c]) => `<div><dt class="lab">${t}</dt><dd class="hd ${c || ''}">${d}</dd></div>`).join('')}</dl></section>
 <section class="wrap sec">
 ${feat(0, 'starter-hero-1280.webp', 'Ample starter motor', 'Starters and alternators', 'Brand new units, never remanufactured, with no core to send back.', 'parts/#electrical', 'Shop electrical')}
@@ -125,18 +125,18 @@ ${feat(1, 'brakepads-c.webp', 'Ample brake pads with their box', 'Brake pads', '
 ${feat(0, 'compressor-c.webp', 'Ample A/C compressor', 'Heating and A/C', 'Compressors, condensers and heater cores made as direct replacements for the factory part.', 'parts/#hvac', 'Shop A/C and heat')}
 </section>
 <section class="wrap sec split"><div><h2 class="h2">Cross-reference any number</h2><p class="mut">Enter the OE or FMSI number from the old part. We show the Ample part and every vehicle it fits.</p>
-<form class="find gap" action="{R}search/" role="search"><input type="search" name="q" aria-label="Part, OE or FMSI number" placeholder="e.g. D1003" required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div>
+<form class="find gap" action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="e.g. D1003" required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div>
 <div class="scroll"><table class="ft stack"><thead class="lab"><tr><th scope="col">Vehicle</th><th scope="col">Years</th><th scope="col">Ample no.</th><th scope="col">Part</th><th scope="col">OE or FMSI no.</th></tr></thead><tbody>
 ${samples.map(({ part: p, row: r }) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td><td class="no"><a href="{R}${partUrl(p)}">${p.n}</a></td><td>${r.pos ? `${r.pos} ${one(p)}` : cap(p)}</td><td class="w">${esc(ref1(p))}</td></tr>`).join('\n')}
 </tbody></table></div></section>
 ${latest(reviews.all, reviewed, 'Latest reviews')}
 ${guarantee()}
-<section class="wrap sec duo"><img src="{R}img/warehouse-lift.webp" alt="An Ample team member picking stock in the warehouse" loading="lazy" width="1001" height="1500"><div>${BAR}<h2 class="h2">Real stock, on real shelves.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
+<section class="wrap sec duo">${photo('warehouse-lift', 640, 'alt="An Ample team member picking stock in the warehouse" loading="lazy" width="1001" height="1500"')}<div>${BAR}<h2 class="h2">Real stock, on real shelves.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
 <section class="redband sec-m"><div class="wrap band"><div><h2 class="h2">Distributors and shops</h2><p>Open a wholesale account and we will come back with pricing for the lines you stock.</p></div><a class="btn" href="{R}distributors/">Request wholesale pricing</a></div></section>`,
 });
 
 // ---------------------------------------------------------------- parts index
-const numberBand = `<section class="wrap sec"><div class="dark band"><div>${BAR}<h2 class="h2">Already have a number?</h2><p>Search an Ample, OE or FMSI number to see the part and what it fits.</p></div><form action="{R}search/" role="search"><input type="search" name="q" aria-label="Part, OE or FMSI number" placeholder="e.g. D1003 or 12578050" required><button class="btn">Search</button></form></div></section>`;
+const numberBand = `<section class="wrap sec"><div class="dark band"><div>${BAR}<h2 class="h2">Already have a number?</h2><p>Search an Ample, OE or FMSI number to see the part and what it fits.</p></div><form action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="e.g. D1003 or 12578050" required><button class="btn">Search</button></form></div></section>`;
 page('parts/', {
   title: 'Replacement auto parts by system', section: 'parts',
   desc: 'All Ample part lines: brakes, cooling, alternators, starters, engine, A/C and heat, steering, filters, wipers and lighting.',
@@ -203,6 +203,7 @@ const code = (t) => Object.keys(TYPES).indexOf(t).toString(36); // one letter pe
 for (const p of products) {
   const has = TYPES[p.slug], path = `parts/${p.slug}/`, trail = [['Parts', 'parts/'], [p.system, `parts/#${sysId(p.system)}`], [p.name]];
   const nums = has ? by(p.slug) : [];
+  const shot = { starter: 'starter-hero-1280.webp', 'brake-caliper': 'caliper-hero-1280.webp' }[p.slug] || pic(p, 'c');
   const rel = p.related.slice(0, 3).map((s) => bySlug[s]);
   page(path, {
     title: has ? `${p.plural} by vehicle${has.ref ? `, ${has.ref}` : ' and part'} number` : `${p.plural}, new replacement parts`, section: 'parts',
@@ -211,7 +212,7 @@ for (const p of products) {
 ${p.use ? `<p class="use"><strong>Fog and off-road use</strong>${esc(p.use)}</p>` : ''}
 <ul class="pts">${p.checks.map((c) => `<li><span>${esc(c)}</span></li>`).join('')}</ul>
 <div class="cta">${has ? '<a class="btn" href="#fitment">See what it fits</a>' : ''}<a class="btn${has ? ' line' : ''}" href="{R}contact/?part=${encodeURIComponent(p.name)}">Ask about this part</a></div></div>
-<div class="shot"><img src="{R}img/${p.slug === 'starter' ? 'starter-hero-1280.webp' : p.slug === 'brake-caliper' ? 'caliper-hero-1280.webp' : pic(p, 'c')}" alt="${esc(p.alt)}" width="900" height="700" fetchpriority="high"></div></div></div></section>
+<div class="shot"><img src="{R}img/${shot}"${cutout(shot)} alt="${esc(p.alt)}" width="900" height="700" fetchpriority="high"></div></div></div></section>
 ${has ? lookup('Does it fit?', 'Check fitment', p.slug, code(p.slug)) : '<div class="lift"></div>'}
 <section class="wrap sec"><h2 class="h2">${esc(p.facts_title)}</h2>${factList(p.facts)}</section>
 ${has ? fitSection(p.slug) : askBand('Will it fit your vehicle?', `We have not listed vehicles for ${p.plural.replace(/^[A-Z](?![A-Z/])/, (c) => c.toLowerCase())} online yet. Send your VIN and we will confirm the part number.`, `contact/?part=${encodeURIComponent(p.name)}`)}
@@ -313,10 +314,10 @@ ${guarantee()}<div class="end"></div>`,
 page('story/', {
   title: 'Our story and guarantee', section: 'story', desc: 'In the parts trade since 2009. How Ample started, what we stock and how our fit guarantee and 1-year parts warranty work.',
   ld: [crumbLd([['Home', ''], ['Our story']], 'story/')],
-  body: `<section class="photo"><img src="{R}img/warehouse-aisle.webp" alt="Aisles of boxed parts in the Ample warehouse" width="1500" height="1000" fetchpriority="high"><div class="wrap">${crumb([['Home', ''], ['Our story']])}${BAR}<h1>In the parts trade since 2009.</h1><p class="in">We started out supplying shops. A decade of watching inconsistent parts fail is why Ample exists.</p></div></section>
+  body: `<section class="photo">${photo('warehouse-aisle', 900, 'alt="Aisles of boxed parts in the Ample warehouse" width="1500" height="1000" fetchpriority="high"')}<div class="wrap">${crumb([['Home', ''], ['Our story']])}${BAR}<h1>In the parts trade since 2009.</h1><p class="in">We started out supplying shops. A decade of watching inconsistent parts fail is why Ample exists.</p></div></section>
 <section class="wrap sec"><h2 class="h2">How we got here</h2><ol class="facts n3">
 ${[['2009', 'Into the trade', 'We entered the auto parts industry, supplying shops and other suppliers.'], ['2011 to 2019', 'Learning the supply chain', 'Years of filling orders showed us how uneven replacement parts can be from one box to the next. We spent this time building the supplier relationships Ample now runs on.'], ['2019 to today', 'Ample', 'Ample launched in 2019 under its own name and its own box. The range now runs to over 10,000 part numbers.']].map(([y, h, t], i) => `<li${i === 2 ? ' class="r"' : ''}><p class="hd y">${y}</p><h3 class="h3">${h}</h3><p>${t}</p></li>`).join('')}</ol></section>
-<section class="wrap sec"><div class="feat"><div class="i ph"><img src="{R}img/warehouse-lift.webp" alt="An Ample team member picking stock in the warehouse" loading="lazy" width="1001" height="1500"></div><div class="x">${BAR}<h2>Our shelves, our people, our name on the box.</h2><p>New units where others sell rebuilt ones. Plain statements of what is in the box and what is not. A stated warranty on every page that has one.</p></div></div></section>
+<section class="wrap sec"><div class="feat"><div class="i ph">${photo('warehouse-lift', 640, 'alt="An Ample team member picking stock in the warehouse" loading="lazy" width="1001" height="1500"')}</div><div class="x">${BAR}<h2>Our shelves, our people, our name on the box.</h2><p>New units where others sell rebuilt ones. Plain statements of what is in the box and what is not. A stated warranty on every page that has one.</p></div></div></section>
 ${guarantee(' id="guarantee"')}<div class="end"></div>`,
 });
 const trail1 = (t) => [['Home', ''], [t]];
@@ -341,7 +342,7 @@ page('review/', {
 });
 page('search/', {
   title: 'Search by part number', noindex: true, desc: 'Look up an Ample, OE or FMSI number.',
-  body: `<section class="dark hero"><div class="wrap">${crumb(trail1('Search'))}<div class="cols"><div>${BAR}<h1 id="rh">Search by number</h1><p class="in">Ample, OE and FMSI numbers for every part line we list online.</p></div><form class="find" action="{R}search/" role="search"><input type="search" name="q" aria-label="Part, OE or FMSI number" placeholder="Part, OE or FMSI no." required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div></div></section>
+  body: `<section class="dark hero"><div class="wrap">${crumb(trail1('Search'))}<div class="cols"><div>${BAR}<h1 id="rh">Search by number</h1><p class="in">Ample, OE and FMSI numbers for every part line we list online.</p></div><form class="find" action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="Part, OE or FMSI no." required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div></div></section>
 <section class="wrap gap2"><div class="scroll" id="rt" hidden><table class="ft stack"><thead class="lab"><tr><th scope="col">Ample no.</th><th scope="col">Part</th><th scope="col">Replaces</th><th scope="col">Fits</th></tr></thead><tbody id="results"></tbody></table></div>
 <div id="nomatch" hidden><p>We could not find that number online. We stock more than the lists on this site, so send it to us and we will check.</p><div class="cta"><a class="btn" href="{R}contact/">Send us the number</a></div></div><noscript><p>Number search needs JavaScript. Every number is also listed on the page for its <a href="{R}parts/">part line</a>.</p></noscript></section><div class="end"></div>`,
 });

@@ -42,9 +42,16 @@
 
   // ---- menu
   var menu = $('.menu');
-  if (menu) menu.addEventListener('click', function () {
-    menu.setAttribute('aria-expanded', $('.head').classList.toggle('open'));
-  });
+  if (menu) {
+    var toggle = function (open) {
+      $('.head').classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+      $('span', menu).textContent = open ? 'Close' : 'Menu';
+    };
+    menu.addEventListener('click', function () { toggle(menu.getAttribute('aria-expanded') !== 'true'); });
+    $('#nav').addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false); }); // a link can lead to this same page
+    $('.head').addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { toggle(false); menu.focus(); } });
+  }
 
   // ---- vehicle lookup
   function fill(sel, first, list) {
