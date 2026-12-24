@@ -7,7 +7,7 @@
 // and actual content, linking INTO the SPA. No auto-redirect: a redirect
 // would make Google collapse indexing back to the SPA root.
 //
-// Runs as part of scripts/build.mjs (CI). Reads SOURCE files, writes into
+// Runs as part of scripts/build-legacy.mjs. Reads SOURCE files, writes into
 // dist/ only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';

@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node site/build.mjs",
+    "build:preview": "node site/build.mjs --preview",
+    "build:legacy": "node scripts/build-legacy.mjs",
+    "check": "node site/check.mjs",
     "audit-assets": "node scripts/audit-assets.mjs"
   },
   "devDependencies": {
