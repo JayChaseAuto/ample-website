@@ -17,7 +17,7 @@ The live site is generated from `site/` into `dist/` as plain static pages. No f
 - `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.
 - Data that is not cleared for the website is marked `test` in the working files. `import-fitment.mjs` refuses to write it into this repo; give it an output file elsewhere and run `node site/build.mjs --preview --data=<that folder>` for a private preview. `npm run check` fails if a "Test data" tag reaches `dist/`.
 - `site/data/reviews.json`: approved customer reviews, shown on the part pages and in their search markup. `review-samples.json` fills the preview only and never reaches `dist/`.
-- `site/build.mjs`, `site/lib/`: the pages. `site/static/`: styles, script, fonts and images.
+- `site/build.mjs`, `site/lib/`: the pages. `site/static/`: styles, script, fonts, images and the home page film (`media/`, with its first frame in `img/film-*.webp`).
 
 ### Adding a customer review
 
