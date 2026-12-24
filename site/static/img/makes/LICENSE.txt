@@ -1,7 +1,8 @@
 Carmaker names and logos here are trademarks of their owners. They are shown only to identify the vehicles parts fit.
 Files were trimmed and resized from the projects below; the licences cover those projects' work, not the trademarks.
-- car-logos 0.3.0, https://github.com/parkr-app/car-logos (all except those listed next)
+- car-logos 0.3.0, https://github.com/parkr-app/car-logos (all except those listed below)
 - simple-icons 16.41.0, https://github.com/simple-icons/simple-icons, CC0 1.0 (chrysler, maserati)
+- Wikimedia Commons: Srt_chrysler_brand_logo.png (public domain) and Fuso_logo.svg (srt, mitsubishi-fuso)
 
 MIT License
 
