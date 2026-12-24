@@ -13,7 +13,7 @@ const files = readdirSync(DIST, { recursive: true }).map(String).filter((f) => f
 const html = new Map(files.map((f) => [normalize(f), readFileSync(join(DIST, f), 'utf8')]));
 const ids = new Map([...html].map(([f, t]) => [f, new Set([...t.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))]));
 const bad = []; const titles = new Map(); let links = 0;
-const SYSTEM = new Set(['braking', 'cooling', 'electrical', 'engine', 'hvac', 'steering', 'filters', 'wipers', 'lighting']); // filters read by site.js
+const SYSTEM = new Set([...(html.get(normalize('parts/index.html')) || '').matchAll(/ data-system="([^"]+)"/g)].map((m) => m[1])); // filters read by site.js
 for (const [f, t] of html) {
   if (/http-equiv="refresh"/.test(t)) {
     const to = /url=https:\/\/[^/]+\/([^"]*)"/.exec(t)[1];
@@ -26,9 +26,9 @@ for (const [f, t] of html) {
   if ((t.match(/<h1[ >]/g) || []).length !== 1) bad.push(`${f}: needs one h1`);
   if (/\{R\}|undefined|\bNaN\b|\[\[|\[[A-Z][A-Z .,:?]{3,}\]/.test(t)) bad.push(`${f}: placeholder or template leftover`);
   if (/your (oe|oem|sheet)/i.test(t) || BLOCKED?.test(t)) bad.push(`${f}: names a source or uses an internal phrase`);
-  // sample reviews are for the preview only, and a rating in structured data must match the reviews on the page
+  // sample reviews and test data are for the preview only, and a rating in structured data must match the reviews on the page
   const rated = /"reviewCount":(\d+)/.exec(t);
-  if (/class="smp|Sample reviewer/.test(t) && (LIVE || rated)) bad.push(`${f}: sample reviews on a live page or in structured data`);
+  if (/class="smp|Sample reviewer/.test(t) && (LIVE || rated)) bad.push(`${f}: sample reviews or test data on a live page or in structured data`);
   if (rated && !t.includes(`from ${rated[1]} review`)) bad.push(`${f}: rating in structured data is not shown on the page`);
   for (const [, raw] of t.matchAll(/(?:href|src|action)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(raw)) continue;

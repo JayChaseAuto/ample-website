@@ -1,6 +1,10 @@
 // Turns the working fitment files into site/data/fitment.json.
 //
-//   node site/import-fitment.mjs <folder with the source JSON files>
+//   node site/import-fitment.mjs <folder with the source JSON files> [output file]
+//
+// Parts and vehicles marked "test" in the source files are not cleared for the
+// website. They are only written when an output file outside this repo is given,
+// for a private preview (see --data in build.mjs).
 //
 // This repo is public, so supplier factory numbers, internal status remarks
 // and source names are deliberately left behind. Only what a shopper may see
@@ -16,17 +20,22 @@
 //   - brake calipers: a side or axle that had to be corrected, a side the
 //     catalogues disagree on, and vehicles taken from the other side's listing
 //     are all "Confirm before ordering"
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { insideRepo } from './lib/data.mjs';
 
-const dir = process.argv[2];
-if (!dir) { console.error('usage: node site/import-fitment.mjs <folder>'); process.exit(1); }
+const [, , dir, out] = process.argv;
+if (!dir) { console.error('usage: node site/import-fitment.mjs <folder> [output file]'); process.exit(1); }
+const OUT = out ? resolve(out) : fileURLToPath(new URL('./data/fitment.json', import.meta.url));
 const read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8')).parts;
 const pads = read('fmsi-pad-fitment.json');
 const units = read('starter-alternator-fitment.json');
 const more = ['abs-sensor', 'ac-compressor', 'filter', 'gasket', 'power-steering-pump', 'radiator-cooling', 'steering-rack', 'water-pump']
   .map((f) => [f, read(`${f}-fitment.json`)]);
 const calipers = read('brake-caliper-fitment.json');
+// lines that are not on the site yet; each part names its own line and kind
+const extra = existsSync(join(dir, 'extra-lines.json')) ? read('extra-lines.json') : [];
 
 // Kept with the source files, not here: notes to drop because they name a source ("sources"),
 // names to cut out of a note that is otherwise useful ("strip"),
@@ -99,8 +108,10 @@ const tidy = (s) => {
   return t;
 };
 for (const [, ps] of more) for (const p of ps) for (const f of p.fitments) if (f.make === 'Dodge' && f.model === '1500') f.model = 'Ram 1500';
-const every = [...pads, ...units, ...more.flatMap(([, x]) => x), ...calipers];
+const every = [...pads, ...units, ...more.flatMap(([, x]) => x), ...calipers, ...extra];
+if (insideRepo(OUT) && every.some((p) => p.test || p.fitments.some((f) => f.test))) throw new Error('test data: give an output file outside this repo');
 // one spelling per make too: the one used most ("INFINITI" and "Infiniti")
+for (const p of every) for (const f of p.fitments) if (f.make === 'Tesla' && /^[3SXY]$/.test(f.model)) f.model = `Model ${f.model}`;
 const makes = {};
 for (const p of every) for (const f of p.fitments) { const m = makes[key(f.make)] ??= {}; m[f.make] = (m[f.make] || 0) + 1; }
 for (const p of every) for (const f of p.fitments) f.make = Object.entries(makes[key(f.make)]).sort((a, b) => b[1] - a[1])[0][0];
@@ -154,7 +165,7 @@ function caliperNote(raw) {
   });
   return segs.filter((a, i) => !segs.some((b, j) => i !== j && a.parts.every((x) => b.parts.includes(x)) && (b.parts.length > a.parts.length || j < i))).map((x) => x.text).join('; ');
 }
-for (const p of calipers) for (const f of p.fitments) f.notes = caliperNote(f.notes);
+for (const p of calipers) for (const f of p.fitments) if (!f.plain) f.notes = caliperNote(f.notes); // plain: already worded
 
 const slug = (s) => s.toLowerCase().replace(/\+/g, 'plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -168,6 +179,7 @@ function rows(p, partFlag, engines) {
     if (p.fmsi && conf === 'h' && SINGLE.test(f.source)) conf = 'm'; // two catalogues agree on the part, but only one on this row
     if (p.fmsi && p.axle === 'Front/Rear' && INFERRED.test(f.source)) conf = 'c';
     const r = [f.make, modelName(f.make, f.model), f.years, (f.engines || []).join(', '), pos, conf, [MARKET.exec(f.model)?.[1], cleanNotes(f.notes, !p.fmsi)].filter(Boolean).join('; ').replace(/^(Mexico|Canada); \1 market/, '$1')];
+    if (f.test) r.push(1);
     const id = JSON.stringify(r); if (seen.has(id)) continue;
     seen.add(id); out.push(r);
   }
@@ -183,7 +195,7 @@ for (const p of pads) {
   const r = rows(p, flag, false);
   if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
   const pos = [...new Set(r.map((x) => x[4]).filter(Boolean))].sort().join(' and ');
-  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, pos, rows: r });
+  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, pos, ...(p.test && { test: 1 }), rows: r });
 }
 
 const own = new Map(units.map((u) => [u.part_number, u]));
@@ -257,7 +269,7 @@ for (const [file, list] of more) for (const p of list) {
   parts.push({
     n, t, slug: slug(n), ...(oe.length && { oe: oe.join(', ') }), ...(extra.length && { alt: extra }),
     ...(pos.length === 1 && { pos: pos[0] }), ...(file === 'gasket' && { kind: p.type }), ...(spec.length && { spec }),
-    ...(old[n] && { old: old[n] }), rows: r,
+    ...(old[n] && { old: old[n] }), ...(p.test && { test: 1 }), rows: r,
   });
 }
 // ---- brake calipers
@@ -273,10 +285,16 @@ for (const p of calipers) {
   for (const f of p.fitments) if (/^Matching part/.test(f.source)) f.confidence = 'Low';
   const r = rows(p, doubt, false);
   if (!r.length) { no('no model years'); continue; }
-  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, rows: r });
+  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, ...(p.test && { test: 1 }), rows: r });
   made.add(p.part_number);
 }
 for (const p of parts) if (p.t === 'brake-caliper' && !made.has(p.pair)) delete p.pair;
+
+for (const p of extra) {
+  const r = rows(p, false, false);
+  if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
+  parts.push({ n: p.part_number, t: p.line, slug: slug(p.part_number), ...(p.alt?.length && { alt: p.alt }), pos: p.position, kind: p.kind, ...(p.test && { test: 1 }), rows: r });
+}
 
 for (const [a, b] of Object.entries(REPLACED)) if (!parts.some((p) => p.n === b)) throw new Error(`${a}: replacement ${b} is not published`);
 
@@ -285,7 +303,7 @@ if (new Set(ids).size !== ids.length) throw new Error('duplicate part slug');
 const leak = parts.find((p) => new RegExp(blocked.join('|'), 'i').test(JSON.stringify(p)));
 if (leak) throw new Error(`${leak.n}: names a source`);
 // one part per line keeps diffs readable
-writeFileSync(new URL('./data/fitment.json', import.meta.url), `[\n${parts.map((p) => JSON.stringify(p)).join(',\n')}\n]\n`);
+writeFileSync(OUT, `[\n${parts.map((p) => JSON.stringify(p)).join(',\n')}\n]\n`);
 const all = parts.flatMap((p) => p.rows);
 console.log(`${parts.length} parts, ${all.length} rows (${all.filter((r) => r[5] === 'c').length} flagged). Not published: ${skipped.length}`);
 console.log(skipped.map((s) => `  ${s}`).join('\n'));

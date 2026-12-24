@@ -1,7 +1,11 @@
 // Loads products + fitment and derives the vehicle index.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
+const REPO = fileURLToPath(new URL('../../', import.meta.url));
+export const insideRepo = (path) => `${resolve(path)}${sep}`.startsWith(REPO);
 export const slug = (s) => s.toLowerCase().replace(/\+/g, 'plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** "2003-2006, 2008" -> [2003, 2004, 2005, 2006, 2008] */
@@ -19,11 +23,15 @@ export const yearText = (set) => {
   return out.join(', ');
 };
 
-export function loadData({ makes } = {}) {
-  const { systems, products } = load('products.json');
-  let parts = load('fitment.json').map((p) => ({
+/** dir: a folder outside this repo with its own fitment.json, and lines.json for part lines the site does not have yet */
+export function loadData({ makes, dir } = {}) {
+  const { systems, products } = load('products.json'), from = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  const added = dir && existsSync(join(dir, 'lines.json')) ? from('lines.json') : { products: [], types: {} };
+  products.push(...added.products);
+  for (const s of new Set(added.products.map((p) => p.system))) if (!systems.includes(s)) systems.splice(systems.indexOf(added.after) + 1, 0, s);
+  let parts = (dir ? from('fitment.json') : load('fitment.json')).map((p) => ({
     ...p,
-    rows: p.rows.map(([make, model, years, engine, pos, conf, note]) => ({ make, model, years, engine, pos, conf, note })),
+    rows: p.rows.map(([make, model, years, engine, pos, conf, note, test]) => ({ make, model, years, engine, pos, conf, note, ...(test && { test }) })),
   }));
   if (makes) { // small sample build
     parts = parts.map((p) => ({ ...p, rows: p.rows.filter((r) => makes.includes(r.make)) })).filter((p) => p.rows.length);
@@ -45,5 +53,5 @@ export function loadData({ makes } = {}) {
       seen.set(s, model);
     }
   }
-  return { systems, products, bySlug: Object.fromEntries(products.map((p) => [p.slug, p])), parts, vehicles: sorted };
+  return { systems, products, types: added.types, bySlug: Object.fromEntries(products.map((p) => [p.slug, p])), parts, vehicles: sorted };
 }

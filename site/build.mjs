@@ -3,16 +3,20 @@
 //   npm run build            production, for GitHub Pages
 //   npm run build:preview    dist-preview/, opens from a folder with no server
 //   ... --makes=Honda,Kia    only those makes, for a small sample
+//   ... --preview --data=<folder outside this repo>
+//                            private preview of data that is not cleared yet:
+//                            uses its fitment.json, lines.json and static/, and
+//                            writes to <folder>/dist
 //
 // Content lives in site/data (products.json = copy, fitment.json = fitment,
 // written by import-fitment.mjs). Pages:
 //   /                          /parts/<line>/              /vehicles/<make>/
 //   /parts/                    /parts/<line>/<number>/     /vehicles/<make>/<model>/
 //   /story/ /distributors/ /contact/ /review/ /search/, plus redirects from old URLs
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadData, slug, yearList, yearText } from './lib/data.mjs';
+import { insideRepo, loadData, slug, yearList, yearText } from './lib/data.mjs';
 import { about, companions, questions } from './lib/partcopy.mjs';
 import { checkVehicles, latest, loadReviews, ratingChip, ratingLine, reviewLd, reviewPage, reviewSection } from './lib/reviews.mjs';
 import { BAR, EMAIL, SEARCH, cutout, photo, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
@@ -22,13 +26,17 @@ const ROOT = join(HERE, '..');
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}`));
 const preview = !!arg('preview');
 const makes = arg('makes=')?.split('=')[1].split(',');
-const DIST = join(ROOT, preview ? 'dist-preview' : 'dist');
-const { systems, products, bySlug, parts, vehicles } = loadData({ makes });
+const dataDir = arg('data=')?.split('=')[1]; // data that is not cleared never touches this repo
+if (dataDir && (!preview || insideRepo(dataDir))) throw new Error('--data needs --preview and a folder outside this repo');
+const DIST = dataDir ? join(dataDir, 'dist') : join(ROOT, preview ? 'dist-preview' : 'dist');
+const { systems, products, types: addedTypes, bySlug, parts, vehicles } = loadData({ makes, dir: dataDir });
+if (!preview && parts.some((p) => p.test || p.rows.some((r) => r.test))) throw new Error('test data in a live build');
 const reviews = loadReviews(parts, { samples: preview }); // samples fill the preview only
 checkVehicles(parts, reviews);
 
 rmSync(DIST, { recursive: true, force: true });
 cpSync(join(HERE, 'static'), DIST, { recursive: true });
+if (dataDir && existsSync(join(dataDir, 'static'))) cpSync(join(dataDir, 'static'), DIST, { recursive: true });
 const keep = ['favicon.ico', 'site.webmanifest', '.well-known', 'assets/apple-touch-icon.png', 'assets/logo-red-transparent.png', ...[16, 32, 48, 96, 192, 512].map((n) => `assets/favicon-${n}.png`)];
 for (const f of keep) cpSync(join(ROOT, 'project', f), join(DIST, f), { recursive: true });
 
@@ -65,9 +73,11 @@ const TYPES = {
   'engine-air-filter': T_('engine air filter', 'engine air filters', 'Engine air filter'),
   'cabin-air-filter': T_('cabin air filter', 'cabin air filters', 'Cabin air filter'),
 };
+for (const [t, x] of Object.entries(addedTypes)) TYPES[t] = T_(...x);
 const FIT = { h: 'Confirmed fit', m: 'Listed fit', c: 'Confirm before ordering' };
 const fit = (c) => `<span class="fit ${c}">${FIT[c]}</span>`;
 const KEY = '<p class="key"><strong>Confirmed fit</strong> means two or more catalogues agree. <strong>Listed fit</strong> means one catalogue lists it. <strong>Confirm before ordering</strong> means our sources are thin or disagree, so send us your VIN first.</p>';
+const testTag = (on) => on ? '<span class="smp">Test data</span>' : ''; // check.mjs refuses this tag on a live page
 const ref = (p) => p.fmsi || p.oe || '';
 const ref1 = (p) => ref(p).split(', ')[0]; // tables and titles show the first number only
 const refName = (p) => p.fmsi ? 'FMSI' : 'Replaces OE';
@@ -151,8 +161,8 @@ ${numberBand}<div class="end"></div>`,
 // ---------------------------------------------------------------- product lines
 /** one part in a list for one vehicle; the whole card opens the part */
 const partCard = ({ part: p, row: r }) => `<li class="vrow" data-y="${r.years}"><span class="th"><img src="{R}img/${pic(bySlug[p.t], 't')}" alt="" width="480" height="480" loading="lazy"></span>
-<div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
-<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${ratingChip(reviews.of(p))}</div>
+<div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) && r.pos ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
+<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${testTag(p.test || r.test)}${ratingChip(reviews.of(p))}</div>
 <a class="btn ink sm" href="{R}${partUrl(p)}" aria-label="View ${p.n}">View part</a></li>`;
 function block(b) {
   let x;
@@ -253,11 +263,11 @@ for (const p of parts) {
     title: `${name}${ref(p) ? `, ${T.ref} ${ref1(p)}` : ''} | Ample`, section: 'parts', noindex: !indexable(p.rows),
     desc: `Ample ${name}. ${ref(p) ? `${refName(p)} ${ref1(p)}. ` : ''}Fits ${years} ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${veh.length - 3} more` : ''}.${line.warranty ? ' New, 1-year warranty.' : ''}`,
     ld: [crumbLd(trail, path), { '@type': 'Product', name: `Ample ${name}`, sku: p.n, mpn: p.n, brand: { '@type': 'Brand', name: 'Ample' }, category: line.plural, image: `${SITE_URL}img/${pic(line, 'c')}`, url: SITE_URL + path, itemCondition: 'https://schema.org/NewCondition', description: text[0], additionalProperty: spec.slice(1).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })), ...reviewLd(rs) }],
-    body: `<section class="dark hero"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${p.n}</h1><p class="in">${esc(`${pos ? `${pos} ${one(p)}` : cap(p)}. Fits ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${plural(veh.length - 3, 'more model')}` : ''}, ${years}.`)}</p>${ratingLine(rs)}
+    body: `<section class="dark hero"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${p.n}</h1><p class="in">${esc(`${pos ? `${pos} ${one(p)}` : cap(p)}. Fits ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${plural(veh.length - 3, 'more model')}` : ''}, ${years}.`)}</p>${p.test ? `<p>${testTag(true)}</p>` : ''}${ratingLine(rs)}
 <ul class="pts">${(line.part_checks || line.checks).map((c) => `<li><span>${esc(c)}</span></li>`).join('')}</ul><div class="cta"><a class="btn" href="{R}contact/?part=${encodeURIComponent(p.n)}">Ask about ${p.n}</a><a class="btn line" href="{R}parts/${p.t}/">About our ${T.many}</a></div></div>
 <div class="shot"><img src="{R}img/${pic(line, 'c')}" alt="${esc(line.alt)}" width="900" height="700"></div></div></div></section>
 <section class="wrap sec"><h2 class="h2">Vehicles it fits</h2><div class="scroll gap"><table class="ft stack">${tableHead(p.t, '<th scope="col">Vehicle</th><th scope="col">Years</th>', false)}<tbody>
-${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td>${detailCell(p, r)}<td class="w">${fit(r.conf)}</td>${noteCell(p, r)}</tr>`).join('\n')}
+${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td>${detailCell(p, r)}<td class="w">${fit(r.conf)}${testTag(!p.test && r.test)}</td>${noteCell(p, r)}</tr>`).join('\n')}
 </tbody></table></div>${KEY}</section>
 <div class="wrap sec">${block({ kind: 'prose', title: `About ${p.n}`, body: text })}</div>
 <section class="wrap sec"><h2 class="h2">${esc(line.part_facts_title || line.facts_title)}</h2>${factList(facts)}</section>
