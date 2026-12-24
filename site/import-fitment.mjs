@@ -109,7 +109,7 @@ const tidy = (s) => {
 };
 for (const [, ps] of more) for (const p of ps) for (const f of p.fitments) if (f.make === 'Dodge' && f.model === '1500') f.model = 'Ram 1500';
 const every = [...pads, ...units, ...more.flatMap(([, x]) => x), ...calipers, ...extra];
-if (insideRepo(OUT) && every.some((p) => p.test || p.fitments.some((f) => f.test))) throw new Error('test data: give an output file outside this repo');
+if (insideRepo(OUT) && every.some((p) => p.test || p.maybe || p.fitments.some((f) => f.test))) throw new Error('test data: give an output file outside this repo');
 // one spelling per make too: the one used most ("INFINITI" and "Infiniti")
 for (const p of every) for (const f of p.fitments) if (f.make === 'Tesla' && /^[3SXY]$/.test(f.model)) f.model = `Model ${f.model}`;
 const makes = {};
@@ -201,7 +201,7 @@ for (const p of pads) {
   const r = rows(p, flag, false);
   if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
   const pos = [...new Set(r.map((x) => x[4]).filter(Boolean))].sort().join(' and ');
-  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, ...(p.cross && { cross: p.cross }), ...(p.oem && { oem: p.oem }), ...searchOnly(p), pos, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, ...(p.cross && { cross: p.cross }), ...(p.oem && { oem: p.oem }), ...(p.maybe && { maybe: p.maybe }), ...searchOnly(p), pos, ...(p.test && { test: 1 }), rows: r });
 }
 
 const own = new Map(units.map((u) => [u.part_number, u]));
