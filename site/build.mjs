@@ -304,13 +304,16 @@ const familyItems = (make, model) => {
   return [...seen.values()].map((x) => ({ ...x, as: list(x.names) }));
 };
 const familyOf = (make, model) => [...(families.get(make) || [])].find(([, x]) => x.includes(model))?.[0];
+// all logo files are the same size, with the mark already trimmed and centred; a make with no file shows its name only
+const makeLogo = (m) => existsSync(join(HERE, `static/img/makes/${slug(m)}.webp`)) ? `<img src="{R}img/makes/${slug(m)}.webp" alt="" width="76" height="46" loading="lazy">` : '';
 const vehTypes = (items) => Object.keys(TYPES).filter((t) => items.some((x) => x.part.t === t));
 page('vehicles/', {
   title: 'Shop auto parts by vehicle', section: 'vehicles', ld: [crumbLd([['Home', ''], ['Vehicles']], 'vehicles/')],
   desc: `Pick your make and model to see the Ample parts that fit. ${nVehicles.toLocaleString('en-CA')} models from ${vehicles.size} makes.`,
   body: `<section class="dark hero over"><div class="wrap">${crumb([['Home', ''], ['Vehicles']])}<div class="cols"><div>${BAR}<h1 class="big">Vehicles</h1></div><p class="in">Brakes, cooling, A/C, steering, electrical, filters and engine parts for ${nVehicles.toLocaleString('en-CA')} models from ${vehicles.size} makes. For any other part, send us your VIN.</p></div></div></section>
 ${lookup('Your vehicle', 'Show what fits')}
-<section class="wrap sec"><h2 class="h2">Pick a make</h2><div class="makes gap">${[...vehicles].map(([m, x]) => `<a href="{R}vehicles/${slug(m)}/"><span class="hd">${esc(m)}</span><span>${plural(x.size, 'model')}</span></a>`).join('')}</div></section>
+<section class="wrap sec"><h2 class="h2">Pick a make</h2><div class="makes marks gap">${[...vehicles].map(([m, x]) => `<a href="{R}vehicles/${slug(m)}/">${makeLogo(m)}<span class="hd">${esc(m)}</span><span>${plural(x.size, 'model')}</span></a>`).join('')}</div>
+<p class="note">Carmaker names and logos belong to their owners and only show which vehicles our parts fit. Ample is not affiliated with the carmakers.</p></section>
 <div class="end"></div>`,
 });
 for (const [make, models] of vehicles) {
