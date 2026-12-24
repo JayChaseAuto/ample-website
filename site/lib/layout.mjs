@@ -95,8 +95,6 @@ export const crumbLd = (items, path) => ({
   itemListElement: items.map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + (h ?? path) })),
 });
 
-/** photo with a smaller file for phones; both sit in static/img */
-export const photo = (name, small, attrs) => `<picture><source media="(max-width:560px)" srcset="{R}img/${name}-${small}.webp"><img src="{R}img/${name}.webp" ${attrs}></picture>`;
 /** the 1280 px product cutouts come with a 720 px copy */
 export const cutout = (img) => img.includes('-hero-1280') ? ` srcset="{R}img/${img.replace('1280', '720')} 720w, {R}img/${img} 1280w" sizes="(max-width:560px) 240px, (max-width:860px) 420px, 680px"` : '';
 
@@ -112,6 +110,8 @@ export const lookup = (title, button, only, code) => `<section class="wrap lookw
 /** Product picture: 't' square tile, 'c' cutout. Lines with no photo yet have a drawing. */
 export const pic = (p, size) => p.drawing ? `${p.img}.svg` : `${p.img}-${size}.webp`;
 export const tile = (p) => `<a class="tile" href="{R}parts/${p.slug}/" data-system="${sysId(p.system)}"><img src="{R}img/${pic(p, 't')}" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${p.plural}</span></span><span class="lab s">${p.system}</span></a>`;
+/** Part lines side by side, each a link: cls 'lineup' is a row for dark bands, 'mosaic' a grid of pale tiles. */
+export const partRow = (lines, cls) => `<ul class="${cls}">${lines.map((p) => `<li><a href="{R}parts/${p.slug}/"><img src="{R}img/${pic(p, 't')}" alt="" width="480" height="480" loading="lazy"><span class="hd">${p.plural}</span></a></li>`).join('')}</ul>`;
 export const sysId = (s) => s === 'A/C and heat' ? 'hvac' : s.toLowerCase();
 
 export const guarantee = (id = '') => `<section class="wrap sec"${id}><div class="guar">

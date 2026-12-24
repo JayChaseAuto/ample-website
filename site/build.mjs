@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { insideRepo, loadData, slug, yearList, yearText } from './lib/data.mjs';
 import { about, companions, questions } from './lib/partcopy.mjs';
 import { checkVehicles, latest, loadReviews, ratingChip, ratingLine, reviewLd, reviewPage, reviewSection } from './lib/reviews.mjs';
-import { BAR, EMAIL, SEARCH, cutout, photo, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
+import { BAR, EMAIL, SEARCH, cutout, partRow, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -102,6 +102,8 @@ const byId = new Map(parts.map((p) => [`${p.t}/${p.slug}`, p]));
 const reviewed = (id) => { const p = byId.get(id); return { url: partUrl(p), text: `${p.n}, ${p.pos ? `${posText(p).toLowerCase()} ` : ''}${one(p)}` }; };
 const nVehicles = [...vehicles.values()].reduce((a, m) => a + m.size, 0);
 
+const lines = (...slugs) => slugs.map((s) => bySlug[s]);
+
 // ---------------------------------------------------------------- home
 const org = { '@type': 'Organization', '@id': `${SITE_URL}#org`, name: 'ample.', alternateName: ['Ample Products', 'ample products'], url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}assets/logo-red-transparent.png`, width: 668, height: 237 }, email: EMAIL, areaServed: 'CA', contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL }, { '@type': 'ContactPoint', contactType: 'sales', email: TRADE_EMAIL }] };
 const CATS = [
@@ -131,7 +133,7 @@ page('', {
 ${lookup('Find my part', 'Show parts')}
 <section class="wrap sec"><div class="row"><h2 class="h2">Parts by system</h2><a class="tl" href="{R}parts/">See all parts</a></div>
 <div class="tiles three gap">${CATS.map(([id, img, n, t]) => `<a class="tile" href="{R}parts/#${id}"><img src="{R}img/${img}-t.webp" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${n}</span></span><span class="s">${t}</span></a>`).join('')}</div></section>
-<section class="stats sec-m">${photo('stock-band', 540, 'alt="" loading="lazy" width="1600" height="650"')}<dl class="wrap">
+<section class="stats sec-m"><div class="wrap">${partRow(lines('water-pump', 'belt-tensioner', 'power-steering-pump', 'led-bulbs', 'ac-condenser', 'heater-core'), 'lineup')}</div><dl class="wrap">
 ${[['2009', 'In the parts trade since'], ['10,000+', 'Part numbers'], ['OEM+', 'Specification'], ['1 year', 'Parts warranty on most parts', 'r']].map(([d, t, c]) => `<div><dt class="lab">${t}</dt><dd class="hd ${c || ''}">${d}</dd></div>`).join('')}</dl></section>
 <section class="wrap sec">
 ${feat(0, 'starter-hero-1280.webp', 'Ample starter motor', 'Starters and alternators', 'Brand new units, never remanufactured, with no core to send back.', 'parts/#electrical', 'Shop electrical')}
@@ -145,7 +147,7 @@ ${samples.map(({ part: p, row: r }) => `<tr><th scope="row"><a href="{R}${vehUrl
 </tbody></table></div></section>
 ${latest(reviews.all, reviewed, 'Latest reviews')}
 ${guarantee()}
-<section class="wrap sec duo">${photo('stock-shelf', 720, 'alt="Illustrative image: black and yellow parts boxes in rows on steel shelving" loading="lazy" width="1248" height="936"')}<div>${BAR}<h2 class="h2">Why Ample exists.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
+<section class="wrap sec duo">${partRow(lines('engine-air-filter', 'gaskets', 'abs-sensor', 'cabin-air-filter'), 'mosaic')}<div>${BAR}<h2 class="h2">Why Ample exists.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
 <section class="redband sec-m"><div class="wrap band"><div><h2 class="h2">Distributors and shops</h2><p>Open a wholesale account and we will come back with pricing for the lines you stock.</p></div><a class="btn" href="{R}distributors/">Request wholesale pricing</a></div></section>`,
 });
 
@@ -229,7 +231,7 @@ ${p.use ? `<p class="use"><strong>Fog and off-road use</strong>${esc(p.use)}</p>
 <div class="shot"><img src="{R}img/${shot}"${cutout(shot)} alt="${esc(p.alt)}" width="900" height="700" fetchpriority="high"></div></div></div></section>
 ${has ? lookup('Does it fit?', 'Check fitment', p.slug, code(p.slug)) : '<div class="lift"></div>'}
 <section class="wrap sec"><h2 class="h2">${esc(p.facts_title)}</h2>${factList(p.facts)}</section>
-${p.photo ? `<section class="wrap sec duo">${photo(p.photo.img, p.photo.small, `alt="${esc(p.photo.alt)}" loading="lazy" width="${p.photo.width}" height="${p.photo.height}"`)}<div>${BAR}<h2 class="h2">${esc(p.photo.title)}</h2><p class="mut">${esc(p.photo.text)}</p><a class="tl" href="{R}search/">Search a part number</a></div></section>` : ''}
+${p.number ? `<section class="wrap sec duo"><dl class="decode">${p.number.parts.map(([n, t]) => `<div><dt class="hd">${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><div>${BAR}<h2 class="h2">${esc(p.number.title)}</h2><p class="mut">${esc(p.number.text)}</p><a class="tl" href="{R}search/">Search a part number</a></div></section>` : ''}
 ${has ? fitSection(p.slug) : askBand('Will it fit your vehicle?', `We have not listed vehicles for ${p.plural.replace(/^[A-Z](?![A-Z/])/, (c) => c.toLowerCase())} online yet. Send your VIN and we will confirm the part number.`, `contact/?part=${encodeURIComponent(p.name)}`)}
 <div class="wrap sec">${[...p.blocks.slice(0, -1).map(block), has ? rangeBlock(p.slug) : '', block(p.blocks.at(-1))].join('\n')}</div>
 ${p.spec.length || p.box ? `<section class="wrap sec"><div class="spec">${p.spec.length || has ? `<div><h2>Specifications</h2><dl>${[...(has ? [['Part numbers', `${nums.length}, listed above`]] : []), ...p.spec].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>` : ''}
@@ -348,10 +350,10 @@ ${guarantee()}<div class="end"></div>`,
 page('story/', {
   title: 'Our story and guarantee', section: 'story', desc: 'In the parts trade since 2009. How Ample started, what we stock and how our fit guarantee and 1-year parts warranty work.',
   ld: [crumbLd([['Home', ''], ['Our story']], 'story/')],
-  body: `<section class="photo">${photo('stock-aisle', 800, 'alt="Illustrative image: a parts warehouse aisle lined with black and yellow boxes" width="1600" height="900" fetchpriority="high"')}<div class="wrap">${crumb([['Home', ''], ['Our story']])}${BAR}<h1>In the parts trade since 2009.</h1><p class="in">We started out supplying shops. A decade of watching inconsistent parts fail is why Ample exists.</p></div></section>
+  body: `<section class="dark hero"><div class="wrap">${crumb([['Home', ''], ['Our story']])}<div class="cols"><div>${BAR}<h1>In the parts trade since 2009.</h1><p class="in">We started out supplying shops. A decade of watching inconsistent parts fail is why Ample exists.</p></div><div class="shot"><img src="{R}img/alternator-c.webp" alt="Ample alternator" width="643" height="540" fetchpriority="high"></div></div></div></section>
 <section class="wrap sec"><h2 class="h2">How we got here</h2><ol class="facts n3">
 ${[['2009', 'Into the trade', 'We entered the auto parts industry, supplying shops and other suppliers.'], ['2011 to 2019', 'Learning the supply chain', 'Years of filling orders showed us how uneven replacement parts can be from one box to the next. We spent this time building the supplier relationships Ample now runs on.'], ['2019 to today', 'Ample', 'Ample launched in 2019 under its own name and its own box. The range now runs to over 10,000 part numbers.']].map(([y, h, t], i) => `<li${i === 2 ? ' class="r"' : ''}><p class="hd y">${y}</p><h3 class="h3">${h}</h3><p>${t}</p></li>`).join('')}</ol></section>
-<section class="wrap sec"><div class="feat"><div class="i ph">${photo('warehouse-lift', 640, 'alt="An Ample team member picking stock in the warehouse" loading="lazy" width="1001" height="1500"')}</div><div class="x">${BAR}<h2>Our shelves, our people, our name on the box.</h2><p>New units where others sell rebuilt ones. Plain statements of what is in the box and what is not. A stated warranty on every page that has one.</p></div></div></section>
+<section class="wrap sec"><div class="feat"><div class="i"><img src="{R}img/brakepads-c.webp" alt="Ample brake pads with their box" loading="lazy" width="900" height="717"></div><div class="x">${BAR}<h2>New parts, with our name on the box.</h2><p>New units where others sell rebuilt ones. Plain statements of what is in the box and what is not. A stated warranty on every page that has one.</p></div></div></section>
 ${guarantee(' id="guarantee"')}<div class="end"></div>`,
 });
 const trail1 = (t) => [['Home', ''], [t]];
@@ -361,7 +363,7 @@ page('distributors/', {
   body: `<section class="dark hero"><div class="wrap">${crumb(trail1('Distributors'))}<div class="cols topa"><div>${BAR}<h1>Stock Ample in your shop.</h1><p class="in">Wholesale accounts for distributors and repair shops. Tell us what you sell and we will come back with pricing.</p>
 <ul class="offers">${[['Over 10,000 part numbers', 'Braking, cooling, electrical, engine, A/C and heat, steering, filters, wipers and lighting.'], ['No cores to manage', 'Calipers, alternators, starters, steering racks and pumps are brand new. No core charge to bill and no cores to ship back.'], ['Cross-referenced', 'Brake pads are listed by FMSI number and most other parts by OE number, each with the vehicles they fit. Number search also knows many numbers from other brands.'], ['Wholesale pricing', 'Pricing is set for the lines and volume you stock. Tell us both and we will quote.']].map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul></div>
 ${form('wholesale', 'Request wholesale pricing', field('Business name', 'business', { auto: 'organization', req: 1, max: 100 }) + field('Your name', 'name', { auto: 'name', req: 1, max: 100 }) + field('Email', 'email', { type: 'email', auto: 'email', req: 1 }) + field('Phone (optional)', 'phone', { type: 'tel', auto: 'tel', max: 40 }) + '<label class="fld lab full">What do you stock or need?<textarea name="message" rows="4" maxlength="4000" required></textarea></label>', 'Send request')}</div></div></section>
-<section class="wrap sec"><div class="feat"><div class="i ph">${photo('stock-racks', 640, 'alt="Illustrative image: racks of black and yellow parts boxes beside a clear aisle" loading="lazy" width="960" height="720"')}</div><div class="x">${BAR}<h2>Easy to shelve, easy to find.</h2><p>Each Ample brake pad box label carries the part number and a barcode, so you can shelve the line in number order.</p></div></div></section>
+<section class="wrap sec duo">${partRow(lines('brake-pads', 'brake-caliper', 'alternator', 'radiator', 'ac-compressor', 'rack-and-pinion'), 'mosaic three')}<div>${BAR}<h2 class="h2">Stock the range from one supplier.</h2><p class="mut">Pads, calipers, alternators, starters, radiators, compressors, racks and more, all under one name. Each brake pad box label carries the part number and a barcode.</p><a class="tl" href="{R}parts/">See all parts</a></div></section>
 <section class="wrap sec duo"><div><h2 class="h2">Buying for your own vehicle?</h2><p class="mut">Ask us about a part or send your VIN and we will confirm what fits.</p></div><div class="mail"><a href="{R}contact/"><span class="lab">Ask a question</span><b>Contact form</b></a><a href="mailto:${TRADE_EMAIL}"><span class="lab">Wholesale</span><b>${TRADE_EMAIL}</b></a></div></section><div class="end"></div>`,
 });
 page('contact/', {

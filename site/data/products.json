@@ -18,14 +18,10 @@
    "system": "Braking",
    "img": "brakepads",
    "alt": "Ample brake pads with their box",
-   "photo": {
-    "img": "labels-pads",
-    "small": 560,
-    "width": 720,
-    "height": 540,
-    "alt": "Ample brake pad boxes on the shelf, labelled AMD1087 to AMD1092",
+   "number": {
+    "parts": [["AMD", "Ample brake pads"], ["1656", "FMSI number"], ["M", "Semi-metallic"]],
     "title": "The number on the box is the number here.",
-    "text": "The white label on the end of the box carries the Ample number, so AMD1087 on the shelf is AMD1087 on this site. Type the letters at the end too: an M means the pad is semi-metallic."
+    "text": "The label on the box carries the Ample number, so AMD1656M on the box is AMD1656M on this site. Type the letters at the end too: an M means the pad is semi-metallic."
    },
    "summary": "Ceramic and semi-metallic brake pads cut to OE size, slotted and chamfered, with rubberised noise shims and a factory heat-treated face. Hardware kit in every set.",
    "checks": [
