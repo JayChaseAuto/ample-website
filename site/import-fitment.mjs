@@ -109,7 +109,7 @@ const tidy = (s) => {
 };
 for (const [, ps] of more) for (const p of ps) for (const f of p.fitments) if (f.make === 'Dodge' && f.model === '1500') f.model = 'Ram 1500';
 const every = [...pads, ...units, ...more.flatMap(([, x]) => x), ...calipers, ...extra];
-if (insideRepo(OUT) && every.some((p) => p.test || p.fitments.some((f) => f.test))) throw new Error('test data: give an output file outside this repo');
+if (insideRepo(OUT) && every.some((p) => p.test || p.maybe || p.fitments.some((f) => f.test))) throw new Error('test data: give an output file outside this repo');
 // one spelling per make too: the one used most ("INFINITI" and "Infiniti")
 for (const p of every) for (const f of p.fitments) if (f.make === 'Tesla' && /^[3SXY]$/.test(f.model)) f.model = `Model ${f.model}`;
 const makes = {};
@@ -179,12 +179,18 @@ function rows(p, partFlag, engines) {
     if (p.fmsi && conf === 'h' && SINGLE.test(f.source)) conf = 'm'; // two catalogues agree on the part, but only one on this row
     if (p.fmsi && p.axle === 'Front/Rear' && INFERRED.test(f.source)) conf = 'c';
     const r = [f.make, modelName(f.make, f.model), f.years, (f.engines || []).join(', '), pos, conf, [MARKET.exec(f.model)?.[1], cleanNotes(f.notes, !p.fmsi)].filter(Boolean).join('; ').replace(/^(Mexico|Canada); \1 market/, '$1')];
-    if (f.test) r.push(1);
+    if (f.test) r.push(f.test);
     const id = JSON.stringify(r); if (seen.has(id)) continue;
     seen.add(id); out.push(r);
   }
   return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1], 'en', { numeric: true }) || a[2].localeCompare(b[2]));
 }
+
+// Other makers' numbers for the same part. Number search knows them, no page shows them.
+const searchOnly = (p, shown = []) => {
+  const seen = new Set([p.part_number, ...shown].map(key)), x = [...shown, ...(p.search_numbers || []).filter((n) => !seen.has(key(n)) && seen.add(key(n)))];
+  return x.length ? { alt: x } : {};
+};
 
 const parts = [];
 for (const p of pads) {
@@ -195,7 +201,7 @@ for (const p of pads) {
   const r = rows(p, flag, false);
   if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
   const pos = [...new Set(r.map((x) => x[4]).filter(Boolean))].sort().join(' and ');
-  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, pos, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, ...(p.cross && { cross: p.cross }), ...(p.oem && { oem: p.oem }), ...(p.maybe && { maybe: p.maybe }), ...searchOnly(p), pos, ...(p.test && { test: p.test }), rows: r });
 }
 
 const own = new Map(units.map((u) => [u.part_number, u]));
@@ -267,9 +273,9 @@ for (const [file, list] of more) for (const p of list) {
   if (file === 'gasket' && /accessories/i.test(p.status)) spec.push(['Included', 'Tube seals or grommets']);
   const seen = new Set(oe.map(key)), extra = alt.filter((x) => !seen.has(key(x)) && seen.add(key(x)));
   parts.push({
-    n, t, slug: slug(n), ...(oe.length && { oe: oe.join(', ') }), ...(extra.length && { alt: extra }),
+    n, t, slug: slug(n), ...(oe.length && { oe: oe.join(', ') }), ...searchOnly(p, extra),
     ...(pos.length === 1 && { pos: pos[0] }), ...(file === 'gasket' && { kind: p.type }), ...(spec.length && { spec }),
-    ...(old[n] && { old: old[n] }), ...(p.test && { test: 1 }), rows: r,
+    ...(old[n] && { old: old[n] }), ...(p.test && { test: p.test }), rows: r,
   });
 }
 // ---- brake calipers
@@ -285,7 +291,7 @@ for (const p of calipers) {
   for (const f of p.fitments) if (/^Matching part/.test(f.source)) f.confidence = 'Low';
   const r = rows(p, doubt, false);
   if (!r.length) { no('no model years'); continue; }
-  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, ...searchOnly(p), ...(p.test && { test: p.test }), rows: r });
   made.add(p.part_number);
 }
 for (const p of parts) if (p.t === 'brake-caliper' && !made.has(p.pair)) delete p.pair;
@@ -293,7 +299,7 @@ for (const p of parts) if (p.t === 'brake-caliper' && !made.has(p.pair)) delete 
 for (const p of extra) {
   const r = rows(p, false, false);
   if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
-  parts.push({ n: p.part_number, t: p.line, slug: slug(p.part_number), ...(p.alt?.length && { alt: p.alt }), pos: p.position, kind: p.kind, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: p.line, slug: slug(p.part_number), ...(p.alt?.length && { alt: p.alt }), pos: p.position, kind: p.kind, ...(p.test && { test: p.test }), rows: r });
 }
 
 for (const [a, b] of Object.entries(REPLACED)) if (!parts.some((p) => p.n === b)) throw new Error(`${a}: replacement ${b} is not published`);

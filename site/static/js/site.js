@@ -54,12 +54,17 @@
   }
 
   // ---- vehicle lookup
+  // r: a model in data/vehicles.js. r[3] holds the other names it covers: "F-250 (incl. Super Duty, HD)"
+  function modelText(r) {
+    if (!r[3]) return r[0];
+    return r[0] + (r[3].length > 3 ? ' (all versions)' : ' (incl. ' + r[3].map(function (n) { return n.indexOf(r[0] + ' ') ? n : n.slice(r[0].length + 1); }).join(', ') + ')');
+  }
   function fill(sel, first, list) {
     var keep = sel.value;
     sel.textContent = '';
     sel.appendChild(new Option(first, ''));
-    list.forEach(function (v) { sel.appendChild(new Option(v, v)); });
-    if (list.indexOf(keep) > -1) sel.value = keep;
+    list.forEach(function (v) { sel.appendChild(typeof v === 'string' ? new Option(v, v) : new Option(modelText(v), v[0])); });
+    if ($$('option', sel).some(function (o) { return o.value === keep; })) sel.value = keep;
   }
   $$('form.look').forEach(function (form) {
     var y = form.elements.year, mk = form.elements.make, md = form.elements.model, msg = $('.msg', form);
@@ -77,7 +82,7 @@
     }
     function sync() {
       fill(mk, 'Any make', makes());
-      fill(md, mk.value ? 'Choose a model' : 'Choose a make first', models().map(function (r) { return r[0]; }));
+      fill(md, mk.value ? 'Choose a model' : 'Choose a make first', models());
       md.disabled = !mk.value;
     }
     function init() {
@@ -102,7 +107,7 @@
           msg.hidden = false; msg.textContent = mk.value ? 'Choose a model to see what fits.' : 'Choose a make and model to see what fits.';
           (mk.value ? md : mk).focus(); return;
         }
-        if (only) { form.dispatchEvent(new CustomEvent('vehicle', { detail: { year: +y.value, make: mk.value, model: md.value } })); return; }
+        if (only) { form.dispatchEvent(new CustomEvent('vehicle', { detail: { year: +y.value, make: mk.value, model: md.value, also: V[mk.value].filter(function (r) { return r[0] === md.value; })[0][3] || [] } })); return; }
         location.href = url('vehicles/' + slug(mk.value) + '/' + slug(md.value) + '/') + (y.value ? '?year=' + y.value : '');
       }).catch(fail);
     });
@@ -128,11 +133,11 @@
     var draw = function () {
       var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = norm(q.value);
       var hit = rows.filter(function (r) {
-        if (veh) return r[0] === veh.make && r[1] === veh.model && (!veh.year || inYears(r[2], veh.year));
+        if (veh) return r[0] === veh.make && (r[1] === veh.model || veh.also.indexOf(r[1]) > -1) && (!veh.year || inYears(r[2], veh.year));
         if (!words.length) return true;
-        if (n.length > 3 && (norm(r[5]).indexOf(n) > -1 || norm(r[6]).indexOf(n) > -1)) return true;
+        if (n.length > 3 && (norm(r[5]).indexOf(n) > -1 || norm(r[6]).indexOf(n) > -1 || norm(r[8] || '').indexOf(n) > -1)) return true;
         var s = (r[0] + ' ' + r[1] + ' ' + r[5] + ' ' + r[6] + ' ' + r[3]).toLowerCase();
-        return words.every(function (w) { return s.indexOf(w) > -1 || (/^(19|20)\d\d$/.test(w) && inYears(r[2], +w)); });
+        return words.every(function (w) { return s.indexOf(w) > -1 || (norm(w) && norm(r[1]).indexOf(norm(w)) > -1) || (/^(19|20)\d\d$/.test(w) && inYears(r[2], +w)); });
       });
       body.textContent = '';
       hit.slice(0, shown).forEach(function (r) { body.appendChild(tr(r)); });
@@ -177,14 +182,51 @@
     ys.addEventListener('change', apply); apply();
   }
 
+  // ---- most pad brands build their part number around the FMSI number: ACT1280, ZD1280, 17D1280C, 105.12800
+  function padNumber(term) {
+    var t = term.toUpperCase().replace(/\s+/g, ''), m = /^(?:1[47]D|AMD|ACT|EUR|ASP|ZD|ZX|QC|OEX|PD|MX|SX|EC|BC|BE|BP|EHT|SGD|PGD|MGD|SP|PC|CFC|SBC|MKD|TPC|PCD|SCD|OE|AD|CX|GX|MXD|CMX|DG|TCD|D)-?(\d{3,4})[A-Z]{0,3}$/.exec(t)
+      || /^(?:1[67]|Z\d\d)-(\d{3,4})[A-Z]?$/.exec(t) || /^\d{3}\.0?(\d{3,4})[0-9]$/.exec(t) || /^1551-?0?(\d{3,4})-?\d\d$/.exec(t);
+    return m ? 'D' + m[1] : '';
+  }
+
   // ---- find the parts for a number someone typed
   function findParts(N, term) {
     var n = norm(term);
     var keys = function (r) { return [r[0]].concat(r[2], r[5] || []).map(norm); };
-    var same = function () { return N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); }); };
-    var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*7\d{3}\s*$/i.exec(term);
+    var is = function (k) { return k === n || k === 'D' + n; };
+    // our own, FMSI and OE numbers first; other brands' numbers only when none of those match
+    var same = function () {
+      var own = N.filter(function (r) { return [r[0]].concat(r[2]).map(norm).some(is); });
+      return own.length ? own : N.filter(function (r) { return (r[5] || []).map(norm).some(is); });
+    };
+    var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*[789]\d{3}\s*$/i.exec(term);
+    if (!exact.length && /^AMD\d/.test(n)) { n = n.slice(2); exact = same(); } // AMD1003 for a pad sold as AMD1003M
     if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
+    var fmsi = exact.length ? '' : padNumber(term);
+    if (fmsi) {
+      var pad = N.filter(function (r) { return r[1] === 'brake-pads' && r[2].concat(r[5] || []).some(function (k) { return k.replace(/[A-Z]+$/, '') === fmsi; }); });
+      // an A pad is its own part, so D465 is not D465A. Other brands use letters their own way, so theirs do not count here.
+      var letter = /^(?:AMD|BC|D)?\d{3,4}([A-Z]?)/.exec(norm(term)), wantA = letter && letter[1] === 'A';
+      var right = letter ? pad.filter(function (r) { return /\dA/.test(r[0]) === wantA; }) : pad;
+      if (right.length) return { exact: [], all: right }; // read from another brand's number, so show it and let the shopper confirm
+      if (pad.length) return { exact: [], all: pad, other: true };
+    }
     return { exact: exact, all: exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); }) };
+  }
+
+  // ---- a vehicle typed into the number search: "f250", "2015 Ford F-250 brake pads"
+  function findVehicles(V, term) {
+    var year = (/\b(?:19|20)\d\d\b/.exec(term) || [''])[0], words = term.replace(year, ' ').split(/\s+/).filter(Boolean), out = [];
+    for (; words.length && !out.length; words.pop()) {
+      var n = norm(words.join(''));
+      if (n.length < 3) break;
+      Object.keys(V).forEach(function (make) {
+        V[make].forEach(function (r) {
+          if ([r[0]].concat(r[3] || []).some(function (m) { return norm(m).indexOf(n) === 0 || (n.length > norm(make).length && norm(make + m).indexOf(n) === 0); })) out.push({ make: make, r: r });
+        });
+      });
+    }
+    return out.slice(0, 12).map(function (x) { return { text: x.make + ' ' + modelText(x.r), href: url('vehicles/' + slug(x.make) + '/' + slug(x.r[0]) + '/') + (year && inYears(x.r[1], +year) ? '?year=' + year : '') }; });
   }
 
   // ---- number search
@@ -192,11 +234,15 @@
   if (res) {
     var term = param('q').trim(), head = $('#rh');
     $$('input[name=q]').forEach(function (i) { i.value = term; });
-    if (term) data('numbers').then(function (N) {
+    if (term) Promise.all([data('numbers'), data('vehicles')]).then(function (d) {
+      var N = d[0];
       var found = findParts(N, term), exact = found.exact, hit = found.all;
       if (exact.length === 1) { location.replace(url('parts/' + exact[0][1] + '/' + slug(exact[0][0]) + '/')); return; }
-      head.textContent = hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';
-      $('#nomatch').hidden = hit.length > 0;
+      var cars = exact.length ? [] : findVehicles(d[1], term);
+      cars.forEach(function (c) { $('#vmatch .chips').appendChild(link(c.href, c.text, 'chip')); });
+      $('#vmatch').hidden = !cars.length;
+      head.textContent = found.other ? 'No exact match for \u201c' + term + '\u201d. A pad with an A in its number is a different part, so check the number before you order.' : cars.length && !hit.length ? 'Vehicles for \u201c' + term + '\u201d' : hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';
+      $('#nomatch').hidden = hit.length > 0 || cars.length > 0;
       var ask = $('#nomatch a'); ask.href = url('contact/') + '?part=' + encodeURIComponent(term);
       $('#rt').hidden = !hit.length;
       hit.slice(0, 100).forEach(function (r) {

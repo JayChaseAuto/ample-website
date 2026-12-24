@@ -13,12 +13,21 @@
  "products": [
   {
    "slug": "brake-pads",
-   "name": "Ceramic brake pads",
-   "plural": "Ceramic brake pads",
+   "name": "Brake pads",
+   "plural": "Brake pads",
    "system": "Braking",
    "img": "brakepads",
-   "alt": "Ample ceramic brake pads with their box",
-   "summary": "Ceramic brake pads cut to OE size, slotted and chamfered, with rubberised noise shims and a factory heat-treated face. Hardware kit in every set.",
+   "alt": "Ample brake pads with their box",
+   "photo": {
+    "img": "labels-pads",
+    "small": 560,
+    "width": 720,
+    "height": 540,
+    "alt": "Ample brake pad boxes on the shelf, labelled AMD1087 to AMD1092",
+    "title": "The number on the box is the number here.",
+    "text": "The white label on the end of the box carries the Ample number, so AMD1087 on the shelf is AMD1087 on this site. Type the letters at the end too: an M means the pad is semi-metallic."
+   },
+   "summary": "Ceramic and semi-metallic brake pads cut to OE size, slotted and chamfered, with rubberised noise shims and a factory heat-treated face. Hardware kit in every set.",
    "checks": [
     "Hardware kit and shims in every set",
     "Sold per axle, four pads to a set",
@@ -48,7 +57,7 @@
      "kind": "prose",
      "title": "What you are fitting",
      "body": [
-      "Ceramic brake pads made to the OE size and shape for each vehicle. The friction compound is pressed onto the backing plate in a closed mould, for even density across the set and the same feel on both wheels.",
+      "Ceramic and semi-metallic brake pads made to the OE size and shape for each vehicle. The friction compound is pressed onto the backing plate in a closed mould, for even density across the set and the same feel on both wheels.",
       "Each pad is slotted and chamfered, backed by a rubberised noise shim, and heat-treated at the factory so it beds in within a few stops. Each set comes with a hardware kit."
      ],
      "line_only": true
@@ -62,7 +71,7 @@
        "The face is heat-treated at the factory, so most of the bed-in is done before you open the box."
       ],
       [
-       "Less dust on the wheels",
+       "Less dust with ceramic",
        "A ceramic compound sheds a light, fine dust instead of the dark dust a semi-metallic pad leaves."
       ],
       [
@@ -109,7 +118,7 @@
      "body": [
       [
        "Ceramic or semi-metallic?",
-       "Ceramic pads make less dust and noise and suit most cars and light SUVs. Semi-metallic pads handle more heat for towing and heavy trucks, with more dust."
+       "Ceramic pads make less dust and noise and suit most cars and light SUVs. Semi-metallic pads handle more heat for towing and heavy trucks, with more dust. Ample numbers ending in M are semi-metallic and the rest are ceramic."
       ],
       [
        "Do I need new rotors?",
@@ -142,7 +151,7 @@
     ],
     [
      "Compound",
-     "Ceramic"
+     "Ceramic, or semi-metallic on numbers ending in M"
     ],
     [
      "Shim",
@@ -286,7 +295,7 @@
     ]
    ],
    "box": "The caliper and its hardware kit.",
-   "notbox": "Pads. Find them under ceramic brake pads.",
+   "notbox": "Pads. Find them under brake pads.",
    "warranty": "Covered for one year from purchase. No core charge and nothing to send back.",
    "related": [
     "brake-pads",
