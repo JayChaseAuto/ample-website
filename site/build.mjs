@@ -252,14 +252,19 @@ function partBlocks(p, line) {
   return line.blocks.filter((b) => !b.line_only).map((b) => !other ? b : b.kind === 'steps' ? { ...b, body: b.body.filter(([h]) => !other.test(h)) }
     : { ...b, body: b.body.map((t) => t.split(/(?<=\.) /).filter((x) => !other.test(x)).join(' ')) });
 }
+/** A pad number ending in M or AM is semi-metallic; every other pad is ceramic (Jay, 2026-12-24) */
+const isMetallic = (p) => pads(p.t) && /M$/.test(p.n);
+const HEAT = ['Handles more heat', 'A semi-metallic compound copes with more heat than a ceramic one, which suits towing and heavier vehicles. It makes more dust.'];
+const lineFor = (p) => !isMetallic(p) ? bySlug[p.t] : { ...bySlug[p.t],
+  blocks: bySlug[p.t].blocks.map((b) => b.kind === 'rows' && !b.line_only ? { ...b, body: b.body.map((x) => /ceramic/i.test(x[1]) ? HEAT : x) } : b) };
 const indexable = (rows) => rows.some((r) => r.conf !== 'c');
 for (const p of parts) {
-  const T = TYPES[p.t], line = bySlug[p.t], path = partUrl(p), pos = posText(p), years = span(yearsOf(p.rows));
+  const T = TYPES[p.t], line = lineFor(p), path = partUrl(p), pos = posText(p), years = span(yearsOf(p.rows));
   const veh = [...new Set(p.rows.map((r) => `${r.make} ${r.model}`))], name = `${p.n} ${pos ? `${pos.toLowerCase()} ` : ''}${one(p)}`;
   const sold = Object.fromEntries(p.spec || []);
   const box = sold['Sold as'] === 'Pack of 2' ? 'Two filters.' : sold['Sold as'] === 'Pair' ? 'Two gaskets.' : line.box;
   const shared = line.spec.filter(([k]) => k === 'Condition' || k === 'Core charge');
-  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.pair ? [['Other side', p.pair]] : []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
+  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.pair ? [['Other side', p.pair]] : []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Compound', isMetallic(p) ? 'Semi-metallic' : 'Ceramic'], ['Condition', 'New']] : shared)];
   const trail = [['Parts', 'parts/'], [line.plural, `parts/${p.t}/`], [p.n]];
   const type = p.t === 'rack-and-pinion' ? { Hydraulic: 'hydraulic ', 'Electric (EPS)': 'electric (EPS) ' }[sold.Type] || '' : '';
   const o = { noun: type + one(p), pos, isPads: pads(p.t), showPos: hasPos(p.t), engines: TYPES[p.t].col === 'Engine' && p.t !== 'cabin-air-filter', ref: ref(p), line };
