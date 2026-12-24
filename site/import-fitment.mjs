@@ -186,6 +186,12 @@ function rows(p, partFlag, engines) {
   return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1], 'en', { numeric: true }) || a[2].localeCompare(b[2]));
 }
 
+// Other makers' numbers for the same part. Number search knows them, no page shows them.
+const searchOnly = (p, shown = []) => {
+  const seen = new Set([p.part_number, ...shown].map(key)), x = [...shown, ...(p.search_numbers || []).filter((n) => !seen.has(key(n)) && seen.add(key(n)))];
+  return x.length ? { alt: x } : {};
+};
+
 const parts = [];
 for (const p of pads) {
   if (!p.fitments.length) { skipped.push(`${p.part_number}: no fitment found`); continue; }
@@ -195,7 +201,7 @@ for (const p of pads) {
   const r = rows(p, flag, false);
   if (!r.length) { skipped.push(`${p.part_number}: no model years`); continue; }
   const pos = [...new Set(r.map((x) => x[4]).filter(Boolean))].sort().join(' and ');
-  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, pos, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: 'brake-pads', slug: slug(p.part_number), fmsi: p.fmsi, ...(p.cross && { cross: p.cross }), ...(p.oem && { oem: p.oem }), ...searchOnly(p), pos, ...(p.test && { test: 1 }), rows: r });
 }
 
 const own = new Map(units.map((u) => [u.part_number, u]));
@@ -267,7 +273,7 @@ for (const [file, list] of more) for (const p of list) {
   if (file === 'gasket' && /accessories/i.test(p.status)) spec.push(['Included', 'Tube seals or grommets']);
   const seen = new Set(oe.map(key)), extra = alt.filter((x) => !seen.has(key(x)) && seen.add(key(x)));
   parts.push({
-    n, t, slug: slug(n), ...(oe.length && { oe: oe.join(', ') }), ...(extra.length && { alt: extra }),
+    n, t, slug: slug(n), ...(oe.length && { oe: oe.join(', ') }), ...searchOnly(p, extra),
     ...(pos.length === 1 && { pos: pos[0] }), ...(file === 'gasket' && { kind: p.type }), ...(spec.length && { spec }),
     ...(old[n] && { old: old[n] }), ...(p.test && { test: 1 }), rows: r,
   });
@@ -285,7 +291,7 @@ for (const p of calipers) {
   for (const f of p.fitments) if (/^Matching part/.test(f.source)) f.confidence = 'Low';
   const r = rows(p, doubt, false);
   if (!r.length) { no('no model years'); continue; }
-  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, ...(p.test && { test: 1 }), rows: r });
+  parts.push({ n: p.part_number, t: 'brake-caliper', slug: slug(p.part_number), pos: p.position, ...(p.pistons && { spec: [['Pistons', p.pistons]] }), pair: p.pair, ...searchOnly(p), ...(p.test && { test: 1 }), rows: r });
   made.add(p.part_number);
 }
 for (const p of parts) if (p.t === 'brake-caliper' && !made.has(p.pair)) delete p.pair;

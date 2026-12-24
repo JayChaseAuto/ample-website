@@ -177,13 +177,30 @@
     ys.addEventListener('change', apply); apply();
   }
 
+  // ---- most pad brands build their part number around the FMSI number: ACT1280, ZD1280, 17D1280C, 105.12800
+  function padNumber(term) {
+    var t = term.toUpperCase().replace(/\s+/g, ''), m = /^(?:1[47]D|ACT|EUR|ASP|ZD|ZX|QC|OEX|PD|MX|SX|EC|BC|BE|BP|EHT|SGD|PGD|MGD|SP|PC|CFC|SBC|MKD|TPC|PCD|SCD|OE|AD|CX|GX|MXD|CMX|DG|TCD|D)-?(\d{3,4})[A-Z]{0,3}$/.exec(t)
+      || /^(?:1[67]|Z\d\d)-(\d{3,4})[A-Z]?$/.exec(t) || /^\d{3}\.0?(\d{3,4})[0-9]$/.exec(t) || /^1551-?0?(\d{3,4})-?\d\d$/.exec(t);
+    return m ? 'D' + m[1] : '';
+  }
+
   // ---- find the parts for a number someone typed
   function findParts(N, term) {
     var n = norm(term);
     var keys = function (r) { return [r[0]].concat(r[2], r[5] || []).map(norm); };
-    var same = function () { return N.filter(function (r) { return keys(r).some(function (k) { return k === n || k === 'D' + n; }); }); };
-    var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*7\d{3}\s*$/i.exec(term);
+    var is = function (k) { return k === n || k === 'D' + n; };
+    // our own, FMSI and OE numbers first; other brands' numbers only when none of those match
+    var same = function () {
+      var own = N.filter(function (r) { return [r[0]].concat(r[2]).map(norm).some(is); });
+      return own.length ? own : N.filter(function (r) { return (r[5] || []).map(norm).some(is); });
+    };
+    var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*[789]\d{3}\s*$/i.exec(term);
     if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
+    var fmsi = exact.length ? '' : padNumber(term);
+    if (fmsi) {
+      var pad = N.filter(function (r) { return r[1] === 'brake-pads' && r[2].some(function (k) { return k.replace(/[A-Z]+$/, '') === fmsi; }); });
+      if (pad.length) return { exact: [], all: pad }; // read from another brand's number, so show it and let the shopper confirm
+    }
     return { exact: exact, all: exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); }) };
   }
 
