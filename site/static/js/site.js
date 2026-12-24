@@ -205,7 +205,11 @@
     var fmsi = exact.length ? '' : padNumber(term);
     if (fmsi) {
       var pad = N.filter(function (r) { return r[1] === 'brake-pads' && r[2].concat(r[5] || []).some(function (k) { return k.replace(/[A-Z]+$/, '') === fmsi; }); });
-      if (pad.length) return { exact: [], all: pad }; // read from another brand's number, so show it and let the shopper confirm
+      // an A pad is its own part, so D465 is not D465A. Other brands use letters their own way, so theirs do not count here.
+      var letter = /^(?:AMD|BC|D)?\d{3,4}([A-Z]?)/.exec(norm(term)), wantA = letter && letter[1] === 'A';
+      var right = letter ? pad.filter(function (r) { return /\dA/.test(r[0]) === wantA; }) : pad;
+      if (right.length) return { exact: [], all: right }; // read from another brand's number, so show it and let the shopper confirm
+      if (pad.length) return { exact: [], all: pad, other: true };
     }
     return { exact: exact, all: exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); }) };
   }
@@ -237,7 +241,7 @@
       var cars = exact.length ? [] : findVehicles(d[1], term);
       cars.forEach(function (c) { $('#vmatch .chips').appendChild(link(c.href, c.text, 'chip')); });
       $('#vmatch').hidden = !cars.length;
-      head.textContent = cars.length && !hit.length ? 'Vehicles for \u201c' + term + '\u201d' : hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';
+      head.textContent = found.other ? 'No exact match for \u201c' + term + '\u201d. A pad with an A in its number is a different part, so check the number before you order.' : cars.length && !hit.length ? 'Vehicles for \u201c' + term + '\u201d' : hit.length ? hit.length + (hit.length === 1 ? ' part matches ' : ' parts match ') + '\u201c' + term + '\u201d' : 'No match for \u201c' + term + '\u201d';
       $('#nomatch').hidden = hit.length > 0 || cars.length > 0;
       var ask = $('#nomatch a'); ask.href = url('contact/') + '?part=' + encodeURIComponent(term);
       $('#rt').hidden = !hit.length;
