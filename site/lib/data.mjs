@@ -23,6 +23,13 @@ export const yearText = (set) => {
   return out.join(', ');
 };
 
+/** Ample pad numbers are AMD plus the FMSI digits: D1280 is AMD1280, D1003M is AMD1003M. fitment.json keeps the D number as its key. */
+const ampleNumber = (key) => {
+  if (!/^D\d/.test(key)) throw new Error(`pad number without a D: ${key}`);
+  const n = `AM${key}`;
+  return { n, slug: slug(n), key };
+};
+
 /** dir: a folder outside this repo with its own fitment.json, and lines.json for part lines the site does not have yet */
 export function loadData({ makes, dir } = {}) {
   const { systems, products } = load('products.json'), from = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
@@ -31,6 +38,7 @@ export function loadData({ makes, dir } = {}) {
   for (const s of new Set(added.products.map((p) => p.system))) if (!systems.includes(s)) systems.splice(systems.indexOf(added.after) + 1, 0, s);
   let parts = (dir ? from('fitment.json') : load('fitment.json')).map((p) => ({
     ...p,
+    ...(p.fmsi && ampleNumber(p.n)),
     rows: p.rows.map(([make, model, years, engine, pos, conf, note, test]) => ({ make, model, years, engine, pos, conf, note, ...(test && { test }) })),
   }));
   if (makes) { // small sample build

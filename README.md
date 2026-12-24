@@ -11,7 +11,7 @@ The live site is generated from `site/` into `dist/` as plain static pages. No f
 
 - `site/data/products.json`: copy for the part lines. Blocks with `line_only` stay off the part number pages; `part_facts` replaces the facts there.
 - `site/lib/partcopy.mjs`: writes the text that is specific to one part number, from its own fitment rows.
-- `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand.
+- `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand. Pads are keyed by their D number there; `loadData` shows them under the Ample number, AMD plus the FMSI digits (D1280 is AMD1280).
 - Cross-references: a pad's `cross` lists the other FMSI numbers it covers and `alt` holds numbers from other brands. Search finds the pad by them, but no page or note names them. `oem` holds its OE numbers, shown on its page. `padNumber()` in `site.js` reads the FMSI number out of other brands' pad numbers, such as ACT1280. `maybe` holds numbers nobody has confirmed yet: preview only, and the import refuses to write it into this repo.
 - `site/data/model-families.json`: trucks that catalogues list under several names (F-250, F-250 HD, F-250 Super Duty). The first name is the one choice in the vehicle search, and its page lists the parts of all of them, each marked with its own name.
 - `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.

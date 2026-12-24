@@ -101,7 +101,7 @@ const radio = (name, value, label, extra = '') => `<label><input type="radio" na
 export const reviewPage = (demo) => `<section class="dark hero"><div class="wrap">${crumb([['Home', ''], ['Review a part']])}<div class="cols topa rvp"><div><span class="bar" aria-hidden="true"></span><h1>Did it fit?</h1><p class="in">Tell the next driver or shop how your Ample part went in. You need the part number from the box.</p></div>
 <form class="form" data-review data-mail="${EMAIL}"${demo ? ' data-demo' : ''}>
 <h2>Review a part</h2>
-<label class="fld lab full">Ample part number<input name="part" maxlength="40" required autocomplete="off" placeholder="e.g. D914"></label>
+<label class="fld lab full">Ample part number<input name="part" maxlength="40" required autocomplete="off" placeholder="e.g. AMD914"></label>
 <p class="which" role="status">It is printed on the box.</p>
 <fieldset class="full pickstar"><legend class="lab">Your rating</legend><div>${[1, 2, 3, 4, 5].map((n) => radio('rating', n, `${n} star${n > 1 ? 's' : ''}, ${WORD[n].toLowerCase()}`, ' class="sr"')).join('')}</div><output></output></fieldset>
 <fieldset class="full seg"><legend class="lab">Did it fit?</legend><div>${radio('fit', 'yes', 'Yes')}${radio('fit', 'changes', 'After changes')}${radio('fit', 'no', 'No')}</div></fieldset>

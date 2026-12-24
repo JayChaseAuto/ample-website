@@ -184,7 +184,7 @@
 
   // ---- most pad brands build their part number around the FMSI number: ACT1280, ZD1280, 17D1280C, 105.12800
   function padNumber(term) {
-    var t = term.toUpperCase().replace(/\s+/g, ''), m = /^(?:1[47]D|ACT|EUR|ASP|ZD|ZX|QC|OEX|PD|MX|SX|EC|BC|BE|BP|EHT|SGD|PGD|MGD|SP|PC|CFC|SBC|MKD|TPC|PCD|SCD|OE|AD|CX|GX|MXD|CMX|DG|TCD|D)-?(\d{3,4})[A-Z]{0,3}$/.exec(t)
+    var t = term.toUpperCase().replace(/\s+/g, ''), m = /^(?:1[47]D|AMD|ACT|EUR|ASP|ZD|ZX|QC|OEX|PD|MX|SX|EC|BC|BE|BP|EHT|SGD|PGD|MGD|SP|PC|CFC|SBC|MKD|TPC|PCD|SCD|OE|AD|CX|GX|MXD|CMX|DG|TCD|D)-?(\d{3,4})[A-Z]{0,3}$/.exec(t)
       || /^(?:1[67]|Z\d\d)-(\d{3,4})[A-Z]?$/.exec(t) || /^\d{3}\.0?(\d{3,4})[0-9]$/.exec(t) || /^1551-?0?(\d{3,4})-?\d\d$/.exec(t);
     return m ? 'D' + m[1] : '';
   }
@@ -200,6 +200,7 @@
       return own.length ? own : N.filter(function (r) { return (r[5] || []).map(norm).some(is); });
     };
     var exact = same(), full = /^\s*(D?\d{2,4}[A-Z]?)\s*-\s*[789]\d{3}\s*$/i.exec(term);
+    if (!exact.length && /^AMD\d/.test(n)) { n = n.slice(2); exact = same(); } // AMD1003 for a pad sold as AMD1003M
     if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
     var fmsi = exact.length ? '' : padNumber(term);
     if (fmsi) {

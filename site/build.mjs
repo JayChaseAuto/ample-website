@@ -139,7 +139,7 @@ ${feat(1, 'brakepads-c.webp', 'Ample brake pads with their box', 'Brake pads', '
 ${feat(0, 'compressor-c.webp', 'Ample A/C compressor', 'Heating and A/C', 'Compressors, condensers and heater cores made as direct replacements for the factory part.', 'parts/#hvac', 'Shop A/C and heat')}
 </section>
 <section class="wrap sec split"><div><h2 class="h2">Cross-reference any number</h2><p class="mut">Enter the OE or FMSI number from the old part. We show the Ample part and every vehicle it fits.</p>
-<form class="find gap" action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="e.g. D1003" required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div>
+<form class="find gap" action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="e.g. AMD1003" required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div>
 <div class="scroll"><table class="ft stack"><thead class="lab"><tr><th scope="col">Vehicle</th><th scope="col">Years</th><th scope="col">Ample no.</th><th scope="col">Part</th><th scope="col">OE or FMSI no.</th></tr></thead><tbody>
 ${samples.map(({ part: p, row: r }) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td><td class="no"><a href="{R}${partUrl(p)}">${p.n}</a></td><td>${r.pos ? `${r.pos} ${one(p)}` : cap(p)}</td><td class="w">${esc(ref1(p))}</td></tr>`).join('\n')}
 </tbody></table></div></section>
@@ -392,7 +392,7 @@ Object.defineProperties(V, { _min: { value: Math.min(...allYears), enumerable: f
 put('data/vehicles.js', `(window.AMPLE=window.AMPLE||{}).vehicles=Object.defineProperties(${JSON.stringify(V)},{_min:{value:${V._min}},_max:{value:${V._max}}});\n`);
 js('numbers', parts.map((p) => {
   const v = [...new Set(p.rows.map((r) => `${r.make} ${r.model}`))];
-  return [p.n, p.t, [...new Set([...refs(p), ...(p.old || [])])], `${posText(p) ? `${posText(p)}. ` : ''}${v.slice(0, 3).join(', ')}${v.length > 3 ? ` and ${v.length - 3} more` : ''}`, cap(p), ...(p.alt || p.oem || also(p).length ? [[...also(p), ...(p.oem || []).flatMap(([, x]) => x), ...(p.alt || [])]] : [])];
+  return [p.n, p.t, [...new Set([...refs(p), ...(p.old || [])])], `${posText(p) ? `${posText(p)}. ` : ''}${v.slice(0, 3).join(', ')}${v.length > 3 ? ` and ${v.length - 3} more` : ''}`, cap(p), ...(p.key || p.alt || p.oem ? [[...(p.key && p.key !== p.fmsi ? [p.key] : []), ...also(p), ...(p.oem || []).flatMap(([, x]) => x), ...(p.alt || [])]] : [])];
 }));
 for (const t of Object.keys(TYPES)) js(`fit-${t}`, flat(t).map(({ p, r }) => [r.make, r.model, r.years, TYPES[t].col ? detail(p, r) : '', r.conf, p.n, pads(t) ? refs(p).join(', ') : ref1(p), ...(notes[t] ? [r.note] : []), ...(pads(t) && also(p).length ? [also(p).join(' ')] : [])]));
 
