@@ -166,7 +166,7 @@ ${numberBand}<div class="end"></div>`,
 /** one part in a list for one vehicle; the whole card opens the part */
 const partCard = ({ part: p, row: r, as }) => `<li class="vrow" data-y="${r.years}"><span class="th"><img src="{R}img/${pic(bySlug[p.t], 't')}" alt="" width="480" height="480" loading="lazy"></span>
 <div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) && r.pos ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${as ? `${esc(as)}, ` : ''}${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
-<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${testTag(p.test === 1 ? 1 : r.test)}${ratingChip(reviews.of(p))}</div>
+<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) && !pads(p.t) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${testTag(p.test === 1 ? 1 : r.test)}${ratingChip(reviews.of(p))}</div>
 <a class="btn ink sm" href="{R}${partUrl(p)}" aria-label="View ${p.n}">View part</a></li>`;
 function block(b) {
   let x;
