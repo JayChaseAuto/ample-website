@@ -145,7 +145,7 @@ ${samples.map(({ part: p, row: r }) => `<tr><th scope="row"><a href="{R}${vehUrl
 </tbody></table></div></section>
 ${latest(reviews.all, reviewed, 'Latest reviews')}
 ${guarantee()}
-<section class="wrap sec duo">${photo('shelves-pads', 720, 'alt="Shelves of boxed Ample brake pads, each with its part number on the label" loading="lazy" width="1279" height="959"')}<div>${BAR}<h2 class="h2">Real stock, on real shelves.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
+<section class="wrap sec duo">${photo('shelves-pads', 720, 'alt="Shelves of boxed Ample brake pads, each with its part number on the label" loading="lazy" width="1247" height="935"')}<div>${BAR}<h2 class="h2">Real stock, on real shelves.</h2><p class="mut">We entered the parts trade in 2009 and watched inconsistent parts fail for a decade. Ample began in 2019 to close that gap.</p><a class="tl" href="{R}story/">Read our story</a></div></section>
 <section class="redband sec-m"><div class="wrap band"><div><h2 class="h2">Distributors and shops</h2><p>Open a wholesale account and we will come back with pricing for the lines you stock.</p></div><a class="btn" href="{R}distributors/">Request wholesale pricing</a></div></section>`,
 });
 
