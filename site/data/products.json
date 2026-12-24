@@ -18,6 +18,15 @@
    "system": "Braking",
    "img": "brakepads",
    "alt": "Ample ceramic brake pads with their box",
+   "photo": {
+    "img": "labels-pads",
+    "small": 560,
+    "width": 720,
+    "height": 540,
+    "alt": "Ample brake pad boxes on the shelf, labelled AMD1087 to AMD1092",
+    "title": "The number on the box is the number here.",
+    "text": "The white label on the end of the box carries the Ample number, so AMD1087 on the shelf is AMD1087 on this site. Letters at the end are part of the number, so type them too."
+   },
    "summary": "Ceramic brake pads cut to OE size, slotted and chamfered, with rubberised noise shims and a factory heat-treated face. Hardware kit in every set.",
    "checks": [
     "Hardware kit and shims in every set",
