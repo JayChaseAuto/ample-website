@@ -53,6 +53,35 @@
     $('.head').addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { toggle(false); menu.focus(); } });
   }
 
+  // ---- home page film: loads after the page, stops when out of view, and waits for a click on slow lines or with reduced motion
+  var film = $('.film video');
+  if (film) {
+    var pp = $('.film .pp'), upright = matchMedia('(max-aspect-ratio: 4/5)'), line = navigator.connection || {};
+    var wanted = !(matchMedia('(prefers-reduced-motion: reduce)').matches || line.saveData || /2g|3g/.test(line.effectiveType || '')), inView = true;
+    var mark = function () {
+      pp.hidden = false;
+      pp.setAttribute('aria-label', wanted ? 'Pause video' : 'Play video');
+      $('path', pp).setAttribute('d', wanted ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 2.5l12 7.5-12 7.5z');
+    };
+    var roll = function () {
+      mark();
+      if (!wanted || !inView) { film.pause(); return; }
+      var src = film.dataset[upright.matches ? 'upright' : 'wide'];
+      if (film.getAttribute('src') !== src) { film.classList.remove('on'); film.src = src; }
+      film.muted = true;
+      var p = film.play();
+      if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { wanted = false; mark(); } }); // the browser blocks autoplay
+    };
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    pp.addEventListener('click', function () { wanted = !wanted; roll(); });
+    var begin = function () {
+      roll();
+      upright.addEventListener('change', roll);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; roll(); }).observe(film.parentNode);
+    };
+    document.readyState === 'complete' ? begin() : window.addEventListener('load', begin);
+  }
+
   // ---- vehicle lookup
   // r: a model in data/vehicles.js. r[3] holds the other names it covers: "F-250 (incl. Super Duty, HD)"
   function modelText(r) {

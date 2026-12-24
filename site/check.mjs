@@ -30,7 +30,7 @@ for (const [f, t] of html) {
   const rated = /"reviewCount":(\d+)/.exec(t);
   if (/class="smp|Sample reviewer/.test(t) && (LIVE || rated)) bad.push(`${f}: sample reviews or test data on a live page or in structured data`);
   if (rated && !t.includes(`from ${rated[1]} review`)) bad.push(`${f}: rating in structured data is not shown on the page`);
-  for (const [, raw] of t.matchAll(/(?:href|src|action)="([^"]*)"/g)) {
+  for (const [, raw] of t.matchAll(/(?:href|src|action|data-wide|data-upright)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(raw)) continue;
     links++;
     const [p, hash] = raw.replace(/\?[^#]*/, '').split('#');

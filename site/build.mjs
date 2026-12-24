@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { insideRepo, loadData, slug, yearList, yearText } from './lib/data.mjs';
 import { about, companions, questions } from './lib/partcopy.mjs';
 import { checkVehicles, latest, loadReviews, ratingChip, ratingLine, reviewLd, reviewPage, reviewSection } from './lib/reviews.mjs';
-import { BAR, EMAIL, SEARCH, cutout, partRow, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
+import { BAR, EMAIL, SEARCH, cutout, partRow, SITE_URL, TRADE_EMAIL, askBand, crumb, crumbLd, esc, field, form, guarantee, list, lookForm, lookup, pic, plural, shell, sysId, tile } from './lib/layout.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -125,12 +125,12 @@ page('', {
   title: 'Ample replacement auto parts: brakes, alternators, starters', cls: 'home',
   desc: `New replacement auto parts built to the original spec. Find brakes, cooling, A/C, steering, electrical and filters by vehicle, OE number or FMSI number.`,
   ld: [org, { '@type': 'WebSite', '@id': `${SITE_URL}#website`, name: 'ample.', alternateName: 'Ample Products', url: SITE_URL, publisher: { '@id': `${SITE_URL}#org` } }],
-  preload: 'href="img/caliper-hero-1280.webp" imagesrcset="img/caliper-hero-720.webp 720w, img/caliper-hero-1280.webp 1280w" imagesizes="(max-width:560px) 240px, (max-width:860px) 420px, 680px"',
-  body: `<section class="dark hero over"><div class="wrap cols">
-<div>${BAR}<h1>Built to the original spec.</h1><p class="in">New replacement parts made to the size, mounts and connectors of the part that came off your vehicle.</p></div>
-<div class="shot"><img src="{R}img/caliper-hero-1280.webp"${cutout('caliper-hero-1280.webp')} alt="Ample brake caliper" width="1280" height="1052" fetchpriority="high"></div>
-</div></section>
-${lookup('Find my part', 'Show parts')}
+  preload: ['href="img/film-upright.webp" media="(max-aspect-ratio:4/5)"', 'href="img/film-wide.webp" media="not all and (max-aspect-ratio:4/5)"'],
+  body: `<section class="dark film"><div class="m" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="{R}img/film-upright.webp"><img src="{R}img/film-wide.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+<video muted loop playsinline preload="none" tabindex="-1" data-wide="{R}media/film-wide.mp4" data-upright="{R}media/film-upright.mp4"></video></div>
+<div class="wrap">${BAR}<h1>Good quality parts, in stock.</h1><p class="in">Trusted by mechanics across the GTA.</p>
+${lookForm('', 'Find my part')}</div>
+<button class="pp" type="button" aria-label="Pause video" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d=""/></svg></button></section>
 <section class="wrap sec"><div class="row"><h2 class="h2">Parts by system</h2><a class="tl" href="{R}parts/">See all parts</a></div>
 <div class="tiles three gap">${CATS.map(([id, img, n, t]) => `<a class="tile" href="{R}parts/#${id}"><img src="{R}img/${img}-t.webp" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${n}</span></span><span class="s">${t}</span></a>`).join('')}</div></section>
 <section class="stats sec-m"><div class="wrap">${partRow(lines('water-pump', 'belt-tensioner', 'power-steering-pump', 'led-bulbs', 'ac-condenser', 'heater-core'), 'lineup')}</div><dl class="wrap">

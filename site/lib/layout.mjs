@@ -11,7 +11,7 @@ const WORKER = 'https://ample-contact.ampleproducts.workers.dev';
 const hash = (f) => createHash('sha256').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex').slice(0, 8);
 export const VERSION = createHash('sha256').update(['static/css/site.css', 'static/js/site.js', 'data/fitment.json', 'data/products.json'].map(hash).join()).digest('hex').slice(0, 8);
 
-const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' ${WORKER}; manifest-src 'self'; base-uri 'self'; form-action 'self'`;
+const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' ${WORKER}; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'`;
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
@@ -59,7 +59,7 @@ ${noindex || preview ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="manifest" href="${root}site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="${root}fonts/archivo.woff2" crossorigin>
-${preload ? `<link rel="preload" as="image" ${preload} fetchpriority="high">\n` : ''}<link rel="stylesheet" href="${root}css/site.css?v=${VERSION}">
+${[preload || []].flat().map((x) => `<link rel="preload" as="image" ${x} fetchpriority="high">\n`).join('')}<link rel="stylesheet" href="${root}css/site.css?v=${VERSION}">
 ${crumbs}
 </head>
 <body${cls ? ` class="${cls}"` : ''}>
@@ -98,14 +98,16 @@ export const crumbLd = (items, path) => ({
 /** the 1280 px product cutouts come with a 720 px copy */
 export const cutout = (img) => img.includes('-hero-1280') ? ` srcset="{R}img/${img.replace('1280', '720')} 720w, {R}img/${img} 1280w" sizes="(max-width:560px) 240px, (max-width:860px) 420px, 680px"` : '';
 
-export const lookup = (title, button, only, code) => `<section class="wrap lookwrap"><form class="look"${only ? ` data-only="${only}" data-code="${code}"` : ''} action="{R}vehicles/">
-<p class="hd t">${title}</p>
+/** Year, make and model. With no title the form is named by its button. */
+export const lookForm = (title, button, only, code) => `<form class="look"${title ? '' : ` aria-label="${button}"`}${only ? ` data-only="${only}" data-code="${code}"` : ''} action="{R}vehicles/">
+${title ? `<p class="hd t">${title}</p>` : ''}
 <label class="fld lab yr">Year<select name="year"><option value="">Any year</option></select></label>
 <label class="fld lab">Make<select name="make"><option value="">Any make</option></select></label>
 <label class="fld lab">Model<select name="model"><option value="">Choose a make first</option></select></label>
 <button class="btn">${button}</button>
 <p class="msg" role="status" hidden></p>
-</form></section>`;
+</form>`;
+export const lookup = (...a) => `<section class="wrap lookwrap">${lookForm(...a)}</section>`;
 
 /** Product picture: 't' square tile, 'c' cutout. Lines with no photo yet have a drawing. */
 export const pic = (p, size) => p.drawing ? `${p.img}.svg` : `${p.img}-${size}.webp`;
