@@ -135,7 +135,7 @@
       var hit = rows.filter(function (r) {
         if (veh) return r[0] === veh.make && (r[1] === veh.model || veh.also.indexOf(r[1]) > -1) && (!veh.year || inYears(r[2], veh.year));
         if (!words.length) return true;
-        if (n.length > 3 && (norm(r[5]).indexOf(n) > -1 || norm(r[6]).indexOf(n) > -1)) return true;
+        if (n.length > 3 && (norm(r[5]).indexOf(n) > -1 || norm(r[6]).indexOf(n) > -1 || norm(r[8] || '').indexOf(n) > -1)) return true;
         var s = (r[0] + ' ' + r[1] + ' ' + r[5] + ' ' + r[6] + ' ' + r[3]).toLowerCase();
         return words.every(function (w) { return s.indexOf(w) > -1 || (norm(w) && norm(r[1]).indexOf(norm(w)) > -1) || (/^(19|20)\d\d$/.test(w) && inYears(r[2], +w)); });
       });
@@ -203,7 +203,7 @@
     if (!exact.length && full) { n = norm(full[1]); exact = same(); } // full FMSI, D1003-7904
     var fmsi = exact.length ? '' : padNumber(term);
     if (fmsi) {
-      var pad = N.filter(function (r) { return r[1] === 'brake-pads' && r[2].some(function (k) { return k.replace(/[A-Z]+$/, '') === fmsi; }); });
+      var pad = N.filter(function (r) { return r[1] === 'brake-pads' && r[2].concat(r[5] || []).some(function (k) { return k.replace(/[A-Z]+$/, '') === fmsi; }); });
       if (pad.length) return { exact: [], all: pad }; // read from another brand's number, so show it and let the shopper confirm
     }
     return { exact: exact, all: exact.length ? exact : n.length < 3 ? [] : N.filter(function (r) { return keys(r).some(function (k) { return k.indexOf(n) > -1; }); }) };

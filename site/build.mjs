@@ -77,10 +77,13 @@ for (const [t, x] of Object.entries(addedTypes)) TYPES[t] = T_(...x);
 const FIT = { h: 'Confirmed fit', m: 'Listed fit', c: 'Confirm before ordering' };
 const fit = (c) => `<span class="fit ${c}">${FIT[c]}</span>`;
 const KEY = '<p class="key"><strong>Confirmed fit</strong> means two or more catalogues agree. <strong>Listed fit</strong> means one catalogue lists it. <strong>Confirm before ordering</strong> means our sources are thin or disagree, so send us your VIN first.</p>';
-const testTag = (on) => on ? '<span class="smp">Test data</span>' : ''; // check.mjs refuses this tag on a live page
+const testTag = (test) => test === 1 ? '<span class="smp">Test data</span>' : ''; // check.mjs refuses this tag on a live page
 const ref = (p) => p.fmsi || p.oe || '';
 const ref1 = (p) => ref(p).split(', ')[0]; // tables and titles show the first number only
-const refs = (p) => p.fmsi ? [p.fmsi, ...(p.cross || [])] : ref(p).split(', ').filter(Boolean); // with the FMSI numbers a pad also replaces
+const refs = (p) => p.fmsi ? [p.fmsi] : ref(p).split(', ').filter(Boolean);
+// other FMSI numbers a pad answers to: search finds the pad by them, but no page names them (Jay, 2026-12-24)
+const crossed = new Set(parts.flatMap((p) => p.cross || []));
+const also = (p) => [...(p.cross || []), ...(p.maybe || []).filter((n) => !crossed.has(n))];
 const refName = (p) => p.fmsi ? 'FMSI' : 'Replaces OE';
 const hasPos = (t) => TYPES[t].col === 'Position';
 const one = (p) => p.kind ? p.kind.toLowerCase() : TYPES[p.t].one;
@@ -163,7 +166,7 @@ ${numberBand}<div class="end"></div>`,
 /** one part in a list for one vehicle; the whole card opens the part */
 const partCard = ({ part: p, row: r, as }) => `<li class="vrow" data-y="${r.years}"><span class="th"><img src="{R}img/${pic(bySlug[p.t], 't')}" alt="" width="480" height="480" loading="lazy"></span>
 <div><h3>${esc(pads(p.t) ? `${r.pos || 'Front or rear'} brake pads` : hasPos(p.t) && r.pos ? `${r.pos} ${one(p)}` : cap(p))}</h3><p class="y">${as ? `${esc(as)}, ` : ''}${r.years}${r.engine ? `, ${esc(r.engine)}` : ''}${!hasPos(p.t) && r.pos ? `. ${esc(r.pos)}` : ''}</p>${pads(p.t) && !r.pos ? '<p class="nt">Ask us which axle</p>' : ''}${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>
-<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${testTag(p.test || r.test)}${ratingChip(reviews.of(p))}</div>
+<div class="va"><span><span class="lab">Ample</span> <strong>${p.n}</strong></span>${ref(p) ? `<span><span class="lab">${refName(p)}</span> ${esc(ref1(p))}</span>` : ''}${fit(r.conf)}${testTag(p.test === 1 ? 1 : r.test)}${ratingChip(reviews.of(p))}</div>
 <a class="btn ink sm" href="{R}${partUrl(p)}" aria-label="View ${p.n}">View part</a></li>`;
 function block(b) {
   let x;
@@ -255,20 +258,20 @@ for (const p of parts) {
   const sold = Object.fromEntries(p.spec || []);
   const box = sold['Sold as'] === 'Pack of 2' ? 'Two filters.' : sold['Sold as'] === 'Pair' ? 'Two gaskets.' : line.box;
   const shared = line.spec.filter(([k]) => k === 'Condition' || k === 'Core charge');
-  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(p.cross ? [['Also replaces FMSI', p.cross.join(', ')]] : []), ...(p.maybe ? [['May also replace FMSI', `${p.maybe.join(', ')} (not confirmed, ask us before ordering)`]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.pair ? [['Other side', p.pair]] : []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
+  const spec = [['Ample part number', p.n], ...(ref(p) ? [[pads(p.t) ? 'FMSI number' : 'Replaces OE number', ref(p)]] : []), ...(pos ? [['Position', pos]] : []), ...(p.amps ? [['Output', `${p.amps} A`]] : []), ...(p.kw ? [['Rated power', `${Number(p.kw).toFixed(1)} kW`]] : []), ...(p.spec || []), ...(p.pair ? [['Other side', p.pair]] : []), ...(p.old ? [['Earlier Ample number', p.old.join(', ')]] : []), ...(pads(p.t) ? [['Condition', 'New']] : shared)];
   const trail = [['Parts', 'parts/'], [line.plural, `parts/${p.t}/`], [p.n]];
   const type = p.t === 'rack-and-pinion' ? { Hydraulic: 'hydraulic ', 'Electric (EPS)': 'electric (EPS) ' }[sold.Type] || '' : '';
   const o = { noun: type + one(p), pos, isPads: pads(p.t), showPos: hasPos(p.t), engines: TYPES[p.t].col === 'Engine' && p.t !== 'cabin-air-filter', ref: ref(p), line };
   const rs = reviews.of(p), text = about(p, o), facts = partFacts(p, line), mates = companions(p, { vehicles, order: orderOf, related: line.related });
   page(path, {
     title: `${name}${ref(p) ? `, ${T.ref} ${ref1(p)}` : ''} | Ample`, section: 'parts', noindex: !indexable(p.rows),
-    desc: `Ample ${name}. ${ref(p) ? `${refName(p)} ${ref1(p)}${p.cross ? `, also replaces ${list(p.cross)}` : ''}. ` : ''}Fits ${years} ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${veh.length - 3} more` : ''}.${line.warranty ? ' New, 1-year warranty.' : ''}`,
+    desc: `Ample ${name}. ${ref(p) ? `${refName(p)} ${ref1(p)}. ` : ''}Fits ${years} ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${veh.length - 3} more` : ''}.${line.warranty ? ' New, 1-year warranty.' : ''}`,
     ld: [crumbLd(trail, path), { '@type': 'Product', name: `Ample ${name}`, sku: p.n, mpn: p.n, brand: { '@type': 'Brand', name: 'Ample' }, category: line.plural, image: `${SITE_URL}img/${pic(line, 'c')}`, url: SITE_URL + path, itemCondition: 'https://schema.org/NewCondition', description: text[0], additionalProperty: spec.slice(1).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })), ...reviewLd(rs) }],
     body: `<section class="dark hero"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${p.n}</h1><p class="in">${esc(`${pos ? `${pos} ${one(p)}` : cap(p)}. Fits ${list(veh.slice(0, 3))}${veh.length > 3 ? ` and ${plural(veh.length - 3, 'more model')}` : ''}, ${years}.`)}</p>${p.test ? `<p>${testTag(true)}</p>` : ''}${ratingLine(rs)}
 <ul class="pts">${(line.part_checks || line.checks).map((c) => `<li><span>${esc(c)}</span></li>`).join('')}</ul><div class="cta"><a class="btn" href="{R}contact/?part=${encodeURIComponent(p.n)}">Ask about ${p.n}</a><a class="btn line" href="{R}parts/${p.t}/">About our ${T.many}</a></div></div>
 <div class="shot"><img src="{R}img/${pic(line, 'c')}" alt="${esc(line.alt)}" width="900" height="700"></div></div></div></section>
 <section class="wrap sec"><h2 class="h2">Vehicles it fits</h2><div class="scroll gap"><table class="ft stack">${tableHead(p.t, '<th scope="col">Vehicle</th><th scope="col">Years</th>', false)}<tbody>
-${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td>${detailCell(p, r)}<td class="w">${fit(r.conf)}${testTag(!p.test && r.test)}</td>${noteCell(p, r)}</tr>`).join('\n')}
+${p.rows.map((r) => `<tr><th scope="row"><a href="{R}${vehUrl(r)}">${esc(r.make)} ${esc(r.model)}</a></th><td>${r.years}</td>${detailCell(p, r)}<td class="w">${fit(r.conf)}${testTag(p.test !== 1 && r.test)}</td>${noteCell(p, r)}</tr>`).join('\n')}
 </tbody></table></div>${KEY}</section>
 <div class="wrap sec">${block({ kind: 'prose', title: `About ${p.n}`, body: text })}</div>
 <section class="wrap sec"><h2 class="h2">${esc(line.part_facts_title || line.facts_title)}</h2>${factList(facts)}</section>
@@ -389,9 +392,9 @@ Object.defineProperties(V, { _min: { value: Math.min(...allYears), enumerable: f
 put('data/vehicles.js', `(window.AMPLE=window.AMPLE||{}).vehicles=Object.defineProperties(${JSON.stringify(V)},{_min:{value:${V._min}},_max:{value:${V._max}}});\n`);
 js('numbers', parts.map((p) => {
   const v = [...new Set(p.rows.map((r) => `${r.make} ${r.model}`))];
-  return [p.n, p.t, [...new Set([...refs(p), ...(p.old || [])])], `${posText(p) ? `${posText(p)}. ` : ''}${v.slice(0, 3).join(', ')}${v.length > 3 ? ` and ${v.length - 3} more` : ''}`, cap(p), ...(p.alt || p.oem || p.maybe ? [[...(p.maybe || []), ...(p.oem || []).flatMap(([, x]) => x), ...(p.alt || [])]] : [])];
+  return [p.n, p.t, [...new Set([...refs(p), ...(p.old || [])])], `${posText(p) ? `${posText(p)}. ` : ''}${v.slice(0, 3).join(', ')}${v.length > 3 ? ` and ${v.length - 3} more` : ''}`, cap(p), ...(p.alt || p.oem || also(p).length ? [[...also(p), ...(p.oem || []).flatMap(([, x]) => x), ...(p.alt || [])]] : [])];
 }));
-for (const t of Object.keys(TYPES)) js(`fit-${t}`, flat(t).map(({ p, r }) => [r.make, r.model, r.years, TYPES[t].col ? detail(p, r) : '', r.conf, p.n, pads(t) ? refs(p).join(', ') : ref1(p), ...(notes[t] ? [r.note] : [])]));
+for (const t of Object.keys(TYPES)) js(`fit-${t}`, flat(t).map(({ p, r }) => [r.make, r.model, r.years, TYPES[t].col ? detail(p, r) : '', r.conf, p.n, pads(t) ? refs(p).join(', ') : ref1(p), ...(notes[t] ? [r.note] : []), ...(pads(t) && also(p).length ? [also(p).join(' ')] : [])]));
 
 // ---------------------------------------------------------------- old URLs, sitemap, robots
 if (!preview) {
