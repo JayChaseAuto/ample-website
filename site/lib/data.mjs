@@ -53,5 +53,11 @@ export function loadData({ makes, dir } = {}) {
       seen.set(s, model);
     }
   }
-  return { systems, products, types: added.types, bySlug: Object.fromEntries(products.map((p) => [p.slug, p])), parts, vehicles: sorted };
+  // one truck, several catalogue names (F-250, F-250 HD, F-250 Super Duty): make -> main name -> other names we have parts for
+  const families = new Map();
+  for (const [make, heads] of Object.entries(load('model-families.json'))) {
+    const m = sorted.get(make), found = m ? Object.entries(heads).filter(([h]) => m.has(h)).map(([h, x]) => [h, x.filter((n) => m.has(n))]).filter(([, x]) => x.length) : [];
+    if (found.length) families.set(make, new Map(found));
+  }
+  return { families, systems, products, types: added.types, bySlug: Object.fromEntries(products.map((p) => [p.slug, p])), parts, vehicles: sorted };
 }

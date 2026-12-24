@@ -13,6 +13,7 @@ The live site is generated from `site/` into `dist/` as plain static pages. No f
 - `site/lib/partcopy.mjs`: writes the text that is specific to one part number, from its own fitment rows.
 - `site/data/fitment.json`: part numbers and the vehicles they fit. Generated, so do not edit it by hand.
 - Cross-references: a pad's `cross` lists the other FMSI numbers it replaces, `oem` its OE numbers (shown on its page), and `alt` numbers from other brands, which only the number search knows. `padNumber()` in `site.js` reads the FMSI number out of other brands' pad numbers, such as ACT1280.
+- `site/data/model-families.json`: trucks that catalogues list under several names (F-250, F-250 HD, F-250 Super Duty). The first name is the one choice in the vehicle search, and its page lists the parts of all of them, each marked with its own name.
 - `site/import-fitment.mjs <folder>`: rebuilds `fitment.json` from the working fitment files. Those files, and the `private-rules.json` beside them, hold supplier numbers and internal notes, so keep them out of this public repo.
 - Data that is not cleared for the website is marked `test` in the working files. `import-fitment.mjs` refuses to write it into this repo; give it an output file elsewhere and run `node site/build.mjs --preview --data=<that folder>` for a private preview. `npm run check` fails if a "Test data" tag reaches `dist/`.
 - `site/data/reviews.json`: approved customer reviews, shown on the part pages and in their search markup. `review-samples.json` fills the preview only and never reaches `dist/`.
