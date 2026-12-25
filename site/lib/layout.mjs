@@ -112,7 +112,7 @@ export const lookup = (...a) => `<section class="wrap lookwrap">${lookForm(...a)
 /** Product picture: 't' square tile, 'c' cutout. Lines with no photo yet have a drawing. */
 export const pic = (p, size) => p.drawing ? `${p.img}.svg` : `${p.img}-${size}.webp`;
 export const tile = (p) => `<a class="tile" href="{R}parts/${p.slug}/" data-system="${sysId(p.system)}"><img src="{R}img/${pic(p, 't')}" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${p.plural}</span></span><span class="lab s">${p.system}</span></a>`;
-/** Part lines side by side, each a link: cls 'lineup' is a row for dark bands, 'mosaic' a grid of pale tiles. */
+/** Part lines side by side, each a link: cls 'mosaic' is a grid of pale tiles. */
 export const partRow = (lines, cls) => `<ul class="${cls}">${lines.map((p) => `<li><a href="{R}parts/${p.slug}/"><img src="{R}img/${pic(p, 't')}" alt="" width="480" height="480" loading="lazy"><span class="hd">${p.plural}</span></a></li>`).join('')}</ul>`;
 export const sysId = (s) => s === 'A/C and heat' ? 'hvac' : s.toLowerCase();
 

@@ -13,7 +13,7 @@
 //   /                          /parts/<line>/              /vehicles/<make>/
 //   /parts/                    /parts/<line>/<number>/     /vehicles/<make>/<model>/
 //   /story/ /distributors/ /contact/ /review/ /search/, plus redirects from old URLs
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { insideRepo, loadData, slug, yearList, yearText } from './lib/data.mjs';
@@ -133,7 +133,7 @@ ${lookForm('', 'Find my part')}</div>
 <button class="pp" type="button" aria-label="Pause video" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d=""/></svg></button></section>
 <section class="wrap sec"><div class="row"><h2 class="h2">Parts by system</h2><a class="tl" href="{R}parts/">See all parts</a></div>
 <div class="tiles three gap">${CATS.map(([id, img, n, t]) => `<a class="tile" href="{R}parts/#${id}"><img src="{R}img/${img}-t.webp" alt="" width="480" height="480" loading="lazy"><span class="n"><span class="tick" aria-hidden="true"></span><span class="hd">${n}</span></span><span class="s">${t}</span></a>`).join('')}</div></section>
-<section class="stats sec-m"><div class="wrap">${partRow(lines('water-pump', 'belt-tensioner', 'power-steering-pump', 'led-bulbs', 'ac-condenser', 'heater-core'), 'lineup')}</div><dl class="wrap">
+<section class="stats sec-m"><dl class="wrap">
 ${[['2009', 'In the parts trade since'], ['10,000+', 'Part numbers'], ['OEM+', 'Specification'], ['1 year', 'Parts warranty on most parts', 'r']].map(([d, t, c]) => `<div><dt class="lab">${t}</dt><dd class="hd ${c || ''}">${d}</dd></div>`).join('')}</dl></section>
 <section class="wrap sec">
 ${feat(0, 'starter-hero-1280.webp', 'Ample starter motor', 'Starters and alternators', 'Brand new units, never remanufactured, with no core to send back.', 'parts/#electrical', 'Shop electrical')}
@@ -306,13 +306,19 @@ const familyItems = (make, model) => {
   return [...seen.values()].map((x) => ({ ...x, as: list(x.names) }));
 };
 const familyOf = (make, model) => [...(families.get(make) || [])].find(([, x]) => x.includes(model))?.[0];
+// all logo files are the same size, with the mark already trimmed and centred; a make with no file shows its name only
+const makeLogo = (m) => existsSync(join(HERE, `static/img/makes/${slug(m)}.webp`)) ? `<img src="{R}img/makes/${slug(m)}.webp" alt="" width="76" height="46" loading="lazy">` : '';
 const vehTypes = (items) => Object.keys(TYPES).filter((t) => items.some((x) => x.part.t === t));
+// Car photos beside the model names. A model without one shows its name and years only.
+const cars = JSON.parse(readFileSync(join(HERE, 'data/cars.json'), 'utf8'));
+const carImg = (make, model) => { const id = cars.models[`${make}|${model}`]; return id ? `<img src="{R}img/cars/${id}.webp" alt="" width="128" height="64" loading="lazy">` : ''; };
 page('vehicles/', {
   title: 'Shop auto parts by vehicle', section: 'vehicles', ld: [crumbLd([['Home', ''], ['Vehicles']], 'vehicles/')],
   desc: `Pick your make and model to see the Ample parts that fit. ${nVehicles.toLocaleString('en-CA')} models from ${vehicles.size} makes.`,
   body: `<section class="dark hero over"><div class="wrap">${crumb([['Home', ''], ['Vehicles']])}<div class="cols"><div>${BAR}<h1 class="big">Vehicles</h1></div><p class="in">Brakes, cooling, A/C, steering, electrical, filters and engine parts for ${nVehicles.toLocaleString('en-CA')} models from ${vehicles.size} makes. For any other part, send us your VIN.</p></div></div></section>
 ${lookup('Your vehicle', 'Show what fits')}
-<section class="wrap sec"><h2 class="h2">Pick a make</h2><div class="makes gap">${[...vehicles].map(([m, x]) => `<a href="{R}vehicles/${slug(m)}/"><span class="hd">${esc(m)}</span><span>${plural(x.size, 'model')}</span></a>`).join('')}</div></section>
+<section class="wrap sec"><h2 class="h2">Pick a make</h2><div class="makes marks gap">${[...vehicles].map(([m, x]) => `<a href="{R}vehicles/${slug(m)}/">${makeLogo(m)}<span class="hd">${esc(m)}</span><span>${plural(x.size, 'model')}</span></a>`).join('')}</div>
+<p class="note">Carmaker names and logos belong to their owners and only show which vehicles our parts fit. Ample is not affiliated with the carmakers.</p></section>
 <div class="end"></div>`,
 });
 for (const [make, models] of vehicles) {
@@ -322,7 +328,8 @@ for (const [make, models] of vehicles) {
     title: `${make} ${kinds}`, section: 'vehicles', ld: [crumbLd(trail, mp)], noindex: !indexable(all.map((x) => x.row)),
     desc: `Ample ${kinds} for ${plural(models.size, `${make} model`)}, ${span(yearsOf(all.map((x) => x.row)))}. Pick your model for part numbers, years and fit notes.`,
     body: `<section class="dark hero"><div class="wrap">${crumb(trail)}<div class="cols"><div>${BAR}<h1>${esc(make)} parts</h1></div><p class="in">${upper(kinds)} for ${plural(models.size, `${esc(make)} model`)}. Pick yours to see part numbers, years and fit notes.</p></div></div></section>
-<section class="wrap gap2"><h2 class="sr">Models</h2><div class="makes">${[...models.keys()].map((m) => `<a href="{R}${mp}${slug(m)}/"><span class="hd">${esc(m)}</span><span>${span(yearsOf(familyItems(make, m).map((i) => i.row))).replace(' to ', '-')}</span></a>`).join('')}</div></section>
+<section class="wrap gap2"><h2 class="sr">Models</h2><div class="makes cars">${[...models.keys()].map((m) => `<a href="{R}${mp}${slug(m)}/">${carImg(make, m)}<span class="hd${m.length > 16 ? ' long' : ''}">${esc(m)}</span><span>${span(yearsOf(familyItems(make, m).map((i) => i.row))).replace(' to ', '-')}</span></a>`).join('')}</div>
+${[...models.keys()].some((m) => cars.models[`${make}|${m}`]) ? '<p class="note">Each picture shows one version of the model, so your year or trim may look different. <a href="{R}photo-credits/">Photo credits</a></p>' : ''}</section>
 ${askBand('Model not listed?', 'Send us your VIN and we will look it up.', `contact/?vehicle=${encodeURIComponent(make)}`)}<div class="end"></div>`,
   });
   for (const model of models.keys()) {
@@ -382,6 +389,12 @@ page('search/', {
   body: `<section class="dark hero"><div class="wrap">${crumb(trail1('Search'))}<div class="cols"><div>${BAR}<h1 id="rh">Search by number</h1><p class="in">Ample, OE and FMSI numbers for every part line we list online, and many numbers from other brands.</p></div><form class="find" action="{R}search/" role="search"><input ${SEARCH} aria-label="Part, OE or FMSI number" placeholder="Part, OE or FMSI no." required><button aria-label="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141618" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button></form></div></div></section>
 <section class="wrap gap2"><div id="vmatch" hidden><h2 class="h3">Shop by vehicle</h2><div class="chips gap"></div></div><div class="scroll gap" id="rt" hidden><table class="ft stack"><thead class="lab"><tr><th scope="col">Ample no.</th><th scope="col">Part</th><th scope="col">Replaces</th><th scope="col">Fits</th></tr></thead><tbody id="results"></tbody></table></div>
 <div id="nomatch" hidden><p>We could not find that number online. We stock more than the lists on this site, so send it to us and we will check.</p><div class="cta"><a class="btn" href="{R}contact/">Send us the number</a></div></div><noscript><p>Number search needs JavaScript. Every number is also listed on the page for its <a href="{R}parts/">part line</a>.</p></noscript></section><div class="end"></div>`,
+});
+page('photo-credits/', {
+  title: 'Photo credits', section: 'vehicles', noindex: true,
+  desc: 'Photographers and licences for the car photos on the model pages.',
+  body: `<section class="dark hero"><div class="wrap">${crumb([['Vehicles', 'vehicles/'], ['Photo credits']])}<div class="cols"><div>${BAR}<h1>Photo credits</h1></div><p class="in">The car photos on our model pages come from Wikimedia Commons. We removed the background, cropped and resized each one. The edited photos stay under the same licence as the original.</p></div></div></section>
+<section class="wrap gap2"><ul class="creds">${Object.values(cars.photos).map((p) => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.title)}</a> by ${esc(p.by)}, ${p.licUrl ? `<a href="${esc(p.licUrl)}" rel="license noopener">${esc(p.lic)}</a>` : esc(p.lic)}</li>`).join('')}</ul></section><div class="end"></div>`,
 });
 page('404.html', {
   title: 'Page not found', noindex: true, desc: 'That page is not here.',
